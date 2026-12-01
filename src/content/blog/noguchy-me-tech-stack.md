@@ -159,10 +159,6 @@ astro check && astro build && pagefind --site dist && cp -r dist/pagefind public
 const API = `https://fonts.googleapis.com/css2?family=${font}:wght@${weight}&text=${encodeURIComponent(text)}`;
 ```
 
-:::details 古いSafariのUser-Agentを送っている理由
-Google Fontsは、ブラウザに合わせて返すフォントの形式を変えます。新しいブラウザにはWOFF2を返しますが、SatoriはWOFF2を読めません。そこで、古いSafariのUser-Agentを送ってTrueTypeを受け取っています。
-:::
-
 アドベントカレンダーのOGP画像も同じ仕組みです。記事を1本足してビルドすると、カレンダーの絵も更新されます。
 
 ## デザインはCSS変数とTailwind CSS 4
