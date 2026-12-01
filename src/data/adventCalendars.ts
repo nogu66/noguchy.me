@@ -15,6 +15,12 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
     title: "nogu Advent Calendar 2026",
     description:
       "12月1日から25日まで、毎日1本記事を書きます。このサイト・Zenn・X のどこかに公開した記事を、日付ごとにまとめています。",
-    entries: [],
+    entries: [
+      {
+        day: 1,
+        title: "個人サイトを支える技術 2026",
+        url: "/posts/noguchy-me-tech-stack/",
+      },
+    ],
   },
 ];
