@@ -21,6 +21,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "個人サイトを支える技術 2026",
         url: "/posts/noguchy-me-tech-stack/",
       },
+      {
+        day: 2,
+        title: "技術記事・技術登壇の重要性",
+        url: "/posts/importance-of-output/",
+      },
     ],
   },
 ];
