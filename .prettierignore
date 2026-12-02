@@ -9,6 +9,7 @@ public/sandbox
 !tsconfig.json
 !astro.config.ts
 !astro.news.config.ts
+!astro.editor.config.ts
 !wrangler.news.jsonc
 !/news-site
 !.prettierrc.mjs
@@ -19,6 +20,8 @@ public/sandbox
 !/tools
 /tools/*
 !/tools/news-editor
+!/tools/blog-editor
 !/scripts
 /scripts/*
 !/scripts/news-editor*.mjs
+!/scripts/blog-editor*.mjs

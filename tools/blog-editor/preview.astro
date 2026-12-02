@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import PostDetails from "@/layouts/PostDetails.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getDraft } from "./drafts";
+
+export const prerender = false;
+
+// 記事ページと同じ PostDetails に、保存前の内容を入れた記事データを渡す
+const draft = getDraft(Astro.params.key);
+if (!draft) return new Response("No preview", { status: 404 });
+
+const allPosts = await getCollection("blog");
+const saved = allPosts.find(post => post.filePath === draft.filePath);
+
+// Runs synchronously right after the article is parsed, before the enhancement
+// scripts of PostDetails touch it: marks the block boundaries for live patching.
+const markBlocks = `<script>(function (s) {
+  var article = s.parentNode;
+  s.remove();
+  Array.from(article.childNodes).forEach(function (node) {
+    if (node.nodeType !== 3) article.insertBefore(document.createComment("block"), node);
+  });
+})(document.currentScript)</script>`;
+
+const post = {
+  collection: "blog",
+  id: saved?.id ?? draft.fallbackId,
+  filePath: draft.filePath,
+  data: draft.data,
+  rendered: { html: draft.html + markBlocks, metadata: draft.metadata },
+} as unknown as CollectionEntry<"blog">;
+
+const posts = getSortedPosts(allPosts);
+---
+
+<PostDetails {post} {posts} />
+
+<script>
+  import "./preview-client";
+</script>

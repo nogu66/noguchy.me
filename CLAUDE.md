@@ -32,6 +32,7 @@ pnpm run format
 ## よく使うコマンド
 
 - `pnpm dev` - 開発サーバー起動
+- `pnpm editor [記事名]` - 本番と同じプレビューを見ながら記事を編集（ローカル専用。詳細は README）
 - `pnpm build` - プロダクションビルド
 - `pnpm format` - コードフォーマット適用
 - `pnpm lint` - ESLintチェック

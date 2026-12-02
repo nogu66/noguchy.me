@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>記事エディタ</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("blog-editor:theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <link rel="stylesheet" href="/tools/blog-editor/style.css" />
+    <script type="module" src="/tools/blog-editor/main.ts"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <button id="toggle-list" type="button" aria-controls="list">一覧</button>
+      <p class="bar-title">
+        <strong id="current-title">記事を選んでください</strong>
+        <span id="current-file"></span>
+      </p>
+      <span id="state" class="state" role="status"></span>
+      <button id="save" type="button" class="primary" disabled>
+        保存 <kbd>⌘S</kbd>
+      </button>
+      <fieldset class="segment" id="layout">
+        <legend class="sr-only">表示</legend>
+        <label><input type="radio" name="layout" value="edit" />編集</label>
+        <label
+          ><input type="radio" name="layout" value="both" checked />両方</label
+        >
+        <label
+          ><input type="radio" name="layout" value="preview" />プレビュー</label
+        >
+      </fieldset>
+      <label class="check"><input type="checkbox" id="mobile" />スマホ幅</label>
+      <label
+        class="check"
+        title="CI の format:check と同じ Prettier で整形します"
+        ><input type="checkbox" id="format" checked />保存時に整形</label
+      >
+      <button
+        id="refresh"
+        type="button"
+        title="リンクカードを取得し直し、プレビューを読み込み直します"
+      >
+        再読込
+      </button>
+      <button id="theme" type="button" title="ライト / ダークを切り替えます">
+        テーマ
+      </button>
+    </header>
+
+    <nav id="list" class="list" aria-label="記事一覧">
+      <div class="list-head">
+        <input
+          id="filter"
+          type="search"
+          placeholder="記事を絞り込む"
+          aria-label="記事を絞り込む"
+        />
+        <button id="new" type="button">新規</button>
+      </div>
+      <ul id="posts"></ul>
+    </nav>
+
+    <main class="work" id="work">
+      <section class="pane editor-pane" aria-label="編集">
+        <details class="fields" id="fields-panel">
+          <summary>記事設定</summary>
+          <form id="fields" autocomplete="off">
+            <label>タイトル<input name="title" /></label>
+            <label>概要<textarea name="description" rows="2"></textarea></label>
+            <div class="fields-row">
+              <label
+                >タグ（カンマ区切り）<input name="tags" spellcheck="false"
+              /></label>
+              <label
+                >公開日時（日本時間）<input
+                  name="pubDatetime"
+                  type="datetime-local"
+              /></label>
+              <label class="check"
+                ><input name="published" type="checkbox" />公開する</label
+              >
+            </div>
+            <p class="hint">
+              保存してもサイトには反映されません。main への push
+              で公開されます。
+            </p>
+          </form>
+        </details>
+        <div
+          class="insert"
+          id="insert"
+          role="toolbar"
+          aria-label="書式と記法"
+        ></div>
+        <div id="notices" aria-live="polite"></div>
+        <div id="editor"></div>
+      </section>
+      <div
+        id="divider"
+        role="separator"
+        aria-label="編集とプレビューの幅"
+        aria-orientation="vertical"
+        tabindex="0"
+      ></div>
+      <section class="pane preview-pane" aria-label="プレビュー">
+        <div id="preview"></div>
+      </section>
+    </main>
+
+    <dialog id="new-dialog" closedby="any" aria-labelledby="new-heading">
+      <form method="dialog" id="new-form">
+        <h2 id="new-heading">新しい記事</h2>
+        <label
+          >ファイル名
+          <input
+            name="name"
+            required
+            pattern="[a-z0-9][a-z0-9\-]*"
+            title="半角の英小文字・数字・ハイフン"
+            placeholder="my-new-post"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+        <p class="error" id="new-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="new-cancel">やめる</button>
+          <button type="submit" class="primary">作成</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
