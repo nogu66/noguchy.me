@@ -1,30 +1,28 @@
 import satori from "satori";
 import fs from "node:fs";
 import path from "node:path";
+import { SITE } from "@/config";
 import loadGoogleFonts from "../loadGoogleFont";
 
 // OGP画像サイズ
 const OGP_WIDTH = 1200;
 const OGP_HEIGHT = 630;
 
-// 白い領域の座標とサイズ
-const WHITE_AREA = {
-  top: 35,
-  left: 35,
-  width: 1130,
-  height: 440,
-  padding: 40,
-};
+// サイトの OGP（public/ogp.png）と同じフレーム
+const FRAME_GRADIENT = "linear-gradient(135deg, #0fa6ad 0%, #7de7c4 100%)";
+const FRAME_INSET = 35;
+const CARD_RADIUS = 40;
+const INK = "#0b1c33";
 
-// テンプレート画像をBase64エンコード（キャッシュ）
-let cachedTemplateBase64 = null;
+// アバター画像をBase64エンコード（キャッシュ）
+let cachedAvatarBase64 = null;
 
-function getTemplateImageBase64() {
-  if (cachedTemplateBase64) return cachedTemplateBase64;
-  const templatePath = path.join(process.cwd(), "public", "ogp-template.png");
-  const imageBuffer = fs.readFileSync(templatePath);
-  cachedTemplateBase64 = `data:image/png;base64,${imageBuffer.toString("base64")}`;
-  return cachedTemplateBase64;
+function getAvatarBase64() {
+  if (cachedAvatarBase64) return cachedAvatarBase64;
+  const avatarPath = path.join(process.cwd(), "public", "profile.png");
+  const imageBuffer = fs.readFileSync(avatarPath);
+  cachedAvatarBase64 = `data:image/png;base64,${imageBuffer.toString("base64")}`;
+  return cachedAvatarBase64;
 }
 
 // タイトル省略処理
@@ -34,8 +32,9 @@ function truncateTitle(title, maxLength = 60) {
 }
 
 export default async post => {
-  const templateBase64 = getTemplateImageBase64();
   const title = truncateTitle(post.data.title);
+  const author = SITE.author;
+  const domain = new URL(SITE.website).hostname;
 
   return satori(
     {
@@ -45,38 +44,87 @@ export default async post => {
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundImage: `url(${templateBase64})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
+          padding: FRAME_INSET,
+          backgroundImage: FRAME_GRADIENT,
+          fontFamily: "Noto Sans JP",
         },
         children: {
           type: "div",
           props: {
             style: {
-              position: "absolute",
-              top: WHITE_AREA.top + WHITE_AREA.padding,
-              left: WHITE_AREA.left + WHITE_AREA.padding,
-              width: WHITE_AREA.width - WHITE_AREA.padding * 2,
-              height: WHITE_AREA.height - WHITE_AREA.padding * 2,
+              flex: 1,
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              padding: "40px 48px 36px",
+              borderRadius: CARD_RADIUS,
+              background: "#ffffff",
+              color: INK,
             },
-            children: {
-              type: "p",
-              props: {
-                style: {
-                  fontSize: 64,
-                  fontWeight: "bold",
-                  color: "#333333",
-                  textAlign: "center",
-                  lineHeight: 1.3,
-                  wordBreak: "break-word",
-                  overflow: "hidden",
+            children: [
+              {
+                type: "div",
+                props: {
+                  style: {
+                    flex: 1,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    overflow: "hidden",
+                  },
+                  children: {
+                    type: "p",
+                    props: {
+                      style: {
+                        fontSize: 64,
+                        fontWeight: "bold",
+                        textAlign: "center",
+                        lineHeight: 1.3,
+                        wordBreak: "break-word",
+                      },
+                      children: title,
+                    },
+                  },
                 },
-                children: title,
               },
-            },
+              {
+                type: "div",
+                props: {
+                  style: {
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    fontSize: 36,
+                    fontWeight: "bold",
+                  },
+                  children: [
+                    {
+                      type: "div",
+                      props: {
+                        style: {
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 20,
+                        },
+                        children: [
+                          {
+                            type: "img",
+                            props: {
+                              src: getAvatarBase64(),
+                              width: 88,
+                              height: 88,
+                              style: { borderRadius: 9999 },
+                            },
+                          },
+                          { type: "span", props: { children: author } },
+                        ],
+                      },
+                    },
+                    { type: "span", props: { children: domain } },
+                  ],
+                },
+              },
+            ],
           },
         },
       },
@@ -85,7 +133,7 @@ export default async post => {
       width: OGP_WIDTH,
       height: OGP_HEIGHT,
       embedFont: true,
-      fonts: await loadGoogleFonts(title),
+      fonts: await loadGoogleFonts(title + author + domain),
     }
   );
 };
