@@ -26,6 +26,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "技術記事・技術登壇の重要性",
         url: "/posts/importance-of-output/",
       },
+      {
+        day: 3,
+        title: "データビジネスにおけるAIの学習問題",
+        url: "/posts/data-business-and-ai/",
+      },
     ],
   },
 ];
