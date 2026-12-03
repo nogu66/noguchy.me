@@ -4,7 +4,7 @@ pubDatetime: 2026-12-03T09:00:00+09:00
 featured: false
 published: true
 tags: ["adventcalendar"]
-description: ""
+description: "データ販売ビジネスに「AIの学習に使いたい」という取引が来たとき、提供契約が終わった後も学習済みモデルは残る。自社のデータが自社のビジネスを脅かさないために、学習と期限に関する契約で何を考えるべきかを整理する。"
 timezone: "Asia/Tokyo"
 ---
 
