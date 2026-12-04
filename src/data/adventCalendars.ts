@@ -31,6 +31,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "データビジネスにおけるAIの学習問題",
         url: "/posts/data-business-and-ai/",
       },
+      {
+        day: 4,
+        title: "HACK.BAR 心斎橋に行ってきた",
+        url: "/posts/hackbar-shinsaibashi/",
+      },
     ],
   },
 ];
