@@ -41,6 +41,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "LaTeX エディター「Calmpage」を自作した話",
         url: "/posts/calmpage-latex-editor/",
       },
+      {
+        day: 6,
+        title: "ターミナル「Rex」を Claude Code と使ってみた",
+        url: "/posts/rex-terminal-with-claude-code/",
+      },
     ],
   },
 ];
