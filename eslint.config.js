@@ -22,6 +22,7 @@ export default [
       ".local/news-editor/**",
       ".astro",
       "public/pagefind/**",
+      ".claude/worktrees/**",
     ],
   },
 ];
