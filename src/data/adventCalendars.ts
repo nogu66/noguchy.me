@@ -36,6 +36,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "HACK.BAR 心斎橋に行ってきた",
         url: "/posts/hackbar-shinsaibashi/",
       },
+      {
+        day: 5,
+        title: "LaTeX エディター「Calmpage」を自作した話",
+        url: "/posts/calmpage-latex-editor/",
+      },
     ],
   },
 ];
