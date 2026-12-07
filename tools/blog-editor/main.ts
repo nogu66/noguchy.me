@@ -68,6 +68,7 @@ const editor = createCodeEditor({
   onScroll: syncScroll,
   onSave: save,
   onCursor: () => updateFormatButtons(),
+  onImage: askImageName,
 });
 
 const isDirty = () => current !== null && editor.text !== current.saved;
@@ -642,6 +643,82 @@ newForm.addEventListener("submit", async event => {
     field("title").focus();
   } catch (error) {
     $("new-error").textContent = (error as Error).message;
+  }
+});
+
+// ---- 画像の貼り付け ----
+
+const imageDialog = $<HTMLDialogElement>("image-dialog");
+const imageForm = $<HTMLFormElement>("image-form");
+const imageName = imageForm.elements.namedItem("name") as HTMLInputElement;
+const imageFormat = imageForm.elements.namedItem("format") as RadioNodeList;
+const IMAGE_FORMATS = ["webp", "png", "jpg"];
+// 最後に選んだ形式を次回も使う
+const setImageFormat = (format: string | null) => {
+  imageFormat.value = IMAGE_FORMATS.includes(format ?? "") ? format! : "webp";
+  $("image-ext").textContent = `.${imageFormat.value}`;
+};
+setImageFormat(storage.get("image-format"));
+imageForm.addEventListener("change", event => {
+  if ((event.target as HTMLInputElement).name !== "format") return;
+  setImageFormat(imageFormat.value);
+  storage.set("image-format", imageFormat.value);
+});
+let pending: { image: File; at: number; post: string; preview: string } | null =
+  null;
+
+/** 既定の名前は撮った日時。Enter だけで確定でき、打てば好きな名前にできる */
+function defaultImageName(now = new Date()) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+}
+
+function askImageName(image: File, at: number) {
+  if (!current || imageDialog.open) return;
+  if (pending) URL.revokeObjectURL(pending.preview);
+  pending = {
+    image,
+    at,
+    post: current.id,
+    preview: URL.createObjectURL(image),
+  };
+  $<HTMLImageElement>("image-preview").src = pending.preview;
+  $("image-folder").textContent =
+    `public/images/${current.id.replace(/\.md$/, "")}/`;
+  $("image-error").textContent = "";
+  imageName.value = defaultImageName();
+  imageDialog.showModal();
+  imageName.select();
+}
+
+imageDialog.addEventListener("close", () => {
+  // close は後から届く。すぐ次を貼って開き直していたら、そちらを残す
+  if (imageDialog.open) return;
+  if (pending) URL.revokeObjectURL(pending.preview);
+  pending = null;
+  editor.view.focus();
+});
+$("image-cancel").addEventListener("click", () => imageDialog.close());
+imageForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const target = pending;
+  if (!target) return;
+  const submit = imageForm.querySelector<HTMLButtonElement>("[type=submit]")!;
+  submit.disabled = true;
+  try {
+    const { url } = await api.uploadImage(
+      target.post,
+      imageName.value.trim(),
+      imageFormat.value,
+      target.image
+    );
+    imageDialog.close();
+    // 保存を待つ間に別の記事へ移っていたら、差し込まない
+    if (current?.id === target.post) editor.insertImage(target.at, url);
+  } catch (error) {
+    $("image-error").textContent = (error as Error).message;
+  } finally {
+    submit.disabled = false;
   }
 });
 

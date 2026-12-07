@@ -34,10 +34,12 @@ async function call<T>(method: string, path: string, body?: unknown) {
   try {
     response = await fetch(`/__editor/api/${path}`, {
       method,
-      ...(body !== undefined && {
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-      }),
+      ...(body instanceof Blob
+        ? { headers: { "content-type": body.type }, body }
+        : body !== undefined && {
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body),
+          }),
     });
   } catch {
     throw new ApiError(
@@ -58,4 +60,11 @@ export const api = {
   render: (id: string, source: string) =>
     call<Rendered>("POST", "render", { id, source }),
   refresh: () => call<object>("POST", "refresh", {}),
+  /** 画像を webp / png / jpg にして public/images/<記事名>/ に保存する。名前が重なると -2 などが付く */
+  uploadImage: (post: string, name: string, format: string, image: Blob) =>
+    call<{ url: string; name: string }>(
+      "POST",
+      `images?${new URLSearchParams({ post, name, format })}`,
+      image
+    ),
 };

@@ -140,5 +140,38 @@
         </div>
       </form>
     </dialog>
+
+    <dialog id="image-dialog" aria-labelledby="image-heading">
+      <form method="dialog" id="image-form">
+        <h2 id="image-heading">画像を貼り付け</h2>
+        <img id="image-preview" alt="" />
+        <label
+          >ファイル名
+          <span class="image-name">
+            <input
+              name="name"
+              required
+              pattern="[a-z0-9][a-z0-9\-]*"
+              maxlength="80"
+              title="半角の英小文字・数字・ハイフン"
+              autocomplete="off"
+              spellcheck="false"
+            /><span id="image-ext">.webp</span>
+          </span>
+        </label>
+        <fieldset class="segment image-format">
+          <legend class="sr-only">形式</legend>
+          <label><input type="radio" name="format" value="webp" />WebP</label>
+          <label><input type="radio" name="format" value="png" />PNG</label>
+          <label><input type="radio" name="format" value="jpg" />JPEG</label>
+        </fieldset>
+        <p class="hint">保存先: <code id="image-folder"></code></p>
+        <p class="error" id="image-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="image-cancel">やめる</button>
+          <button type="submit" class="primary">貼り付け</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

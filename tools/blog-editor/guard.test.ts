@@ -4,9 +4,11 @@ import { rejectReason } from "./guard";
 const request = (
   method: string,
   headers: Record<string, string | undefined> = {},
-  remoteAddress = "127.0.0.1"
+  remoteAddress = "127.0.0.1",
+  url = "/__editor/api/post"
 ) => ({
   method,
+  url,
   headers: {
     host: "127.0.0.1:4325",
     ...(method !== "GET" && {
@@ -26,7 +28,24 @@ describe("API を呼べる相手", () => {
     ).toBeNull();
   });
 
+  it("画像の貼り付けは画像として受け取る", () => {
+    expect(
+      rejectReason(
+        request(
+          "POST",
+          { "content-type": "image/png" },
+          undefined,
+          "/__editor/api/images?post=a.md&name=b"
+        )
+      )
+    ).toBeNull();
+  });
+
   it.each([
+    [
+      "画像の送信先以外への画像",
+      request("PUT", { "content-type": "image/png" }),
+    ],
     ["ほかの端末", request("PUT", {}, "192.168.1.5")],
     ["DNS リバインディング", request("GET", { host: "evil.test:4325" })],
     ["プレビュー", request("PUT", { origin: "http://localhost:4325" })],

@@ -7,6 +7,7 @@ import type { ViteDevServer } from "vite";
 import { __clearCache as clearOgpCache } from "../../src/plugins/remark-zenn-embed.mjs";
 import { putDraft } from "./drafts";
 import { EDITOR_HOST, isLoopback, PREVIEW_HOST, rejectReason } from "./guard";
+import { createImageStore, IMAGE_LIMIT } from "./images";
 import { createRenderer } from "./renderer";
 import { createPostStore, EditorError } from "./store";
 
@@ -69,6 +70,7 @@ function ignoreFullReload(server: ViteDevServer) {
 
 async function createHandler(config: AstroConfig, server: ViteDevServer) {
   const store = createPostStore(fileURLToPath(config.root));
+  const images = createImageStore(fileURLToPath(config.root));
   const renderer = await createRenderer(config);
   const page = new URL("index.html", import.meta.url);
 
@@ -100,6 +102,22 @@ async function createHandler(config: AstroConfig, server: ViteDevServer) {
             input.format === true ? await formatPost(file, source) : source,
         });
         return { ...saved };
+      }
+
+      case "POST /images": {
+        const post = url.searchParams.get("post");
+        // 記事が実在し、編集してよい場所にあることを確かめる
+        await store.read(post);
+        return images.save({
+          post: post!,
+          name: url.searchParams.get("name"),
+          format: url.searchParams.get("format") ?? undefined,
+          data: await readBody(
+            req,
+            IMAGE_LIMIT,
+            "画像は20MB以内にしてください。"
+          ),
+        });
       }
 
       case "POST /render":
@@ -275,16 +293,21 @@ function requireString(value: unknown) {
   return value;
 }
 
-async function readJson(req: IncomingMessage): Promise<Json> {
+async function readBody(req: IncomingMessage, limit: number, message: string) {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > BODY_LIMIT) throw new EditorError("記事が大きすぎます。", 413);
+    if (size > limit) throw new EditorError(message, 413);
     chunks.push(chunk);
   }
+  return Buffer.concat(chunks);
+}
+
+async function readJson(req: IncomingMessage): Promise<Json> {
+  const body = await readBody(req, BODY_LIMIT, "記事が大きすぎます。");
   try {
-    const value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    const value = JSON.parse(body.toString("utf8"));
     if (value && typeof value === "object" && !Array.isArray(value))
       return value;
   } catch {

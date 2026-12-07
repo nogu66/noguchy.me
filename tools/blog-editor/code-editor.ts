@@ -64,6 +64,12 @@ interface Options {
   onSave(): void;
   /** カーソルや本文が変わったとき（書式ボタンの状態の更新用） */
   onCursor(): void;
+  /** 画像が貼り付け・ドロップされたとき。at は差し込む位置 */
+  onImage(image: File, at: number): void;
+}
+
+function imageOf(data: DataTransfer | null) {
+  return [...(data?.files ?? [])].find(file => file.type.startsWith("image/"));
 }
 
 export function createCodeEditor({
@@ -72,6 +78,7 @@ export function createCodeEditor({
   onScroll,
   onSave,
   onCursor,
+  onImage,
 }: Options) {
   let silent = false;
 
@@ -101,6 +108,23 @@ export function createCodeEditor({
       close: "閉じる",
     }),
     yamlFrontmatter({ content: markdown({ base: markdownLanguage }) }),
+    EditorView.domEventHandlers({
+      paste(event, view) {
+        const image = imageOf(event.clipboardData);
+        if (!image) return false;
+        event.preventDefault();
+        onImage(image, view.state.selection.main.head);
+        return true;
+      },
+      drop(event, view) {
+        const image = imageOf(event.dataTransfer);
+        if (!image) return false;
+        event.preventDefault();
+        const at = view.posAtCoords({ x: event.clientX, y: event.clientY });
+        onImage(image, at ?? view.state.selection.main.head);
+        return true;
+      },
+    }),
     pasteURLAsLink,
     surroundSelection,
     syntaxHighlighting(highlight),
@@ -199,6 +223,32 @@ export function createCodeEditor({
         selection: { anchor: from + lead.length + head.length },
         scrollIntoView: true,
         userEvent: "input",
+      });
+      view.focus();
+    },
+    /** 画像の記法を段落として差し込み、代替テキストの位置にカーソルを置く */
+    insertImage(at: number, url: string) {
+      const { state } = view;
+      const from = Math.min(at, state.doc.length);
+      const line = state.doc.lineAt(from);
+      // 前後の段落とつながらないよう、空行で挟む
+      const filled = (n: number) =>
+        n >= 1 && n <= state.doc.lines && !!state.doc.line(n).text.trim();
+      const lead = state.sliceDoc(line.from, from).trim()
+        ? "\n\n"
+        : filled(line.number - 1)
+          ? "\n"
+          : "";
+      const tail = state.sliceDoc(from, line.to).trim()
+        ? "\n\n"
+        : filled(line.number + 1)
+          ? "\n"
+          : "";
+      view.dispatch({
+        changes: { from, insert: `${lead}![](${url})${tail}` },
+        selection: { anchor: from + lead.length + 2 },
+        scrollIntoView: true,
+        userEvent: "input.paste",
       });
       view.focus();
     },

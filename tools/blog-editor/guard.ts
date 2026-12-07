@@ -8,7 +8,7 @@ import type { IncomingMessage } from "node:http";
 export const EDITOR_HOST = "127.0.0.1";
 export const PREVIEW_HOST = "localhost";
 
-type Request = Pick<IncomingMessage, "method" | "headers"> & {
+type Request = Pick<IncomingMessage, "method" | "headers" | "url"> & {
   socket: { remoteAddress?: string; localPort?: number };
 };
 
@@ -37,8 +37,12 @@ export function rejectReason(req: Request): string | null {
 
   if (req.method !== "GET") {
     if (origin === undefined) return "エディタ画面から操作してください。";
-    // JSON を必須にして、フォーム送信などプリフライトなしの書き込みを防ぐ
-    if (headers["content-type"] !== "application/json")
+    // JSON か画像を必須にして、フォーム送信などプリフライトなしの書き込みを防ぐ
+    const type = headers["content-type"] ?? "";
+    const isImageUpload =
+      /^image\/[\w.+-]+$/.test(type) &&
+      new URL(req.url ?? "/", "http://x").pathname === "/__editor/api/images";
+    if (type !== "application/json" && !isImageUpload)
       return "JSON形式で送信してください。";
   }
   return null;
