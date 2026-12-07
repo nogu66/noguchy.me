@@ -43,7 +43,7 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
       },
       {
         day: 6,
-        title: "ターミナル「Rex」を Claude Code と使ってみた",
+        title: "モダンなターミナル「Rex」を使ってみた",
         url: "/posts/rex-terminal-with-claude-code/",
       },
     ],
