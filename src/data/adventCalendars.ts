@@ -51,6 +51,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "個人サイトを支える技術 ~ エディタ編 ~",
         url: "/posts/noguchy-me-tech-stack-editor/",
       },
+      {
+        day: 8,
+        title: "Raycast ビギナーを沼らせたい",
+        url: "/posts/raycast-numaraseru/",
+      },
     ],
   },
 ];
