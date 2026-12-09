@@ -56,6 +56,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "Raycast ビギナーを沼らせたい",
         url: "/posts/raycast-numaraseru/",
       },
+      {
+        day: 9,
+        title: "開発環境 ~ 2026 冬 ~",
+        url: "/posts/dev-env-2026-winter/",
+      },
     ],
   },
 ];
