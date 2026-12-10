@@ -61,6 +61,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "開発環境 ~ 2026 冬 ~",
         url: "/posts/dev-env-2026-winter/",
       },
+      {
+        day: 10,
+        title: "個人的パーソナルエージェントの活用方法",
+        url: "/posts/personal-agent-use-cases/",
+      },
     ],
   },
 ];
