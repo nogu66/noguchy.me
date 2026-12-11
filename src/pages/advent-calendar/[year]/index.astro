@@ -103,7 +103,7 @@ const isExternal = (url: string) => !url.startsWith("/");
                     rel: "noopener noreferrer",
                   })}
                 >
-                  <span class="flex items-center justify-between gap-2">
+                  <span class="advent-card-head">
                     {dayLabel}
                     <span class="advent-badge cw-label">
                       {PLATFORM_LABELS[entry.platform!]}
@@ -118,7 +118,7 @@ const isExternal = (url: string) => !url.startsWith("/");
                 </a>
               ) : (
                 <div class="advent-card">
-                  <span class="flex items-center justify-between gap-2">
+                  <span class="advent-card-head">
                     {dayLabel}
                     {entry && (
                       <span class="cw-label text-ink-subtle">予定</span>
@@ -225,6 +225,12 @@ const isExternal = (url: string) => !url.startsWith("/");
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+  .advent-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
   .advent-badge {
     flex-shrink: 0;
     padding: 2px 8px;
@@ -255,6 +261,20 @@ const isExternal = (url: string) => !url.startsWith("/");
     }
     .advent-weekday-inline {
       display: none;
+    }
+    /* Cells are too narrow for the number and badge side by side:
+       flatten the head so the badge sits at the bottom of the card */
+    .advent-card-head {
+      display: contents;
+    }
+    .advent-card-head > :last-child:not(:first-child) {
+      order: 1;
+      margin-top: auto;
+      align-self: flex-start;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .advent-title {
       font-size: 13px;
