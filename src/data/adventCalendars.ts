@@ -66,6 +66,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "個人的パーソナルエージェントの活用方法",
         url: "/posts/personal-agent-use-cases/",
       },
+      {
+        day: 11,
+        title: "Cygames の AWS 移行から、国内クラウドの現状を調べてみた",
+        url: "/posts/domestic-cloud-research/",
+      },
     ],
   },
 ];

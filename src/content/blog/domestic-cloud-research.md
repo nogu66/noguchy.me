@@ -3,10 +3,12 @@ title: "Cygames の AWS 移行を機に国内クラウドの現状を調べて�
 pubDatetime: 2026-12-11T09:00:00+09:00
 featured: false
 published: true
-tags: ["クラウド", "インフラ", "経済安全保障"]
+tags: ["adventcalendar", "クラウド", "インフラ", "経済安全保障"]
 description: "Cygames が『ウマ娘』など5タイトルを AWS へ移したニュースをきっかけに、国外クラウドへの依存の大きさ、国の政策、国内で選べるクラウドの選択肢、オンプレ人材の行方を調べてまとめました。"
 timezone: "Asia/Tokyo"
 ---
+
+[Advent Calendar 2026](/advent-calendar/2026/)の11日目です。
 
 ## はじめに
 
