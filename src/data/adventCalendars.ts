@@ -68,8 +68,13 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
       },
       {
         day: 11,
-        title: "Cygames の AWS 移行から、国内クラウドの現状を調べてみた",
+        title: "Cygames の AWS 移行を機に国内クラウドの現状を調べてみた",
         url: "/posts/domestic-cloud-research/",
+      },
+      {
+        day: 12,
+        title: "AI エージェント同士が会話できるツール「nenwa」を自作した話",
+        url: "/posts/nenwa-agent-messaging/",
       },
     ],
   },
