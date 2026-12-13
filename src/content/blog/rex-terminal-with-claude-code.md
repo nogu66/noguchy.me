@@ -1,7 +1,7 @@
 ---
 title: "モダンなターミナル「Rex」を使ってみた"
 pubDatetime: 2026-12-06T09:00:00+09:00
-featured: false
+featured: true
 published: true
 tags: ["rex", "terminal", "claudecode", "adventcalendar"]
 description: "ターミナルアプリ Rex を使ってみました。rex コマンドでタブやペインを操作する仕組みと、開発サーバーを別タブで起動してもらったときの流れ、使ってみた所感をまとめます。"
