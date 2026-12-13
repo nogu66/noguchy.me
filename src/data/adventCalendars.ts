@@ -76,6 +76,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "AI エージェント同士が会話できるツール「nenwa」を自作した話",
         url: "/posts/nenwa-agent-messaging/",
       },
+      {
+        day: 13,
+        title: "Rex を使い始めて１週間経ったけど、実際どう？",
+        url: "/posts/rex-after-a-week/",
+      },
     ],
   },
 ];
