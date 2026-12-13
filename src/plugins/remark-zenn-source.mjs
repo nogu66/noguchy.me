@@ -1,14 +1,14 @@
 /**
  * 標準パースで壊れる Zenn 構文をソース段階で raw HTML に変換し、再パースする。
  * - :::message / :::message alert / :::details タイトル（::::によるネスト対応）
- * - ![alt](url =250x) / ![alt](url =250x100) の画像幅指定
+ * - ![alt](url =250x) / ![alt](url =x400) / ![alt](url =250x100) の画像サイズ指定
  */
 export default function remarkZennSource() {
   const parse = this.parse.bind(this);
   return (tree, file) => {
     const original = String(file.value);
     const hasContainer = /^\s*:{3,}\S/m.test(original);
-    const hasImageSize = /=\d+x\d*\)/.test(original);
+    const hasImageSize = /=(\d+x\d*|x\d+)\)/.test(original);
     if (!hasContainer && !hasImageSize) return;
 
     // 先頭フロントマターは変換対象から除外（残っていれば）
@@ -114,12 +114,19 @@ function openTags(name, arg) {
   return null;
 }
 
+// Tailwind preflight sets `img { height: auto }`, which overrides the height
+// attribute, so a requested height is also written as an inline style.
+// Height only keeps the aspect ratio; width + height letterboxes via object-fit.
 function transformImageWidth(line) {
   return line.replace(
-    /!\[([^\]]*)\]\(([^)\s]+)\s+=(\d+)x(\d*)\)/g,
-    (_, alt, url, w, h) => {
-      const height = h ? ` height="${h}"` : "";
-      return `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="${w}"${height} />`;
+    /!\[([^\]]*)\]\(([^)\s]+)\s+=(\d*)x(\d*)\)/g,
+    (match, alt, url, w, h) => {
+      if (!w && !h) return match;
+      const width = w ? ` width="${w}"` : "";
+      const height = h
+        ? ` height="${h}" style="height:${h}px;${w ? "object-fit:contain" : "width:auto"}"`
+        : "";
+      return `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}"${width}${height} />`;
     }
   );
 }

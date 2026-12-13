@@ -62,6 +62,24 @@ describe("remark-zenn-source", () => {
     ]);
     expect(html).toContain('width="250"');
     expect(html).toContain('height="100"');
+    expect(html).toContain('style="height:100px;object-fit:contain"');
+  });
+
+  it("高さだけ =x400 → 縦横比を保って高さを固定", async () => {
+    const html = await render("![縦長](/images/a.png =x400)\n", [
+      remarkZennSource,
+    ]);
+    expect(html).toContain('<img src="/images/a.png"');
+    expect(html).not.toContain("width=");
+    expect(html).toContain('height="400"');
+    expect(html).toContain('style="height:400px;width:auto"');
+  });
+
+  it("=x だけ（数値なし）は変換しない", async () => {
+    const html = await render("![](https://ex.com/a.png =x)\n", [
+      remarkZennSource,
+    ]);
+    expect(html).not.toContain("height=");
   });
 
   it(":::details はタイトル省略時に既定値", async () => {

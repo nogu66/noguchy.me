@@ -49,6 +49,8 @@ graph TD
 
 ![Astroロゴ](https://docs.astro.build/assets/full-logo-light.png =300x)
 
+![高さ指定](https://docs.astro.build/assets/full-logo-light.png =x40)
+
 ![キャプション付き画像](https://docs.astro.build/assets/full-logo-light.png)
 _これはキャプションです_
 

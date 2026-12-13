@@ -52,7 +52,7 @@ pnpm run format
 - `:::message` / `:::message alert` / `:::details タイトル`（`::::` でネスト可）
 - KaTeX 数式（`$$` ブロック / `$` インライン）
 - mermaid 図（` ```mermaid `、クライアント描画）
-- 画像の幅指定 `![](url =250x)`・キャプション（画像直後の `*caption*`）
+- 画像のサイズ指定 `![](url =250x)`（幅）・`![](url =x400)`（高さ、縦長画像向け）・`![](url =250x100)`・キャプション（画像直後の `*caption*`）
 - コードのファイル名 `言語:ファイル名`・diff `diff 言語`
 - リンクカード（裸 URL の OGP カード化）・YouTube / X / GitHub / Gist 埋め込み・`@[youtube]` / `@[card]` / `@[tweet]` / `@[github]`
 
