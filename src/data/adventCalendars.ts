@@ -81,6 +81,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "Rex を使い始めて１週間経ったけど、実際どう？",
         url: "/posts/rex-after-a-week/",
       },
+      {
+        day: 14,
+        title: "Zenn の投稿上限と性善説の崩壊",
+        url: "/posts/zenn-rate-limit-and-good-faith/",
+      },
     ],
   },
 ];
