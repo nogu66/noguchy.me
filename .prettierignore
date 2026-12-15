@@ -11,6 +11,8 @@ public/sandbox
 !astro.news.config.ts
 !astro.editor.config.ts
 !wrangler.news.jsonc
+!wrangler.jsonc
+!/worker
 !/news-site
 !.prettierrc.mjs
 !package.json
