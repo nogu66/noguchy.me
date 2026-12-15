@@ -5,7 +5,7 @@ const PROXIES = [
   { prefix: "/sandbox", origin: "https://noguchy-sandbox.vercel.app" },
   {
     prefix: "/tools/qr",
-    origin: "https://qrcode-generator.pages.dev",
+    origin: "https://qrcode-generator-npj.pages.dev",
     trailingSlash: true,
   },
 ];

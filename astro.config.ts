@@ -39,6 +39,8 @@ export default defineConfig({
     }),
     mdx(),
     sitemap({
+      // Proxied apps under /tools/ are not built by Astro, so list them here.
+      customPages: [new URL("tools/qr/", SITE.website).href],
       filter: page =>
         (SITE.showArchives || !page.endsWith("/archives")) &&
         !page.includes("/welcome") &&
