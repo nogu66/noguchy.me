@@ -13,6 +13,8 @@
     "deploy:news": "pnpm run build:news && wrangler deploy --config wrangler.news.jsonc",
     "build": "astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/",
     "preview": "astro preview",
+    "preview:cf": "wrangler dev",
+    "deploy": "pnpm run build && wrangler deploy",
     "sync": "astro sync",
     "astro": "astro",
     "format:check": "prettier --check .",

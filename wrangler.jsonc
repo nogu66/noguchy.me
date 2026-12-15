@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "noguchy-me",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-09-14",
+  // Cut over: replace with routes for noguchy.me (custom_domain) once verified on workers.dev
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only proxied paths go through the Worker (see worker/index.js)
+    "run_worker_first": ["/sandbox", "/sandbox/*", "/tools/qr", "/tools/qr/*"],
+  },
+}
