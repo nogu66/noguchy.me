@@ -3,8 +3,8 @@
   "name": "noguchy-me",
   "main": "./worker/index.js",
   "compatibility_date": "2026-09-14",
-  // Cut over: replace with routes for noguchy.me (custom_domain) once verified on workers.dev
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "noguchy.me", "custom_domain": true }],
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
