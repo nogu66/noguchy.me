@@ -86,6 +86,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "Zenn の投稿上限と性善説の崩壊",
         url: "/posts/zenn-rate-limit-and-good-faith/",
       },
+      {
+        day: 15,
+        title: "自作QRコード作成アプリのすゝめ",
+        url: "/posts/qr-code-basics-and-generator/",
+      },
     ],
   },
 ];
