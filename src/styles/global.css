@@ -17,7 +17,6 @@ html[data-theme="light"] {
   --on-cobalt: #ffffff;
   --sale: #d63a3a;
   --sale-deep: #a82424;
-  --marker: #ffe58a;
   --shadow-soft: 0 2px 10px rgb(30 36 51 / 0.06);
   --shadow-lift: 0 10px 24px rgb(26 99 196 / 0.14);
   --scrim: rgb(30 36 51 / 0.5);
@@ -34,7 +33,6 @@ html[data-theme="dark"] {
   --on-cobalt: #0b1224;
   --sale: #ff6b6b;
   --sale-deep: #ff8a8a;
-  --marker: rgb(255 214 80 / 0.32);
   --shadow-soft: 0 2px 10px rgb(0 0 0 / 0.25);
   --shadow-lift: 0 10px 24px rgb(0 0 0 / 0.4);
   --scrim: rgb(0 0 0 / 0.6);

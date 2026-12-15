@@ -119,13 +119,9 @@
     }
   }
 
-  /* Blog-style accents: a marker under bold text, and code blocks that stay
-     dark in both themes. The news site keeps its own article typography. */
+  /* Blog code blocks stay dark in both themes. The news site keeps its own
+     article typography. */
   .app-prose:not(.news-article-body) {
-    :where(p, li) > strong {
-      background: linear-gradient(transparent 62%, var(--marker) 62%);
-    }
-
     .astro-code {
       @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
     }
