@@ -6,6 +6,9 @@
   "workers_dev": false,
   "routes": [{ "pattern": "noguchy.me", "custom_domain": true }],
   "preview_urls": true,
+  // The QR tool is its own Worker with no public URL; /tools/qr/* reaches it
+  // only through this binding.
+  "services": [{ "binding": "QR", "service": "qrcode-generator" }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
