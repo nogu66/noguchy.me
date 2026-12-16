@@ -89,11 +89,11 @@
     }
 
     blockquote {
-      @apply rounded-xl border-0 bg-light px-6 py-4 font-semibold wrap-break-word not-italic;
+      @apply border-0 border-l-4 border-border py-0 pl-4 font-normal wrap-break-word not-italic;
     }
 
     blockquote p {
-      @apply text-foreground-dark;
+      @apply text-foreground opacity-80 before:content-none after:content-none;
     }
 
     /* Xポストは埋め込み前のリンク表示と、変換後のウィジェットを中央揃えにする */
@@ -104,6 +104,8 @@
       width: fit-content;
       max-width: 100%;
       margin-inline: auto !important;
+      border: 0;
+      padding-left: 0;
     }
 
     details {
