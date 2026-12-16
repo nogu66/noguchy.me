@@ -91,6 +91,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "自作QRコード作成アプリのすゝめ",
         url: "/posts/qr-code-basics-and-generator/",
       },
+      {
+        day: 16,
+        title: "書店のデータ管理から学ぶ リアルタイムとバッチの使い分け",
+        url: "/posts/bookstore-realtime-and-batch/",
+      },
     ],
   },
 ];
