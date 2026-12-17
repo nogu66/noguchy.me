@@ -52,7 +52,7 @@ codex のセッションに、この API の戻り値の型を聞いて
 
 きっかけは、パーソナルエージェントの Grok Bot と Muse です。私はこの2つを、次の記事のとおり使い分けています。
 
-https://www.noguchy.me/posts/dev-env-2026-winter
+https://noguchy.me/posts/dev-env-2026-winter/
 
 Grok Bot には Webhook があるので、外から起こして連携できます。一方で、Muse には同じような仕組みがなく、そのままでは連携できませんでした。
 

@@ -14,7 +14,7 @@ timezone: "Asia/Tokyo"
 
 先日、このサイトを支える技術スタックについてまとめた記事を公開しました。
 
-https://www.noguchy.me/posts/noguchy-me-tech-stack
+https://noguchy.me/posts/noguchy-me-tech-stack/
 
 今回は、このサイトを運営するにあたり、**自作しているブラウザ型のエディタ**を紹介します。具体的には、プレビューとエディタを統合したようなローカルツールです。
 
@@ -66,7 +66,7 @@ https://www.noguchy.me/posts/noguchy-me-tech-stack
 
 次の記事で自作したエディタを紹介しているのですが、配布を前提に考えるとアプリとしてパッケージ化するのは良い選択肢だと考えています。一方で、個人的に使う程度であれば、ローカルサーバーに立ち上がる程度で十分だと思っています。
 
-https://www.noguchy.me/posts/calmpage-latex-editor/
+https://noguchy.me/posts/calmpage-latex-editor/
 
 エディタの起動と停止は、[Raycast](https://www.raycast.com/)のスクリプトコマンドを経由して実行しています。Raycastはランチャーアプリで、アプリの起動やスクリプトコマンド、クリップボードヒストリーなどの機能を持っています。Raycastについては、追々紹介できればと思います。
 

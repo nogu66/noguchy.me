@@ -23,12 +23,12 @@ const isActive = (path: string) => {
 };
 
 const navItems = [
-  { href: "/posts", label: "Posts" },
-  { href: "/tags", label: "Tags" },
-  { href: "/activities", label: "Activities" },
-  { href: "/advent-calendar", label: "Advent" },
-  { href: "/about", label: "About" },
-  ...(SITE.showArchives ? [{ href: "/archives", label: "Archives" }] : []),
+  { href: "/posts/", label: "Posts" },
+  { href: "/tags/", label: "Tags" },
+  { href: "/activities/", label: "Activities" },
+  { href: "/advent-calendar/", label: "Advent" },
+  { href: "/about/", label: "About" },
+  ...(SITE.showArchives ? [{ href: "/archives/", label: "Archives" }] : []),
 ];
 ---
 
@@ -107,7 +107,7 @@ const navItems = [
         </li>
         <li>
           <a
-            href="/terminal"
+            href="/terminal/"
             class:list={[
               "flex size-10 items-center justify-center rounded-full hover:bg-surface-soft hover:text-cobalt md:size-9",
               isActive("/terminal") ? "text-cobalt" : "text-ink-muted",

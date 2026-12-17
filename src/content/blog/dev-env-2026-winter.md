@@ -37,7 +37,7 @@ https://www.superlogical.com/rex
 
 Rex を使った所感は、次の記事にまとめています。
 
-https://www.noguchy.me/posts/rex-terminal-with-claude-code
+https://noguchy.me/posts/rex-terminal-with-claude-code/
 
 **Rex に乗り換えた理由をざっくりまとめると、次の3つです。**
 

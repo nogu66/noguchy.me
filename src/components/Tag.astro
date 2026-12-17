@@ -1,4 +1,7 @@
 ---
+import getListedPosts from "@/utils/getListedPosts";
+import getUniqueTags from "@/utils/getUniqueTags";
+
 export interface Props {
   tag: string;
   tagName: string;
@@ -6,14 +9,25 @@ export interface Props {
 }
 
 const { tag, tagName, size = "sm" } = Astro.props;
+
+// Tag pages are built from blog posts only. Talks and awards can carry tags no
+// post uses, and linking those would send crawlers to a 404.
+const hasPage = getUniqueTags(await getListedPosts()).some(t => t.tag === tag);
+const chipClass = ["cw-chip", { "cw-chip--sm": size === "sm" }];
 ---
 
 <li class="inline-block">
-  <a
-    href={`/tags/${tag}/`}
-    transition:name={tag}
-    class:list={["cw-chip", { "cw-chip--sm": size === "sm" }]}
-  >
-    <span aria-hidden="true">#</span>{tagName}
-  </a>
+  {
+    hasPage ? (
+      <a href={`/tags/${tag}/`} transition:name={tag} class:list={chipClass}>
+        <span aria-hidden="true">#</span>
+        {tagName}
+      </a>
+    ) : (
+      <span class:list={chipClass}>
+        <span aria-hidden="true">#</span>
+        {tagName}
+      </span>
+    )
+  }
 </li>
