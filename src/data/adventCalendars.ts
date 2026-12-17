@@ -96,6 +96,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "書店のデータ管理から学ぶ リアルタイムとバッチの使い分け",
         url: "/posts/bookstore-realtime-and-batch/",
       },
+      {
+        day: 17,
+        title: "AIネイティブなブラウザ「ego lite」を使ってみた",
+        url: "/posts/ego-lite-browser/",
+      },
     ],
   },
 ];
