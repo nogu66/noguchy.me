@@ -24,7 +24,7 @@ const pagePosts: ListedPost[] = [
 ];
 
 export const getListedPostPath = ({ href, id, filePath }: ListedPost) =>
-  href ?? getPath(id, filePath);
+  href ?? `${getPath(id, filePath)}/`;
 
 const getListedPosts = async (): Promise<ListedPost[]> => [
   ...(await getCollection("blog", ({ data }) => data.published)),

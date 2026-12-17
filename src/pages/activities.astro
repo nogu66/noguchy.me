@@ -42,7 +42,7 @@ const formatDate = (date: Date) => {
         ) : (
           <div class="grid gap-6 sm:grid-cols-2">
             {sortedTalks.map(talk => (
-              <a href={`/talks/${talk.id}`} class="cw-card">
+              <a href={`/talks/${talk.id}/`} class="cw-card">
                 {talk.data.ogpImage && (
                   <div class="aspect-video w-full overflow-hidden border-b border-line">
                     <img
@@ -162,7 +162,7 @@ const formatDate = (date: Date) => {
         ) : (
           <div class="grid gap-6 sm:grid-cols-2">
             {sortedAwards.map(award => (
-              <a href={`/awards/${award.id}`} class="cw-card">
+              <a href={`/awards/${award.id}/`} class="cw-card">
                 <div class="flex flex-1 flex-col p-6">
                   <h3 class="line-clamp-2 text-lg leading-snug">
                     {award.data.title}

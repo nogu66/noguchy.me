@@ -50,13 +50,13 @@ const tags = [...tagCounts]
 const talks = (await getCollection("talks")).map(({ id, data }) => ({
   label: "TALK",
   title: data.title,
-  href: `/talks/${id}`,
+  href: `/talks/${id}/`,
   time: data.date.getTime(),
 }));
 const awards = (await getCollection("awards")).map(({ id, data }) => ({
   label: "AWARD",
   title: `${data.title}（${data.award}）`,
-  href: `/awards/${id}`,
+  href: `/awards/${id}/`,
   time: data.date.getTime(),
 }));
 const activities = [...talks, ...awards]
@@ -97,10 +97,10 @@ const banner = [0, 1, 2, 3, 4]
 
 const menu = [
   { key: "H", label: "HOME", href: "/" },
-  { key: "P", label: "POSTS", href: "/posts" },
-  { key: "T", label: "TAGS", href: "/tags" },
-  { key: "A", label: "ABOUT", href: "/about" },
-  { key: "C", label: "ACTIVITIES", href: "/activities" },
+  { key: "P", label: "POSTS", href: "/posts/" },
+  { key: "T", label: "TAGS", href: "/tags/" },
+  { key: "A", label: "ABOUT", href: "/about/" },
+  { key: "C", label: "ACTIVITIES", href: "/activities/" },
 ];
 
 const description =
@@ -127,7 +127,7 @@ const description =
             </a>
           ))
         }
-        <a href="/terminal" class="on" aria-current="page">
+        <a href="/terminal/" class="on" aria-current="page">
           <span class="k">[/]</span>
           <span>TERMINAL</span>
         </a>

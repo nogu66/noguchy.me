@@ -123,7 +123,7 @@ flowchart LR
 
 ちなみに、昨日の記事で紹介したブログのエディタも、Raycast から起動できるようにしています。
 
-https://www.noguchy.me/posts/noguchy-me-tech-stack-editor
+https://noguchy.me/posts/noguchy-me-tech-stack-editor/
 
 <!-- TODO: 自作した拡張機能のスクリーンショット -->
 
