@@ -6,15 +6,25 @@
   "workers_dev": false,
   "routes": [{ "pattern": "noguchy.me", "custom_domain": true }],
   "preview_urls": true,
-  // The QR tool is its own Worker with no public URL; /tools/qr/* reaches it
-  // only through this binding.
-  "services": [{ "binding": "QR", "service": "qrcode-generator" }],
+  // The tools are their own Workers with no public URL; /tools/qr/* and
+  // /tools/mahjong/* reach them only through these bindings.
+  "services": [
+    { "binding": "QR", "service": "qrcode-generator" },
+    { "binding": "MAHJONG", "service": "mahjong-calc" },
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     // Only proxied paths go through the Worker (see worker/index.js)
-    "run_worker_first": ["/sandbox", "/sandbox/*", "/tools/qr", "/tools/qr/*"],
+    "run_worker_first": [
+      "/sandbox",
+      "/sandbox/*",
+      "/tools/qr",
+      "/tools/qr/*",
+      "/tools/mahjong",
+      "/tools/mahjong/*",
+    ],
   },
 }
