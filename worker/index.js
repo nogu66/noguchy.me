@@ -6,12 +6,13 @@
 const PROXIES = [
   { prefix: "/sandbox", origin: "https://noguchy-sandbox.vercel.app" },
   { prefix: "/tools/qr", binding: "QR", trailingSlash: true },
+  { prefix: "/tools/mahjong", binding: "MAHJONG", trailingSlash: true },
 ];
 
 export default {
   /**
    * @param {Request} request
-   * @param {{ ASSETS: { fetch: typeof fetch }, QR: { fetch: typeof fetch } }} env
+   * @param {{ ASSETS: { fetch: typeof fetch }, QR: { fetch: typeof fetch }, MAHJONG: { fetch: typeof fetch } }} env
    */
   async fetch(request, env) {
     const url = new URL(request.url);
