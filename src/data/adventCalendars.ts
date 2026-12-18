@@ -101,6 +101,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "AIネイティブなブラウザ「ego lite」を使ってみた",
         url: "/posts/ego-lite-browser/",
       },
+      {
+        day: 18,
+        title: "デジタル庁の「AI 駆動開発実践ガイドブック」を読んでみた",
+        url: "/posts/digital-agency-ai-driven-dev-guidebook/",
+      },
     ],
   },
 ];
