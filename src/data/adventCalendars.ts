@@ -106,6 +106,12 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "デジタル庁の「AI 駆動開発実践ガイドブック」を読んでみた",
         url: "/posts/digital-agency-ai-driven-dev-guidebook/",
       },
+      {
+        day: 19,
+        title:
+          "「ESP32 iPhone Agent」で iPhone を AI に操作させてみよう ~入門編~",
+        url: "/posts/esp32-iphone-agent/",
+      },
     ],
   },
 ];
