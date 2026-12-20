@@ -1,5 +1,5 @@
 ---
-title: "「ESP32 iPhone Agent」で iPhone を AI に操作させてみよう ~試行錯誤編~"
+title: "「ESP32 iPhone Agent」で iPhone を AI に操作させてみよう ~試行錯誤編①~"
 pubDatetime: 2026-12-20T21:00:00+09:00
 featured: false
 published: true

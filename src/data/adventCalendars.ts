@@ -115,7 +115,7 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
       {
         day: 20,
         title:
-          "「ESP32 iPhone Agent」で iPhone を AI に操作させてみよう ~試行錯誤編~",
+          "「ESP32 iPhone Agent」で iPhone を AI に操作させてみよう ~試行錯誤編①~",
         url: "/posts/esp32-iphone-agent-trial-and-error/",
       },
     ],
