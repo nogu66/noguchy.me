@@ -8,6 +8,10 @@ description: "小さな基板（XIAO ESP32S3）を使って AI に iPhone を操
 timezone: "Asia/Tokyo"
 ---
 
+:::message
+本記事のAmazonリンクはAmazonアソシエイトリンクを含みます
+:::
+
 [Advent Calendar 2026](/advent-calendar/2026/)の19日目です。
 
 AI に iPhone を操作させる「[ESP32 iPhone Agent](https://github.com/onehumanbeing/esp32-iphone-agent)」を試してみたのでまとめます。
@@ -26,7 +30,7 @@ https://github.com/onehumanbeing/esp32-iphone-agent
   - これはあってもなくてもいいです
   - あるとiPhone本体から給電するときに便利
 
-※ Amazon のリンクはアソシエイトリンクです。
+### 調達
 
 ## ESP32 iPhone Agent とは
 
