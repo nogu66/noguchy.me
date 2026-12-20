@@ -32,6 +32,16 @@ https://github.com/onehumanbeing/esp32-iphone-agent
 
 ### 調達
 
+素材の調達は、みんな大好き**秋月電子通商**です。秋葉原駅から少し歩いたところにあります。
+
+入り口近くにあったこともあり、滞在時間は5分もなかったです。
+
+![秋月電子通商](/images/esp32-iphone-agent/akiduki.jpg)
+
+今回使う**Seeed Studio XIAO ESP32S3**はこちらになります。
+
+![Seeed Studio XIAO ESP32S3](/images/esp32-iphone-agent/seeed-studio-xiao-esp32s3.jpg)
+
 ## ESP32 iPhone Agent とは
 
 **ESP32 iPhone Agent**とは、Henry Yuan さんが公開した小さな基板を間に挟んで、AI に iPhone を操作させるオープンソースの仕組みです。
