@@ -120,7 +120,7 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
       },
       {
         day: 21,
-        title: "基板を発注する前に JLCPCB を調べてみた",
+        title: "基板を発注できるJLCPCBってなんですか？",
         url: "/posts/jlcpcb-research/",
       },
     ],
