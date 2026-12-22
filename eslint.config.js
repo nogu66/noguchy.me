@@ -22,7 +22,7 @@ export default [
       ".local/news-editor/**",
       ".astro",
       "public/pagefind/**",
-      "public/games/uteba-hibiku/**",
+      "public/games/daken-yakou/**",
       ".claude/worktrees/**",
     ],
   },
