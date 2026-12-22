@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Wrap the Commit Quest game (written as a claude.ai Artifact page, which has no
 // <html>/<head>/<body>) into a full document with OGP tags at
-// public/git-bakery/index.html, and render ogp.html to public/git-bakery/ogp.png.
+// public/games/git-bakery/index.html, and render ogp.html to public/games/git-bakery/ogp.png.
 //
 // usage: node tools/git-bakery/build.mjs [path/to/game.html]
 //   default source: ~/workspace/commit-quest/index.html
@@ -21,14 +21,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
-const out = path.join(root, "public/git-bakery");
+const out = path.join(root, "public/games/git-bakery");
 const src =
   process.argv[2] ?? path.join(homedir(), "workspace/commit-quest/index.html");
 const chrome =
   process.env.CHROME ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
-const url = "https://noguchy.me/git-bakery/";
+const url = "https://noguchy.me/games/git-bakery/";
 const title = "Git ベーカリー";
 const desc =
   "Git は、ファイルの変更を記録しておき、あとから見返したり元に戻したりできる道具。町のパン屋さんのホームページ作りを手伝いながら、その使い方をゲームで覚えます。全 21 レベル、ブラウザでそのまま遊べます。";
@@ -43,8 +43,8 @@ const head = game
   .replace("<style>", "<style>\nbody{margin:0}\nimg{max-width:100%}");
 const body = game.slice(cut).trim();
 // the game references its illustrations as relative assets/…; pin them to the page's
-// folder so /git-bakery (no trailing slash) still finds them
-const pin = s => s.replace(/(["'(`])assets\//g, "$1/git-bakery/assets/");
+// folder so /games/git-bakery (no trailing slash) still finds them
+const pin = s => s.replace(/(["'(`])assets\//g, "$1/games/git-bakery/assets/");
 
 const html = `<!doctype html>
 <html lang="ja">
@@ -54,9 +54,9 @@ const html = `<!doctype html>
 <title>${title} | パン屋さんで覚える Git</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
-<link rel="icon" type="image/png" sizes="32x32" href="/git-bakery/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/git-bakery/assets/favicon-192.png">
-<link rel="apple-touch-icon" href="/git-bakery/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/games/git-bakery/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/games/git-bakery/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/games/git-bakery/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="noguchy.me">
 <meta property="og:locale" content="ja_JP">
@@ -73,7 +73,7 @@ const html = `<!doctype html>
 <meta name="twitter:title" content="${title} | パン屋さんで覚える Git">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${url}ogp.png">
-<link rel="preload" as="image" href="/git-bakery/assets/hero-bakery.webp">
+<link rel="preload" as="image" href="/games/git-bakery/assets/hero-bakery.webp">
 ${pin(head.trim())}
 </head>
 <body>

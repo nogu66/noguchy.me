@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import react from "@astrojs/react";
 import mdx from "@astrojs/mdx";
 import AutoImport from "astro-auto-import";
+import games from "./src/data/games.json";
 import remarkToc from "remark-toc";
 import remarkCollapse from "remark-collapse";
 import remarkZennSource from "./src/plugins/remark-zenn-source.mjs";
@@ -39,8 +40,11 @@ export default defineConfig({
     }),
     mdx(),
     sitemap({
-      // Proxied apps under /tools/ are not built by Astro, so list them here.
-      customPages: [new URL("tools/qr/", SITE.website).href],
+      // Proxied apps under /tools/ and the static games are not built by Astro, so list them here.
+      customPages: [
+        "tools/qr/",
+        ...games.map(game => `games/${game.slug}/`),
+      ].map(path => new URL(path, SITE.website).href),
       filter: page =>
         (SITE.showArchives || !page.endsWith("/archives")) &&
         !page.includes("/welcome") &&

@@ -1,5 +1,7 @@
-/commit-quest /git-bakery/ 308
-/commit-quest/* /git-bakery/:splat 308
+/commit-quest /games/git-bakery/ 308
+/commit-quest/* /games/git-bakery/:splat 308
+/git-bakery /games/git-bakery/ 308
+/git-bakery/* /games/git-bakery/:splat 308
 # Breadcrumbs link each path segment; these segments have no index page.
 /en/ /en/claude-mods-cheatsheet/ 301
 /talks/ /activities/ 301

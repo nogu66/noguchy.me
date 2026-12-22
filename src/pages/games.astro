@@ -1,0 +1,52 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/layouts/Main.astro";
+import games from "@/data/games.json";
+
+// ゲームの本体は public/games/<slug>/ に置いた静的ファイル。
+// 足すときは index.html と thumb.webp（1200x630 比）を置き、games.json に 1 件書く
+const list = games.toSorted((a, b) => b.date.localeCompare(a.date));
+const description = "ブラウザですぐ遊べる、無料の自作ゲーム。";
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("ja-JP", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+---
+
+<Layout title="Games | noguchy.me" description={description}>
+  <Header />
+  <Main pageTitle="Games" pageDesc={description}>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        list.map((game, i) => (
+          <a href={`/games/${game.slug}/`} class="cw-card" data-astro-reload>
+            <div class="aspect-[1200/630] w-full overflow-hidden border-b border-line">
+              <img
+                src={`/games/${game.slug}/thumb.webp`}
+                alt=""
+                width="960"
+                height="504"
+                class="h-full w-full object-cover"
+                loading={i < 2 ? "eager" : "lazy"}
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h2 class="text-lg leading-snug">{game.title}</h2>
+              <p class="cw-ui mt-1 text-cobalt">{game.tagline}</p>
+              <p class="mt-3 text-ink-muted">{game.description}</p>
+              <p class="cw-ui mt-auto pt-4 text-ink-muted">
+                {formatDate(game.date)}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </Main>
+  <Footer />
+</Layout>

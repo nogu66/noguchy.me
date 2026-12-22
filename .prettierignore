@@ -5,6 +5,7 @@
 !/src
 !/public
 public/sandbox
+public/games/daken-yakou
 !/.github
 !tsconfig.json
 !astro.config.ts
