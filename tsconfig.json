@@ -6,7 +6,8 @@
     "dist-news",
     ".wrangler",
     ".local/news-editor",
-    "public/pagefind"
+    "public/pagefind",
+    "public/games/daken-yakou"
   ],
   "compilerOptions": {
     "baseUrl": ".",

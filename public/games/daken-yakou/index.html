@@ -16,15 +16,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23a3261a'/><circle cx='16' cy='16' r='11' fill='%23f1e7cd'/><circle cx='16' cy='16' r='4' fill='%2317100c'/></svg>">
 <title>打鍵夜行 ~ NIGHT PARADE ~</title>
-  <script type="module" crossorigin src="./assets/index-CI84aCJx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C-gU869x.css">
+  <script type="module" crossorigin src="./assets/index-DHuMcz69.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Q4gLE2mt.css">
 </head>
 <body>
 <canvas id="view"></canvas>
 <div id="hud" hidden>
   <div id="score"><span class="num" id="pts">000000</span><div id="lives"></div></div>
   <div id="combo"><b class="num" id="cb"></b><span>連撃</span></div>
-  <div id="boss" hidden><span>大百足</span><i><u></u></i></div>
+  <div id="boss" hidden><span>大百足</span><i><s></s><u></u></i></div>
   <div id="toast" role="status"></div>
   <div id="hint"></div>
 </div>
@@ -35,15 +35,20 @@
 </svg>
 <div id="tags"></div>
 <div id="act"><p></p><h2></h2></div>
+<div id="demo" hidden><b>見本</b><span>何か押すと表紙へ</span></div>
+<div id="wipe"></div>
 <main id="title">
   <p class="lead">宵宮ガンタイピング</p>
   <h1>打鍵夜行</h1>
   <p class="en">~ NIGHT PARADE ~</p>
-  <p class="how">敵の言葉を打ち切ると、大筒が撃つ。<br>打ち始めてから<b id="sec">5</b>秒を過ぎると、不発。</p>
+  <p class="how">敵の言葉を打ち切ると、大筒が撃つ。<br>時間内に打ち切れないと、不発。</p>
+  <p class="pick">難しさを選ぶと始まる</p>
   <div id="menu"></div>
-  <p class="best" id="best"></p>
+  <button id="pick"></button>
+  <div id="touch"><p>遊ぶにはキーボードが要ります。<br>パソコンで開いてください。</p><div class="row"><button id="copy">リンクをコピー</button><button id="watch">見本を眺める</button></div></div>
 </main>
-<section id="again" class="veil" hidden><p>山車が止まった</p><b class="num" id="count">9</b><div id="againword"></div><small>打ち切れば、その場から続けられる（得点は半分）</small></section>
+<section id="map" hidden><header><h2></h2><p class="note"></p></header><div class="scroll"><div class="sheet"></div></div><footer><div class="go"></div><button id="mapback"></button></footer></section>
+<section id="again" class="veil" hidden><p>山車が止まった</p><b class="num" id="count">9</b><div id="againword"></div><small>打ち切れば、その場から続けられる（この面の得点は半分）</small></section>
 <section id="pause" class="veil" hidden><h2>小休止</h2><label>音量<input id="vol" type="range" min="0" max="100" value="80"></label><div class="row"><button id="resume">続ける<kbd>Esc</kbd></button><button id="quit">表紙へ戻る</button></div></section>
 <section id="result" hidden></section>
 <div id="load"><span>灯をともしています</span></div>
