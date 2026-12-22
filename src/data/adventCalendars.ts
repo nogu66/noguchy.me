@@ -123,6 +123,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "基板を発注できるJLCPCBってなんですか？",
         url: "/posts/jlcpcb-research/",
       },
+      {
+        day: 22,
+        title: "Claude Opus 5.6 が出たよ",
+        url: "/posts/claude-opus-5-6/",
+      },
     ],
   },
 ];
