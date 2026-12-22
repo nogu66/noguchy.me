@@ -5,6 +5,7 @@
 !/src
 !/public
 public/sandbox
+public/games/uteba-hibiku
 !/.github
 !tsconfig.json
 !astro.config.ts

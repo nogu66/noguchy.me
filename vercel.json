@@ -1,7 +1,9 @@
 {
   "redirects": [
-    { "source": "/commit-quest", "destination": "/git-bakery/", "permanent": true },
-    { "source": "/commit-quest/:path(.*)", "destination": "/git-bakery/:path", "permanent": true }
+    { "source": "/commit-quest", "destination": "/games/git-bakery/", "permanent": true },
+    { "source": "/commit-quest/:path(.*)", "destination": "/games/git-bakery/:path", "permanent": true },
+    { "source": "/git-bakery", "destination": "/games/git-bakery/", "permanent": true },
+    { "source": "/git-bakery/:path(.*)", "destination": "/games/git-bakery/:path", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sandbox", "destination": "https://noguchy-sandbox.vercel.app/" },
