@@ -6,6 +6,7 @@
 !/public
 public/sandbox
 public/games/daken-yakou
+public/games/kingyo-hitosukui
 !/.github
 !tsconfig.json
 !astro.config.ts
