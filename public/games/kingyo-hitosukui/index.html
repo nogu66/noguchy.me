@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>縁日金魚 ひとすくい</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="昔のゲームセンターにあった金魚すくいのメダルゲームを、ブラウザで。">
 <meta property="og:url" content="https://noguchy.me/games/kingyo-hitosukui/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="縁日金魚 ひとすくい">
 <meta property="og:title" content="縁日金魚 ひとすくい">
-<meta property="og:description" content="昔のゲームセンターにあった金魚すくいのメダルゲームを、ブラウザで。マウスだけで遊べます。">
+<meta property="og:description" content="昔のゲームセンターにあった金魚すくいのメダルゲームを、ブラウザで。スマホでもパソコンでも遊べます。">
 <meta property="og:image" content="https://noguchy.me/games/kingyo-hitosukui/ogp.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -19,13 +19,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='13' r='10' fill='%23fff8ea' stroke='%23c9301c' stroke-width='4'/%3E%3Cpath d='M21 21l8 8' stroke='%23c9301c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="./fonts/dela.woff" as="font" type="font/woff" crossorigin>
-  <script type="module" crossorigin src="./assets/index-20FxBPY2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CN8J7GJF.css">
+  <script type="module" crossorigin src="./assets/index-roG11z04.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CYjiR4s4.css">
 </head>
 <body>
 <canvas id="stage" aria-label="金魚すくいの盤面"></canvas>
 <div id="veil"><p>水を張っています</p><i><b></b></i></div>
-<div id="title" hidden><img src="./logo.webp" alt="縁日金魚 ひとすくい" width="1200" height="480"><button id="play" type="button">席にすわる</button><p>マウスだけで遊べます。メダルはこのゲームの中だけのもので、お金は使いません。</p></div>
+<div id="title" hidden><img src="./logo.webp" alt="縁日金魚 ひとすくい" width="1200" height="480"><button id="play" type="button">席にすわる</button><p>スマホは指だけ、パソコンはマウスだけで遊べます。メダルはこのゲームの中だけのもので、お金は使いません。</p></div>
+<div id="safe" aria-hidden="true"></div>
+<div class="deck" id="deckin" hidden></div><div class="deck" id="deckout" hidden><span id="take" hidden><b>0</b>まい とる</span></div>
 <div id="tags" aria-live="polite"></div>
 <div id="purse" hidden><b>0</b><span>まい</span></div>
 <button id="more" type="button" hidden>おかわり 20まい</button>
@@ -33,10 +35,10 @@
 <dialog id="panel" closedby="any" aria-labelledby="ph">
   <header><h2 id="ph">遊びかたと設定</h2><button id="close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24"><path class="w" d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <ol>
-    <li><b>入れる</b>投入口をクリック。押したままで続けて入ります。右クリックならどこからでも1枚。</li>
-    <li><b>ねらう</b>水の上でマウスを動かすと、ポイがついてきます。</li>
-    <li><b>すくう</b>クリックでひとすくい。メダル1枚でポイ1本です。たくさん重なったところを狙うほど、紙は破れやすくなります。</li>
-    <li><b>しまう</b>受け皿のメダルをクリックすると、カップに戻ります。</li>
+    <li><b>入れる</b><span class="pc">投入口をクリック。押したままで続けて入ります。右クリックならどこからでも1枚。</span><span class="sp">左下の投入口をタップ。押したままで続けて入ります。</span></li>
+    <li><b>ねらう</b><span class="pc">水の上でマウスを動かすと、ポイがついてきます。</span><span class="sp">水の上をなぞると、ポイが指の少し上についてきます。</span></li>
+    <li><b>すくう</b><span><span class="pc">クリックでひとすくい。</span><span class="sp">指をはなすと、ひとすくい。金魚を直接タップしてもすくえます。</span>メダル1枚でポイ1本です。たくさん重なったところを狙うほど、紙は破れやすくなります。</span></li>
+    <li><b>しまう</b><span>受け皿のメダルを<span class="pc">クリック</span><span class="sp">タップ</span>すると、カップに戻ります。</span></li>
   </ol>
   <dl>
     <div><dt>赤い金魚、メダカ3匹</dt><dd>1枚</dd></div><div><dt>出目金、琉金</dt><dd>2枚</dd></div><div><dt>金の金魚を3匹</dt><dd>しばらく破れない</dd></div><div><dt>かめ、かえる</dt><dd>わんさか</dd></div><div><dt>かにを5匹</dt><dd>かにまつり</dd></div>
