@@ -7,7 +7,8 @@
     ".wrangler",
     ".local/news-editor",
     "public/pagefind",
-    "public/games/daken-yakou"
+    "public/games/daken-yakou",
+    "public/games/kingyo-hitosukui"
   ],
   "compilerOptions": {
     "baseUrl": ".",

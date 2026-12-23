@@ -23,6 +23,7 @@ export default [
       ".astro",
       "public/pagefind/**",
       "public/games/daken-yakou/**",
+      "public/games/kingyo-hitosukui/**",
       ".claude/worktrees/**",
     ],
   },
