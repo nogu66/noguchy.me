@@ -128,6 +128,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "Claude Opus 5.6 が出たよ",
         url: "/posts/claude-opus-5-6/",
       },
+      {
+        day: 23,
+        title: "Opus 5.6 にゲームを作ってもらおう",
+        url: "/posts/opus-5-6-kingyo-game-dev/",
+      },
     ],
   },
 ];
