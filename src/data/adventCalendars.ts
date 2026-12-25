@@ -133,6 +133,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "Opus 5.6 にゲームを作ってもらおう",
         url: "/posts/opus-5-6-kingyo-game-dev/",
       },
+      {
+        day: 24,
+        title: "Grok Bot の新しいチケット予約機能はどう変わったか",
+        url: "/posts/grok-bot-movie-ticket/",
+      },
     ],
   },
 ];
