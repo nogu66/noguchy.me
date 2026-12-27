@@ -1,4 +1,4 @@
-// 遊びの流れ: 題 → 飛ぶ → 札を選ぶ → 舞い降りて見立てる → 昔の景色で答え合わせ → 帖に朱印
+// 遊びの流れ: 題 → 飛ぶ → 札を選ぶ → 舞い降りる → 昔の景色と由来 → 帖に朱印
 import * as THREE from 'three';
 import{uniforms as U,ll,ground,yOf,clamp,lerp,smooth}from'./world.js';import{imgTex}from'./world.js';import{buildScene,sceneMask}from'./props.js';import{UI}from'./ui.js';import{Sound}from'./audio.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),ERA=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
@@ -12,7 +12,7 @@ export class Game{
     this.blend=0;this.orb={az:0,r:90,h:55,azT:0,zoom:1};this.camP=V();this.camT=V();this.focus=null;this.titleT=0;this.view={x:0,y:0,tx:0,ty:0};
     this.sound=new Sound(this.save.mute);this.ui=new UI(this);this.input();this.snap=true;
   }
-  read(){const d={seals:{},best:0,mute:false,seen:false};try{return{...d,...JSON.parse(localStorage.getItem('miyakodori')||'{}')}}catch{return d}}
+  read(){const d={seals:{},mute:false,seen:false};try{return{...d,...JSON.parse(localStorage.getItem('miyakodori')||'{}')}}catch{return d}}
   write(){try{localStorage.setItem('miyakodori',JSON.stringify(this.save))}catch{}}
   // --- 操作
   input(){
@@ -57,7 +57,7 @@ export class Game{
     if(i===this.era)return;const from=ERA[this.era],to=ERA[i];U.uFrom.value.set(...from);U.uTo.value.set(...to);
     const o=c||this.target&&this.mode==='place'&&this.target||{x:this.pos.x,z:this.pos.z};U.uRc.value.set(o.x,o.z);U.uRr.value=-20;this.rip={r:-20,wait:0};this.era=i;this.sound.ripple(i);this.ui.era(i);
   }
-  answer(p,ok){const s=this.save.seals[p.id];this.save.seals[p.id]={ok:s?.ok||ok,t:s?.t||Date.now()};this.write();this.setEra(p.era,p);this.boostT=p.boost||0;ok?this.sound.right():this.sound.wrong()}
+  visit(p){if(!this.save.seals[p.id]){this.save.seals[p.id]={t:Date.now()};this.write();this.sound.stamp(.5)}this.setEra(p.era,p);this.boostT=p.boost||0}
   next(){ // まだ見ていない、近い所へ
     const c=this.target||{x:this.pos.x,z:this.pos.z};const rest=this.places.filter(p=>!this.save.seals[p.id]&&p!==this.target);if(!rest.length)return null;
     return rest.sort((a,b)=>Math.hypot(a.x-c.x,a.z-c.z)*(1.6-a.fame*.2)-Math.hypot(b.x-c.x,b.z-c.z)*(1.6-b.fame*.2))[0]}

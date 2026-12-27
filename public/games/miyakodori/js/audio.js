@@ -17,8 +17,6 @@ export class Sound{
   wing(){for(let i=0;i<4;i++)this.noise(520,.8,i*.17,.16,.32-.05*i,240)}
   arrive(){this.note(5,0,.28);this.note(7,.16,.24);this.note(10,.34,.26)}
   tap(){this.note(8,0,.14)}
-  right(){[5,6,7,8,9,10,12].forEach((n,i)=>this.note(n,i*.075,.26));this.note(15,.75,.3);this.stamp(.45)}
-  wrong(){this.note(6,0,.26);this.note(5,.22,.26);this.stamp(.45)}
   stamp(t){this.noise(130,.9,t,.09,1.1,70)}
   ripple(i){this.noise(180,.5,0,2.6,.5,1300);if(i)[12,11,10,8,7,6,5].forEach((n,k)=>this.note(n,.1+k*.09,.12));else[5,6,7,8,10].forEach((n,k)=>this.note(n,.1+k*.09,.12))}
   update(v,alt,dt,mode){if(!this.c)return;const t=this.c.currentTime;this.wg.gain.setTargetAtTime(mode==='place'?.10:clampv(.10+v*.0016,.1,.34),t,.6);this.wf.frequency.setTargetAtTime(260+Math.min(v,160)*4+Math.sin(t*.7)*60,t,.5);
