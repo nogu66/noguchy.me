@@ -38,14 +38,14 @@ export class UI{
     const nw=!s;g.visit(p);this.tell(p,nw);pn.classList.remove('off');if(nw){this.mark(p);this.count()}
   }
   tell(p,nw){
-    const g=this.g,pn=$('#panel'),nx=g.next();
+    const g=this.g,pn=$('#panel');
     const yr=ERAS[p.era];
     pn.innerHTML=`<div class="sheet">${this.head(p)}<div class="res"><div><p class="v">${esc(p.yomi)}　${esc(p.ward)}</p><p class="s">${esc(p.short)}</p></div>${seal(p,nw?'new':'')}</div>
     <p class="st">${rubi(esc(p.story))}</p>${p.look?`<p class="lo"><b>景色を見る</b>　${esc(p.look)}</p>`:''}
     <dl class="fc"><dt>確かさ</dt><dd>${esc(p.certainty)}（${CERT[p.certainty]||''}）</dd>${p.others?`<dt>別の話</dt><dd>${esc(p.others)}</dd>`:''}${p.first?`<dt>初出</dt><dd>${esc(p.first)}</dd>`:''}<dt>時期</dt><dd>${esc(p.yearLabel)}</dd><dt>景色</dt><dd>土地は${yr[0]}（${yr[1]}）の${p.era===1?'地図から':'想定図'}。建物や人は${p.past?`${p.past}の姿を`:''}想像で描いています</dd></dl>
     <details><summary>調べた資料</summary><ul>${p.sources.map(q=>`<li><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.title)}</a></li>`).join('')}</ul></details>
-    <div class="bt">${nx?`<button class="pri" id="p-next">次は${esc(nx.name)}へ</button>`:''}<button class="sec" id="p-era">${g.era?'今の景色':'昔の景色'}</button><button class="sec" id="p-fly">空へ戻る</button></div></div>`;
-    if($('#p-next'))$('#p-next').onclick=()=>g.goto(nx);
+    <div class="bt"><button class="sec" id="p-era">${g.era?'今の景色':'昔の景色'}</button><button class="sec" id="p-fly">空へ戻る</button></div></div>`;
+    
     $('#p-fly').onclick=()=>g.leave();$('#p-era').onclick=()=>{const old=g.era!==0;g.setEra(old?0:p.era,p);g.boostT=old?0:(p.boost||0)};
     if(Object.keys(g.save.seals).length===g.places.length&&nw)setTimeout(()=>this.tip('七十五の名、すべてに朱印がそろいました',8),1800);
   }

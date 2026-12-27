@@ -58,9 +58,6 @@ export class Game{
     const o=c||this.target&&this.mode==='place'&&this.target||{x:this.pos.x,z:this.pos.z};U.uRc.value.set(o.x,o.z);U.uRr.value=-20;this.rip={r:-20,wait:0};this.era=i;this.sound.ripple(i);this.ui.era(i);
   }
   visit(p){if(!this.save.seals[p.id]){this.save.seals[p.id]={t:Date.now()};this.write();this.sound.stamp(.5)}this.setEra(p.era,p);this.boostT=p.boost||0}
-  next(){ // まだ見ていない、近い所へ
-    const c=this.target||{x:this.pos.x,z:this.pos.z};const rest=this.places.filter(p=>!this.save.seals[p.id]&&p!==this.target);if(!rest.length)return null;
-    return rest.sort((a,b)=>Math.hypot(a.x-c.x,a.z-c.z)*(1.6-a.fame*.2)-Math.hypot(b.x-c.x,b.z-c.z)*(1.6-b.fame*.2))[0]}
   update(dt){
     const A=this.app,k=this.keys;
     if(this.rip){const r=this.rip;r.r+=dt*(26+Math.max(0,r.r)*1.15);U.uRr.value=r.r;if(r.r>4200){U.uFrom.value.copy(U.uTo.value);U.uRr.value=1e6;this.rip=null}}
