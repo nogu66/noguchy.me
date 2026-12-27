@@ -1,0 +1,3006 @@
+[
+{
+"id": "hibiya",
+"name": "日比谷",
+"yomi": "ひびや",
+"ward": "千代田区",
+"lat": 35.675,
+"lon": 139.759,
+"kind": "水辺",
+"yearLabel": "天正18年ごろ",
+"short": "海に​「ひび」を​立てた​遠浅の​入江",
+"story": "江戸時代のはじめまで、いまの皇居外苑から新橋にかけては日比谷入江という海でした。浅瀬には、魚をとるために竹や木の枝を立てた「ひび」が並び、それが地名になったとされます。海苔を育てるひびと説く本もありますが、養殖が広まるのは江戸時代のことです。大永6年（1526）の北条氏の文書には「比々谷村」と出てきます。入江は徳川家康の江戸入りのあと埋め立てられ、大名屋敷になりました。",
+"look": "皇居の東側まで海が入り込み、浅瀬にひびが並んでいる",
+"certainty": "有力",
+"others": "『日本歴史地名大系』も「ヒビが立ち並んでいたためか」と推定の形で書いており、裏づけとなる古い記録は示されていません。",
+"first": "大永6年（1526）北条家朱印状写に「比々谷村」",
+"sources": [
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「日比谷」",
+"url": "https://www.ndl.go.jp/landmarks/sights/hibiya"
+},
+{
+"title": "コトバンク「日比谷」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E6%97%A5%E6%AF%94%E8%B0%B7-612224"
+},
+{
+"title": "千代田区 町名由来板：霞ヶ関",
+"url": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chomeiyuraiban/choumei/kasumigaseki.html"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 82,
+"h": 43,
+"az": -0.36
+}
+},
+{
+"id": "yaesu",
+"name": "八重洲",
+"yomi": "やえす",
+"ward": "中央区",
+"lat": 35.679,
+"lon": 139.7612,
+"kind": "人",
+"yearLabel": "慶長のころ",
+"short": "オランダ人ヤン・ヨーステンの​名",
+"story": "慶長5年（1600）、オランダ船リーフデ号が九州に流れ着きました。乗っていたヤン・ヨーステンは徳川家康に仕え、江戸城の内堀沿いに屋敷をもらいます。日本での名は耶楊子（やようす）で、住まいのあたりは「やよす河岸」と呼ばれ、八重洲の字になりました。東京駅の東側が八重洲という町になったのは昭和29年（1954）です。",
+"look": "東京駅の西、江戸城の内堀に沿った岸に屋敷がある",
+"certainty": "定説",
+"others": "",
+"first": "",
+"sources": [
+{
+"title": "中央区 町名由来：八重洲二丁目・京橋地区",
+"url": "https://www.city.chuo.lg.jp/a0043/kusei/gaiyou/choumei/kyobashi/yaesu2chomekyobasitiku.html"
+},
+{
+"title": "コトバンク「八重洲」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E5%85%AB%E9%87%8D%E6%B4%B2-647536"
+},
+{
+"title": "千代田区観光協会「デ・リーフデ号像」",
+"url": "https://visit-chiyoda.tokyo/app/spot/detail/839"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 67,
+"h": 34,
+"az": -0.36
+}
+},
+{
+"id": "yurakucho",
+"name": "有楽町",
+"yomi": "ゆうらくちょう",
+"ward": "千代田区",
+"lat": 35.6736,
+"lon": 139.7628,
+"kind": "人",
+"yearLabel": "慶長のころ",
+"short": "織田有楽斎の​屋敷跡​「有楽原」",
+"story": "織田信長の弟で茶人の織田有楽斎が、関ヶ原の戦いのあと数寄屋橋門のあたりに屋敷をもらったと伝わります。その跡地が有楽原と呼ばれ、明治5年（1872）に有楽町という町名になりました。ただ、この話が書物に出るのは明和9年（1772）の『再校江戸砂子』からで、有楽斎の江戸屋敷は確かめられないとする学者もいます。",
+"look": "江戸城の外堀の内側、数寄屋橋のたもとに空き地が広がる",
+"certainty": "諸説",
+"others": "埋め立て地の湿地を「浦が原」と呼び、それが有楽原に変わった可能性もあると、地名研究家の谷川彰英は述べています。",
+"first": "明和9年（1772）『再校江戸砂子』に有楽原",
+"sources": [
+{
+"title": "千代田区 町名由来板：有楽町",
+"url": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chomeiyuraiban/choumei/yuraku.html"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 有楽町",
+"url": "https://www.nippon.com/ja/japan-topics/c13302/"
+},
+{
+"title": "コトバンク「有楽町」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E6%9C%89%E6%A5%BD%E7%94%BA-144903"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 67,
+"h": 36,
+"az": 2.4
+}
+},
+{
+"id": "ginza",
+"name": "銀座",
+"yomi": "ぎんざ",
+"ward": "中央区",
+"lat": 35.6735,
+"lon": 139.7671,
+"kind": "仕事",
+"yearLabel": "慶長17年",
+"short": "幕府の​銀貨を​造った​役所の​名",
+"story": "銀座は、幕府のために銀貨を造る役所の名でした。慶長17年（1612）に駿府、いまの静岡市から江戸の京橋の南へ移され、あたりの町は新両替町と名づけられます。人々は役所の名をとって銀座とも呼びました。役所は1800年ごろに蛎殻町へ移りましたが、呼び名はそのまま残り、明治2年（1869）に正式な町名になりました。",
+"look": "京橋の南、東海道に沿った町屋の中に銀貨を造る役所がある",
+"certainty": "定説",
+"others": "",
+"first": "『銀座書留』に慶長17年の銀座取建の記事",
+"sources": [
+{
+"title": "中央区 町名由来：銀座・銀座西地区",
+"url": "https://www.city.chuo.lg.jp/a0043/kusei/gaiyou/choumei/kyobashi/ginza.html"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「江戸期までの銀座・京橋」",
+"url": "https://smtrc.jp/town-archives/city/ginza/index.html"
+},
+{
+"title": "コトバンク「銀座」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E9%8A%80%E5%BA%A7-54177"
+}
+],
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 69,
+"h": 38,
+"az": 2.0
+}
+},
+{
+"id": "tsukiji",
+"name": "築地",
+"yomi": "つきじ",
+"ward": "中央区",
+"lat": 35.6665,
+"lon": 139.7723,
+"kind": "水辺",
+"yearLabel": "万治元年",
+"short": "大火の​あと​海に​築いた​土地",
+"story": "明暦3年（1657）の大火で、江戸の町は広く焼けました。幕府は翌年から、町の瓦礫や残土を使い、木挽町の先の海辺を埋め立てます。海に新しく築いた土地なので、築地と呼ばれました。浅草の近くで焼けた本願寺もここへ移り、まわりには大名屋敷や町ができます。土地を囲む掘割には、船が荷を運んで出入りしました。",
+"look": "木挽町の先の浅い海が、掘割に囲まれた新しい土地に変わる",
+"certainty": "定説",
+"others": "",
+"first": "",
+"sources": [
+{
+"title": "中央区 町名由来：築地地区",
+"url": "https://www.city.chuo.lg.jp/a0043/kusei/gaiyou/choumei/kyobashi/tsukiji.html"
+},
+{
+"title": "コトバンク「築地」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E7%AF%89%E5%9C%B0-99102"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「築地」",
+"url": "https://www.ndl.go.jp/landmarks/sights/tsukiji"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 79,
+"h": 43,
+"az": -0.36
+}
+},
+{
+"id": "tsukishima",
+"name": "月島",
+"yomi": "つきしま",
+"ward": "中央区",
+"lat": 35.6629,
+"lon": 139.7792,
+"kind": "水辺",
+"yearLabel": "明治25年",
+"short": "月見の​名所​「月の​岬」に​ちなむ​島",
+"story": "隅田川の河口にたまる土砂をさらい、その土で海を埋めた島です。明治25年（1892）に月島一号地ができました。中央区は、東京湾を望む月見の名所「月の岬」（今の港区三田や高輪の高台とされる）にちなみ、当時の東京市参事会が決議して名づけたと説明しています。新しく築いた島だから「築島」だった、という説も広く知られています。",
+"look": "佃島の南の浅瀬に、まっすぐな岸の平らな島が生まれる",
+"certainty": "諸説",
+"others": "海に新しく築いた島の意味の「築島」がもとで、のちに月の字を当てたとする説があります。",
+"first": "",
+"sources": [
+{
+"title": "中央区 町名由来：月島地区",
+"url": "https://www.city.chuo.lg.jp/a0043/kusei/gaiyou/choumei/tsukishima/tsukishima.html"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「明治期以降の月島・佃周辺」",
+"url": "https://smtrc.jp/town-archives/city/tokyo-bay/p04.html"
+},
+{
+"title": "コトバンク「月島」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E6%9C%88%E5%B3%B6-99109"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 82,
+"h": 43,
+"az": 2.5
+}
+},
+{
+"id": "tsukuda",
+"name": "佃",
+"yomi": "つくだ",
+"ward": "中央区",
+"lat": 35.6681,
+"lon": 139.783,
+"kind": "人",
+"yearLabel": "正保元年",
+"short": "摂津国佃村から​来た​漁師の​島",
+"story": "摂津国の佃村、いまの大阪市西淀川区の漁師たちが、名主の森孫右衛門に従って江戸へ下りました。幕府に魚を納める役をつとめ、鉄砲洲の沖に干潟をもらって、百間四方の島を築きます。正保元年（1644）、ふるさとの村の名をとって佃島と名づけたと伝わります。昭和42年（1967）の住居表示で「島」が取れ、佃になりました。",
+"look": "石川島の南に、漁師の家と住吉神社の小さな島が寄り添う",
+"certainty": "定説",
+"others": "「佃」はもともと、領主が直接営む田を指す言葉です。",
+"first": "正保元年（1644）に命名と伝わる",
+"sources": [
+{
+"title": "中央区 町名由来：佃地区",
+"url": "https://www.city.chuo.lg.jp/a0043/kusei/gaiyou/choumei/tsukishima/tsukuda.html"
+},
+{
+"title": "中央区民文化財「佃島渡船場跡」",
+"url": "https://www.city.chuo.lg.jp/a0052/bunkakankou/rekishi/bunkazai/kuminbunkazai/tsukudajimatosenbaato.html"
+},
+{
+"title": "コトバンク「佃島」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E4%BD%83%E5%B3%B6-99167"
+}
+],
+"past": "江戸時代",
+"era": 1,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 53,
+"h": 29,
+"az": 0.5
+}
+},
+{
+"id": "nihonbashi",
+"name": "日本橋",
+"yomi": "にほんばし",
+"ward": "中央区",
+"lat": 35.6837,
+"lon": 139.7744,
+"kind": "道と宿",
+"yearLabel": "慶長8年",
+"short": "日本国の​人が​集まって​架けた​橋",
+"story": "慶長8年（1603）、江戸の町割りのときに新しく架けられた橋です。江戸初期の様子を書いた『慶長見聞集』は、江戸の大普請に日本国の人が集まって架けた橋なので日本橋と名づけた、と記しています。翌年には街道の起点と定められ、一里塚もここから数えました。橋の名は、のちに町の名としても使われるようになります。",
+"look": "江戸城の堀から海へ流れる川に、木の橋がひとつ架かる",
+"certainty": "諸説",
+"others": "丸太二本の「二本橋」がもとだとする池田弥三郎の説や、諸国への道のりをここから定めたためとする『御府内備考』の説があります。",
+"first": "『慶長見聞集』に命名の話",
+"sources": [
+{
+"title": "『慶長見聞集』巻之一（ウィキソース、橋名の記事）",
+"url": "https://ja.wikisource.org/wiki/%E6%85%B6%E9%95%B7%E8%A6%8B%E8%81%9E%E9%9B%86/%E5%B7%BB%E4%B9%8B%E4%B8%80"
+},
+{
+"title": "『慶長見聞集』巻之五（ウィキソース、架橋年の記事）",
+"url": "https://ja.wikisource.org/wiki/%E6%85%B6%E9%95%B7%E8%A6%8B%E8%81%9E%E9%9B%86/%E5%B7%BB%E4%B9%8B%E4%BA%94"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「日本橋」",
+"url": "https://www.ndl.go.jp/landmarks/sights/nihonbashi"
+},
+{
+"title": "中央区観光協会特派員ブログ「日本橋」名の由来（3）",
+"url": "https://tokuhain.chuo-kanko.or.jp/archive/2016/07/post-3525.html"
+},
+{
+"title": "ウィキペディア「日本橋（東京都中央区の橋）」",
+"url": "https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E6%A9%8B_(%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E3%81%AE%E6%A9%8B)"
+}
+],
+"past": "江戸時代",
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 34,
+"h": 12.5,
+"az": -0.37
+}
+},
+{
+"id": "kasumigaseki",
+"name": "霞が関",
+"yomi": "かすみがせき",
+"ward": "千代田区",
+"lat": 35.6762,
+"lon": 139.7511,
+"kind": "道と宿",
+"yearLabel": "古代（伝承）",
+"short": "霞のかなたを​望んだと​いう​関所",
+"story": "日本武尊が蝦夷に備えて関所を置いた、という言い伝えのある土地です。関から雲や霞を隔てて遠くを望めたので、霞が関と呼ばれたといいます。武蔵国を通る奥州への道の関とされますが、正しい場所は分かっていません。江戸時代には大名屋敷が並び、広重が坂の景色を錦絵に描きました。明治5年（1872）に町の名になります。",
+"look": "西の高台から、東に広がる入江を見下ろす坂の上に関がある",
+"certainty": "伝承",
+"others": "和歌の「霞の関」は特定の場所を指さないとの見方があり、多摩市関戸にも同じ地名があります。",
+"first": "",
+"sources": [
+{
+"title": "千代田区文化財サイト「霞が関跡」",
+"url": "https://www.edo-chiyoda.jp/knainobunkazai/bunkazaisign_hyochu_setsumeiban/2/2/133.html"
+},
+{
+"title": "千代田区 町名由来板：霞ヶ関",
+"url": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chomeiyuraiban/choumei/kasumigaseki.html"
+},
+{
+"title": "コトバンク「霞が関」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E9%9C%9E%E3%81%8C%E9%96%A2-44684"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「霞が関」",
+"url": "https://www.ndl.go.jp/landmarks/sights/kasumigaseki"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 67,
+"h": 33,
+"az": 1.9
+}
+},
+{
+"id": "kojimachi",
+"name": "麹町",
+"yomi": "こうじまち",
+"ward": "千代田区",
+"lat": 35.6838,
+"lon": 139.7432,
+"kind": "仕事",
+"yearLabel": "江戸のはじめ",
+"short": "幕府の​麹御用を​つとめた​店の​町",
+"story": "江戸城の半蔵門から四谷へのびる甲州街道に沿った町です。千代田区の由来板は、幕府の麹の御用をつとめた麹屋三四郎が一丁目の堀端に住んだので麹町になった、という話を先に挙げています。その一方で、武蔵国の役所があった府中へ通じる「国府路」の町とする説も有力だとしていて、どれか一つには決まっていません。",
+"look": "半蔵門の前から西へ、尾根の上の街道に店が並ぶ",
+"certainty": "諸説",
+"others": "府中の国府へ向かう「国府路」の町とする説、大名や旗本の屋敷に挟まれた「小路町」とする説があります。",
+"first": "",
+"sources": [
+{
+"title": "千代田区 町名由来板：麹町一丁目",
+"url": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chomeiyuraiban/choumei/kojimachi-1.html"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「麹町」",
+"url": "https://www.ndl.go.jp/landmarks/sights/kojimachi"
+},
+{
+"title": "コトバンク「麹町」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E9%BA%B9%E7%94%BA-62215"
+}
+],
+"era": 1,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 64,
+"h": 33,
+"az": -0.36
+}
+},
+{
+"id": "hanzomon",
+"name": "半蔵門",
+"yomi": "はんぞうもん",
+"ward": "千代田区",
+"lat": 35.6839,
+"lon": 139.7456,
+"kind": "人",
+"yearLabel": "慶長13年ごろ",
+"short": "服部半蔵の​屋敷が​門の​近くに​あった",
+"story": "江戸城の西の門で、前の道は甲州街道につながります。徳川家康に仕えた服部半蔵が、配下の伊賀者とともにこの近くに屋敷をもらっていたことが、名の由来とされます。慶長のころの絵図には、もう「半蔵」の名をつけた口が見えます。いまにつながる門は、元和6年（1620）に伊達政宗ら東国の大名7人が築きました。",
+"look": "江戸城の西の端、甲州街道が堀に突き当たる所に門がある",
+"certainty": "有力",
+"others": "山王祭に出る象の山車が門につかえて、半分だけしか入らなかったからという話も伝わります。",
+"first": "『慶長江戸図』（1608年）に半蔵の名の口",
+"sources": [
+{
+"title": "千代田区文化財サイト「半蔵門」",
+"url": "https://www.edo-chiyoda.jp/knainobunkazai/bunkazaisign_hyochu_setsumeiban/1/5/98.html"
+},
+{
+"title": "千代田区観光協会「半蔵門」",
+"url": "https://visit-chiyoda.tokyo/app/spot/detail/656"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「「麹町」と「番町」」",
+"url": "https://smtrc.jp/town-archives/city/kojimachi/index.html"
+},
+{
+"title": "コトバンク「半蔵門」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E5%8D%8A%E8%94%B5%E9%96%80-118221"
+},
+{
+"title": "ニッポン旅マガジン「半蔵門」",
+"url": "https://tabi-mag.jp/tk1699/"
+}
+],
+"era": 1,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 57,
+"h": 29,
+"az": -0.36
+}
+},
+{
+"id": "kanda",
+"name": "神田",
+"yomi": "かんだ",
+"ward": "千代田区",
+"lat": 35.6933,
+"lon": 139.7656,
+"kind": "寺社",
+"yearLabel": "奈良時代（伝承）",
+"short": "神に​供える​米を​作った​田",
+"story": "神社に供える米を作る田を神田といいます。このあたりに伊勢神宮へ初穂を納める田があり、それが地名になったとされます。こうした田は「みとしろ」とも呼ばれ、明治5年（1872）に名づけられた美土代町はこの話にちなみます。永禄2年（1559）の北条氏の帳面『小田原衆所領役帳』に神田の名があるので、江戸の町ができる前からの地名です。",
+"look": "神田山のふもとの低い土地に、神に供える稲の田が広がる",
+"certainty": "諸説",
+"others": "神田明神の社伝は、社を建てた真神田氏の名にちなむとします。どちらの説にも確かな証拠はありません。",
+"first": "永禄2年（1559）『小田原衆所領役帳』に神田",
+"sources": [
+{
+"title": "千代田区 町名由来板：美土代町",
+"url": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chomeiyuraiban/choumei/mitoshiro.html"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 神田",
+"url": "https://www.nippon.com/ja/japan-topics/c13320/"
+},
+{
+"title": "コトバンク「神田」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E7%A5%9E%E7%94%B0-49172"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「近世までの歴史（神田）」",
+"url": "https://smtrc.jp/town-archives/city/kanda/index.html"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 67,
+"h": 34,
+"az": -0.36
+}
+},
+{
+"id": "ochanomizu",
+"name": "御茶ノ水",
+"yomi": "おちゃのみず",
+"ward": "文京区",
+"lat": 35.7015,
+"lon": 139.763,
+"kind": "水辺",
+"yearLabel": "慶長・元和のころ",
+"short": "将軍家の​お茶に​使った​寺の​水",
+"story": "神田川の北の岸、湯島の台地の西寄りに、高林寺という寺がありました。その境内に出る水がとてもよかったので将軍家に献上され、お茶に使われたことが、土地の名になったと伝わります。寺は明暦3年（1657）の大火のあと、いまの文京区向丘へ移りました。名前だけが残り、やがて川の南側もこの名で呼ばれるようになります。",
+"look": "神田川の深い谷の北岸に、水のわく高林寺がある",
+"certainty": "有力",
+"others": "",
+"first": "",
+"sources": [
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「御茶の水」",
+"url": "https://www.ndl.go.jp/landmarks/sights/ochanomizu"
+},
+{
+"title": "コトバンク「お茶の水」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E3%81%8A%E8%8C%B6%E3%81%AE%E6%B0%B4-1283451"
+},
+{
+"title": "ウィキペディア「高林寺（文京区）」",
+"url": "https://ja.wikipedia.org/wiki/%E9%AB%98%E6%9E%97%E5%AF%BA_(%E6%96%87%E4%BA%AC%E5%8C%BA)"
+},
+{
+"title": "ウィキペディア「御茶ノ水」",
+"url": "https://ja.wikipedia.org/wiki/%E5%BE%A1%E8%8C%B6%E3%83%8E%E6%B0%B4"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 55,
+"h": 28,
+"az": 0.35
+}
+},
+{
+"id": "akihabara",
+"name": "秋葉原",
+"yomi": "あきはばら",
+"ward": "千代田区",
+"lat": 35.6985,
+"lon": 139.774,
+"kind": "寺社",
+"yearLabel": "明治3年",
+"short": "火よけの​神を​まつった​空き地",
+"story": "明治2年（1869）12月の大火で、神田の相生町のあたりが焼けました。東京府は焼け跡を火よけの空き地にし、翌年、火をしずめる鎮火社をまつります。人々は火伏せで名高い秋葉さまの社だと思い、空き地を「秋葉の原」などと呼びました。鉄道を通すため、社は明治21年（1888）にいまの台東区松が谷へ移っています。",
+"look": "神田川の北、町屋の中に広い空き地と小さな社がある",
+"certainty": "定説",
+"others": "鎮火社が初めから秋葉の神をまつっていたのか、人々の思い込みだったのかは、資料によって説明が分かれます。",
+"first": "『武江年表』に秋葉原（あきばはら）",
+"sources": [
+{
+"title": "コトバンク「秋葉原」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E7%A7%8B%E8%91%89%E5%8E%9F-24600"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 秋葉原",
+"url": "https://www.nippon.com/ja/japan-topics/c13319/"
+},
+{
+"title": "東洋経済オンライン（日比谷図書文化館学芸員の解説）",
+"url": "https://toyokeizai.net/articles/-/98479"
+},
+{
+"title": "さんたつ「秋葉神社の火渡りの神事」",
+"url": "https://san-tatsu.jp/news/474674/"
+}
+],
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 58,
+"h": 31,
+"az": 1.2
+}
+},
+{
+"id": "ueno",
+"name": "上野",
+"yomi": "うえの",
+"ward": "台東区",
+"lat": 35.7125,
+"lon": 139.7735,
+"kind": "地形",
+"yearLabel": "室町時代",
+"short": "低地を​見おろす台地の​上の​野",
+"story": "東の低い土地から見ると、ここは小高い岡で、上には草の茂る野が広がっていました。その地形から上野と呼ばれたとする『江戸往古図説』の説が、有力とされています。永禄2年（1559）の北条氏の帳面『小田原衆所領役帳』に「江戸上野」と出てくるので、江戸時代に屋敷をもらった藤堂高虎の国元、伊賀上野から名を移したという話は時代が合いません。",
+"look": "不忍池の東に、草の茂る平らな台地がのびている",
+"certainty": "有力",
+"others": "平安時代の小野篁が上野国の任を終えて住んだとする説などがあります。",
+"first": "永禄2年（1559）『小田原衆所領役帳』に江戸上野",
+"sources": [
+{
+"title": "nippon.com 山手線「駅名」ストーリー 上野",
+"url": "https://www.nippon.com/ja/japan-topics/c13317/"
+},
+{
+"title": "コトバンク「上野」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E4%B8%8A%E9%87%8E-33923"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「上野」",
+"url": "https://www.ndl.go.jp/landmarks/sights/uenohirokoji"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0.5,
+"tune": {
+"r": 76,
+"h": 38,
+"az": 2.4
+}
+},
+{
+"id": "asakusa",
+"name": "浅草",
+"yomi": "あさくさ",
+"ward": "台東区",
+"lat": 35.7147,
+"lon": 139.7968,
+"kind": "草木",
+"yearLabel": "治承5年",
+"short": "草の​浅く​茂る、​川べりの​土地",
+"story": "草深い武蔵野の中で、ここは草が浅く茂る土地だったのでこの名がついた、というのがいちばん広く知られた説です。隅田川の岸の少し高くなった土地で、浅草寺のまわりに古くから人が住んでいました。鎌倉幕府の歴史書『吾妻鏡』には、治承5年（1181）、鶴岡八幡宮を建てるために浅草の大工を鎌倉へ招いた話が出てきます。",
+"look": "隅田川の西岸、浅い草地の中に浅草寺のお堂が立つ",
+"certainty": "諸説",
+"others": "アイヌ語で「海を越す」、チベット語で「聖者のいる所」の意味とする説なども『台東区史』に紹介されています。",
+"first": "『吾妻鏡』治承5年（1181）の条に浅草の大工",
+"sources": [
+{
+"title": "コトバンク「浅草」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E6%B5%85%E8%8D%89-24992"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「浅草」",
+"url": "https://www.ndl.go.jp/landmarks/sights/asakusa"
+},
+{
+"title": "ウィキペディア「浅草」（『台東区史』の諸説を引用）",
+"url": "https://ja.wikipedia.org/wiki/%E6%B5%85%E8%8D%89"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 64,
+"h": 33,
+"az": 2.6
+}
+},
+{
+"id": "kototoi",
+"name": "言問",
+"yomi": "こととい",
+"ward": "墨田区",
+"lat": 35.7185,
+"lon": 139.8091,
+"kind": "人",
+"yearLabel": "明治のはじめ",
+"short": "業平の​歌から​とった​団子の​名",
+"story": "平安の歌人、在原業平が隅田川で「名にし負はば いざ言問はむ 都鳥」と詠みました。明治のはじめ、向島の茶店の主人、外山佐吉が、客の花城翁のすすめで、この歌から団子を「言問団子」と名づけます。店は評判になり、昭和3年（1928）にできた橋は言問橋となりました。業平の渡しは、橋より上流の橋場のあたりとされます。",
+"look": "隅田川の東の堤に桜が並び、小さな茶店が団子を出している",
+"certainty": "有力",
+"others": "橋の名は店の名からではなく、業平の歌からじかにとったともいわれます。",
+"first": "歌は『古今和歌集』『伊勢物語』、地名は明治以降",
+"sources": [
+{
+"title": "東都のれん会「言問団子」（6代目当主の談話）",
+"url": "https://norenkai.net/?p=10014"
+},
+{
+"title": "ARTISTIAN「向島 言問団子」（『風俗』『江戸から東京へ』などを引用）",
+"url": "http://artistian.net/kototoidango/"
+},
+{
+"title": "All About「言問団子」の名の由来",
+"url": "https://allabout.co.jp/gm/gc/325067/"
+},
+{
+"title": "レファレンス協同データベース（台東区立中央図書館）橋場の渡し",
+"url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000297685&page=ref_view"
+},
+{
+"title": "ニッポン旅マガジン「言問橋」",
+"url": "https://tabi-mag.jp/tk0750/"
+},
+{
+"title": "ウィキペディア「言問橋」",
+"url": "https://ja.wikipedia.org/wiki/%E8%A8%80%E5%95%8F%E6%A9%8B"
+}
+],
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 53,
+"h": 26,
+"az": 0.25
+}
+},
+{
+"id": "ryogoku",
+"name": "両国",
+"yomi": "りょうごく",
+"ward": "墨田区",
+"lat": 35.6934,
+"lon": 139.7893,
+"kind": "道と宿",
+"yearLabel": "寛文元年",
+"short": "武蔵と​下総、​二つの​国に​架かる​橋",
+"story": "明暦3年（1657）の大火では、隅田川に橋がなかったため、多くの人が逃げ場を失いました。幕府は橋を架けることを決め、万治2年（1659）に仮の橋を架け、寛文元年（1661）に仕上げたといわれます。はじめは大橋と呼ばれましたが、西の岸が武蔵国、東の岸の本所が下総国に属していたので、両国橋の名になりました。やがて橋の名が、両岸の町の名にもなります。",
+"look": "隅田川に長い木の橋が架かり、東の岸に回向院が見える",
+"certainty": "定説",
+"others": "",
+"first": "『御府内備考』に両国橋の名の由来",
+"sources": [
+{
+"title": "コトバンク「両国橋」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E4%B8%A1%E5%9B%BD%E6%A9%8B-659231"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「両国橋」",
+"url": "https://www.ndl.go.jp/landmarks/sights/ryogokubashi"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「江戸の拡大と両国の発展」",
+"url": "https://smtrc.jp/town-archives/city/honjo/index.html"
+},
+{
+"title": "コトバンク「両国」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E4%B8%A1%E5%9B%BD-149962"
+}
+],
+"past": "江戸時代",
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 71,
+"h": 34,
+"az": 1.45
+}
+},
+{
+"id": "fukagawa",
+"name": "深川",
+"yomi": "ふかがわ",
+"ward": "江東区",
+"lat": 35.6865,
+"lon": 139.7973,
+"kind": "人",
+"yearLabel": "慶長元年",
+"short": "村を​開いた​深川八郎右衛門の​名",
+"story": "徳川家康が江戸に入ったころ、ここは一面に萱の茂る海辺の低地でした。慶長元年（1596）、摂津国から来た深川八郎右衛門たちが、小名木川の北を開いて村をつくります。村は八郎右衛門の苗字をとって深川村となり、その名は家康が命じたとも伝わります。村の鎮守だった深川神明宮は、いまも江東区の森下にあります。",
+"look": "小名木川の北、萱の原を切り開いた畑の中に小さな社がある",
+"certainty": "定説",
+"others": "",
+"first": "慶長元年（1596）に深川村が成立と伝わる",
+"sources": [
+{
+"title": "江東区の地名由来（江東区）",
+"url": "https://www.city.koto.lg.jp/103020/bunkasports/bunka/joho/6379.html"
+},
+{
+"title": "コトバンク「深川」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E6%B7%B1%E5%B7%9D-123729"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「水の都・深川」",
+"url": "https://smtrc.jp/town-archives/city/fukagawa/index.html"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 67,
+"h": 34,
+"az": -0.36
+}
+},
+{
+"id": "kiba",
+"name": "木場",
+"yomi": "きば",
+"ward": "江東区",
+"lat": 35.6706,
+"lon": 139.804,
+"kind": "仕事",
+"yearLabel": "元禄14年",
+"short": "材木を​蓄えた​水辺の​置き場",
+"story": "江戸の町なかの材木置き場は、火事を大きくするもとでした。幕府は寛永18年（1641）の大火のあと、置き場を隅田川の東へ移させます。場所は何度か変わり、元禄14年（1701）に15人の材木問屋がこの埋め立て地に移って、土手と堀を整えました。2年後に木場町という名がつき、昭和の後半に新木場へ移るまで材木の町でした。",
+"look": "海ぎわの埋め立て地に、丸太を浮かべた四角い堀が並ぶ",
+"certainty": "定説",
+"others": "",
+"first": "元禄16年（1703）に木場町が成立",
+"sources": [
+{
+"title": "江東区の地名由来（江東区）",
+"url": "https://www.city.koto.lg.jp/103020/bunkasports/bunka/joho/6379.html"
+},
+{
+"title": "コトバンク「木場」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E6%9C%A8%E5%A0%B4-51382"
+},
+{
+"title": "国立国会図書館 錦絵と写真でめぐる日本の名所「木場」",
+"url": "https://www.ndl.go.jp/landmarks/sights/kiba"
+},
+{
+"title": "江東区「1641年～1701年頃 江戸のまちで大火相次ぐ」",
+"url": "https://www.city.koto.lg.jp/promotion/kotocity/edo.html"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 62,
+"h": 31,
+"az": 1.9
+}
+},
+{
+"id": "toyosu",
+"name": "豊洲",
+"yomi": "とよす",
+"ward": "江東区",
+"lat": 35.6553,
+"lon": 139.7928,
+"kind": "願い",
+"yearLabel": "昭和12年",
+"short": "「豊かな​洲に」と​願った​新しい​土地",
+"story": "大正の終わりから昭和のはじめにかけて、東京湾の浅瀬を埋め立ててできた土地です。はじめは番号で「5号地」と呼ばれていました。昭和12年（1937）7月、将来の発展を願って「豊かな洲」になるようにと、豊洲の町名がついたといわれます。その2年後には造船所の新しい工場ができ、戦後は東京の電気やガスを支える基地になりました。",
+"look": "越中島の南の海に、まだ建物の少ない平らな土地が広がる",
+"certainty": "有力",
+"others": "",
+"first": "昭和12年（1937）7月に町名を設定",
+"sources": [
+{
+"title": "江東区の地名由来（江東区）",
+"url": "https://www.city.koto.lg.jp/103020/bunkasports/bunka/joho/6379.html"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「豊洲の歴史」",
+"url": "https://smtrc.jp/town-archives/city/tokyo-bay/p06.html"
+},
+{
+"title": "UR都市機構「豊洲2・3丁目地区」資料（年表）",
+"url": "https://www.ur-net.go.jp/produce/case/lrmhph0000001xfk-att/toyosu.pdf"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 82,
+"h": 41,
+"az": 2.3
+}
+},
+{
+"id": "kameido",
+"name": "亀戸",
+"yomi": "かめいど",
+"ward": "江東区",
+"lat": 35.7041,
+"lon": 139.8252,
+"kind": "合成",
+"yearLabel": "中世（伝承）",
+"short": "亀の​形の​島と、​名井​「亀ヶ井」",
+"story": "昔ここは海に浮かぶ小さな島で、形が亀に似ていたので亀島と呼ばれたと伝わります。また、亀の形の井桁から水のわく、亀ヶ井という古い井戸もありました。島の名と井戸の名がまじって亀井戸となり、のちに「井」の字が抜けて亀戸と書くようになったといわれます。島にまつられたという香取神社が、いまもあります。",
+"look": "海が退いたあとの水辺に、亀の背のような低い島が残る",
+"certainty": "諸説",
+"others": "江東区は、井戸の説と島の説を別々に挙げ、さらに「かみど（神戸）」だったとする説も紹介しています。",
+"first": "『田園簿』（江戸前期）に亀戸村",
+"sources": [
+{
+"title": "江東区の地名由来（江東区）",
+"url": "https://www.city.koto.lg.jp/103020/bunkasports/bunka/joho/6379.html"
+},
+{
+"title": "コトバンク「亀戸」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E4%BA%80%E6%88%B8-46815"
+},
+{
+"title": "三井住友トラスト不動産 このまちアーカイブス「郊外の賑わいと都市化（深川・城東）」",
+"url": "https://smtrc.jp/town-archives/city/fukagawa/p04.html"
+},
+{
+"title": "コトバンク「亀戸村」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E4%BA%80%E6%88%B8%E6%9D%91-3044601"
+},
+{
+"title": "ノムコム 街から「亀戸」",
+"url": "https://www.nomu.com/machikara/5066/"
+}
+],
+"past": "中世の言い伝え",
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 64,
+"h": 31,
+"az": -0.36
+}
+},
+{
+"id": "kinshicho",
+"name": "錦糸町",
+"yomi": "きんしちょう",
+"ward": "墨田区",
+"lat": 35.6979,
+"lon": 139.813,
+"kind": "水辺",
+"yearLabel": "万治のころ",
+"short": "岸の​堀​「岸堀」から​錦糸堀へ",
+"story": "本所は、明暦の大火のあとに堀をめぐらせて湿った土地を開いた町です。その東寄りの堀が錦糸堀と呼ばれ、明治のはじめ、堀の名から錦糸町ができました。『本所区史』は、江戸の文政のころの書き上げを引いて、錦糸堀はもと「岸堀」だったと記しています。堀のそばには材木蔵があり、その岸に沿って町が並んでいました。",
+"look": "まっすぐな堀がごばんの目に走り、岸に蔵と材木が並ぶ",
+"certainty": "諸説",
+"others": "琴や三味線の糸を作る家があったから、朝日や夕日で水面が錦の糸のように光ったから、という説もあります。",
+"first": "文政の書上に「岸堀」（『本所区史』）",
+"sources": [
+{
+"title": "錦糸三和町会「錦糸町のむかし」（『本所区史』を引用）",
+"url": "https://kinshisanwa.sakura.ne.jp/%E9%8C%A6%E7%B3%B8%E7%94%BA%E3%81%AE%E3%82%80%E3%81%8B%E3%81%97"
+},
+{
+"title": "コトバンク「錦糸町」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E9%8C%A6%E7%B3%B8%E7%94%BA-54215"
+},
+{
+"title": "edo→tokyo「錦糸町の地名の由来」",
+"url": "https://edokara.tokyo/conts/2022/01/24/1677"
+},
+{
+"title": "ウィキペディア「錦糸町」",
+"url": "https://ja.wikipedia.org/wiki/%E9%8C%A6%E7%B3%B8%E7%94%BA"
+}
+],
+"era": 1,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 60,
+"h": 31,
+"az": -0.36
+}
+},
+{
+"id": "shibamata",
+"name": "柴又",
+"yomi": "しばまた",
+"ward": "葛飾区",
+"lat": 35.7584,
+"lon": 139.8753,
+"kind": "地形",
+"yearLabel": "養老5年",
+"short": "川の​又に​できた​島​「嶋俣」",
+"story": "奈良の正倉院に残る養老5年（721）の戸籍に、下総国葛飾郡大嶋郷の「嶋俣里」という村が出てきます。いまの柴又のあたりと考えられています。川が又に分かれる所に土砂がたまり、低い土地の中に島のような高まりができたので、この名がついたとみられます。字は戦国時代に柴俣、江戸時代に柴又と変わっていきました。",
+"look": "川が分かれる低地の中に、島のような高まりがある",
+"certainty": "有力",
+"others": "",
+"first": "養老5年（721）の戸籍に「嶋俣里」",
+"sources": [
+{
+"title": "葛飾区「柴又の位置、成り立ち」（資料4）",
+"url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/028/120/shiryou4.pdf"
+},
+{
+"title": "コトバンク「柴又村」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E6%9F%B4%E5%8F%88%E6%9D%91-3044975"
+},
+{
+"title": "江戸川区の地名(3) 葛西（江戸川区 解説シート8-3）",
+"url": "https://www.city.edogawa.tokyo.jp/documents/9203/8-03.pdf"
+},
+{
+"title": "葛飾区史 第1章（葛飾の風土と自然）",
+"url": "https://www.city.katsushika.lg.jp/history/history/pdf/6_1%E7%AB%A0%E3%82%A6%E3%82%A7%E3%83%96%E6%8E%B2%E8%BC%89%E7%94%A8.pdf"
+},
+{
+"title": "ニッポン旅マガジン「柴又八幡神社」",
+"url": "https://tabi-mag.jp/tk1061/"
+}
+],
+"past": "奈良時代",
+"era": 2,
+"fame": 2,
+"boost": 0.5,
+"tune": {
+"r": 64,
+"h": 29,
+"az": 2.7
+}
+},
+{
+"id": "kasai",
+"name": "葛西",
+"yomi": "かさい",
+"ward": "江戸川区",
+"lat": 35.671,
+"lon": 139.8799,
+"kind": "合成",
+"yearLabel": "平安時代の後半",
+"short": "葛飾郡を​川で​分けた​西の​側",
+"story": "奈良時代の葛飾郡は、いまの千葉県市川市を中心に、西は隅田川まで広がる大きな郡でした。11世紀ごろ、太日河と呼ばれた今の江戸川を境に二つに分かれ、西側が葛西、東側が葛東と呼ばれます。平安時代の後期には豊島氏の一族がここに入り、葛西氏を名乗りました。いまは江戸川区の南の地域をさす名になっています。",
+"look": "大きな川の西側に、海まで続く低い土地が広がる",
+"certainty": "定説",
+"others": "",
+"first": "",
+"sources": [
+{
+"title": "江戸川区の地名(3) 葛西（江戸川区 解説シート8-3）",
+"url": "https://www.city.edogawa.tokyo.jp/documents/9203/8-03.pdf"
+},
+{
+"title": "コトバンク「葛西」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E8%91%9B%E8%A5%BF-461565"
+},
+{
+"title": "江戸川区 解説シート1-4「中世の人びと」",
+"url": "https://www.city.edogawa.tokyo.jp/documents/9196/1-04.pdf"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 76,
+"h": 36,
+"az": -0.36
+}
+},
+{
+"id": "odaiba",
+"name": "お台場",
+"yomi": "おだいば",
+"ward": "港区",
+"lat": 35.6335,
+"lon": 139.7715,
+"kind": "仕事",
+"yearLabel": "嘉永7年",
+"short": "黒船に​備えて​海に​築いた​大砲の​台場",
+"story": "嘉永6年（1853）にペリーの艦隊が来ると、幕府は品川沖に大砲を据える人工の島、台場を築き始めました。計画は11基で、海の上に完成したのは5基です。幕府の施設なので敬って「御台場」と呼ばれ、これが地名になりました。残る島は第三台場と第六台場の二つで、今の街は後の埋立地に広がっています。",
+"look": "沖に石垣の島が点々と並ぶ。今の街の場所はまだ海",
+"certainty": "定説",
+"others": "",
+"first": "嘉永6年(1853)の築造令に「台場」",
+"sources": [
+{
+"title": "港区「地名の歴史（芝浦港南地区）」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-shibaura.html"
+},
+{
+"title": "港区「写真今昔物語 第7話 第三台場」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/koho/konjaku/konjaku07.html"
+},
+{
+"title": "刀剣ワールド「日本にある台場」（「御」を付けた呼び方の説明）",
+"url": "https://www.meihaku.jp/arquebus-basic/battery-japan/"
+},
+{
+"title": "コトバンク「台場」（世界大百科事典、日本国語大辞典ほか）",
+"url": "https://kotobank.jp/word/%E5%8F%B0%E5%A0%B4"
+}
+],
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 79,
+"h": 40,
+"az": 2.3
+}
+},
+{
+"id": "shinagawa",
+"name": "品川",
+"yomi": "しながわ",
+"ward": "品川区",
+"lat": 35.6171,
+"lon": 139.7436,
+"kind": "水辺",
+"yearLabel": "元暦元年",
+"short": "目黒川の​河口あたりの​古い​呼び名",
+"story": "品川の名は平安時代の末にはありました。元暦元年（1184）の源頼朝の文書に「品川郷」が見えます。由来は定まっていませんが、目黒川の河口のあたりを古く「品川」と呼び、それが土地の名になったという説がよく挙げられます。ただ、なぜ「品」なのかは分かっていません。中世には港があり、のちに東海道の品川宿が川をはさんで南北に並びました。",
+"look": "目黒川が海へ出る所。旧東海道のすぐ東まで波が寄せる",
+"certainty": "諸説",
+"others": "目黒川の古名「下無川」が転じた説、高輪に対し品のよい地形なので「品が輪」とした説、鎧に使う品革を染めた土地という説。",
+"first": "元暦元年(1184)源頼朝下文(田代文書)",
+"sources": [
+{
+"title": "しながわ観光協会「品川逍遙 目黒川」",
+"url": "https://shinagawa-kanko.or.jp/wp-content/uploads/2018/03/megurogawa.pdf"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 品川",
+"url": "https://www.nippon.com/ja/japan-topics/c13305/"
+},
+{
+"title": "コトバンク「品川」（日本歴史地名大系、日本大百科全書）",
+"url": "https://kotobank.jp/word/%E5%93%81%E5%B7%9D"
+},
+{
+"title": "国立国会図書館「錦絵と写真でめぐる日本の名所 品川」",
+"url": "https://www.ndl.go.jp/landmarks/details/detail396.html"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 67,
+"h": 33,
+"az": -0.36
+}
+},
+{
+"id": "takanawa",
+"name": "高輪",
+"yomi": "たかなわ",
+"ward": "港区",
+"lat": 35.6359,
+"lon": 139.7331,
+"kind": "道と宿",
+"yearLabel": "大永4年",
+"short": "高台の​まっすぐな​道​「高縄手道」",
+"story": "「高縄手道」を略した「高縄」がもとの名とされます。縄手はまっすぐな道のことです。江戸時代より前の道は海辺ではなく、三田から高輪へ続く丘の上を通っていました。大永4年（1524）に北条氏綱と上杉朝興が戦った場所として、軍記に「高縄の原」が出てきます。「高輪」の字に落ち着くのは江戸時代です。",
+"look": "丘の背を南北に走る一本道。東の崖下はすぐ海",
+"certainty": "有力",
+"others": "『吾妻鏡』に見える高鼻和太郎の名にちなむ説。船乗りが陸を「高」と呼んだことから高縄手といった説。",
+"first": "大永4年(1524)の合戦の記事(北条記)",
+"sources": [
+{
+"title": "港区「地名の歴史（高輪地区）」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-takanawa.html"
+},
+{
+"title": "港区「地名の歴史（芝地区）」（田町の項に丘の上の旧道）",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-shiba.html"
+},
+{
+"title": "国立国会図書館「錦絵と写真でめぐる日本の名所 高輪」",
+"url": "https://www.ndl.go.jp/landmarks/details/detail173.html"
+},
+{
+"title": "コトバンク「高輪」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E9%AB%98%E8%BC%AA"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 65,
+"h": 34,
+"az": 2.75
+}
+},
+{
+"id": "mita",
+"name": "三田",
+"yomi": "みた",
+"ward": "港区",
+"lat": 35.6552,
+"lon": 139.7415,
+"kind": "仕事",
+"yearLabel": "承平5年ごろ",
+"short": "朝廷に​納める​米を​作った​「御田」",
+"story": "平安時代の辞書『和名類聚抄』に、武蔵国荏原郡の「御田郷」という名が載っています。今の港区三田から白金、目黒区三田までを含む広い郷でした。御田は、朝廷に納める米を作る田のこととされます。伊勢神宮の田とみる説もあります。「三田」と書く例は、大永4年（1524）の北条氏綱の文書に見えます。",
+"look": "古川沿いの低地に水田が広がり、南に三田の丘が続く",
+"certainty": "有力",
+"others": "伊勢神宮や御田八幡神社の領地の田とする説、公の田とする説。",
+"first": "承平5年(935)ごろ『和名類聚抄』御田郷",
+"sources": [
+{
+"title": "港区「地名の歴史（芝地区）」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-shiba.html"
+},
+{
+"title": "目黒区「目黒の地名 三田」",
+"url": "https://www.city.meguro.tokyo.jp/shougaigakushuu/bunkasports/areanavi/mita.html"
+},
+{
+"title": "コトバンク「三田」（日本歴史地名大系、世界大百科事典ほか）",
+"url": "https://kotobank.jp/word/%E4%B8%89%E7%94%B0"
+}
+],
+"past": "古代",
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 60,
+"h": 29,
+"az": 2.0
+}
+},
+{
+"id": "azabu",
+"name": "麻布",
+"yomi": "あざぶ",
+"ward": "港区",
+"lat": 35.6536,
+"lon": 139.7329,
+"kind": "仕事",
+"yearLabel": "永禄2年",
+"short": "麻を​育て、​布を​織っていた​村",
+"story": "今の元麻布のあたりの農民が麻の布を作っていたことから付いた名とされます。文献に現れるのは永禄2年（1559）の『小田原衆所領役帳』で、字は「阿佐布」でした。江戸時代には麻生、浅府などとも書かれ、「麻布」に落ち着くのは明暦元年（1655）ごろです。港区は、この由来を確かではないとしています。",
+"look": "台地の斜面に麻の畑。善福寺の屋根が谷に見える",
+"certainty": "諸説",
+"others": "「浅生」や「浅茅生」が変わったという説。",
+"first": "永禄2年(1559)小田原衆所領役帳「阿佐布」",
+"sources": [
+{
+"title": "港区「地名の歴史（麻布地区）」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-azabu.html"
+},
+{
+"title": "コトバンク「麻布」（日本国語大辞典、世界大百科事典ほか）",
+"url": "https://kotobank.jp/word/%E9%BA%BB%E5%B8%83"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 60,
+"h": 31,
+"az": 1.1
+}
+},
+{
+"id": "roppongi",
+"name": "六本木",
+"yomi": "ろっぽんぎ",
+"ward": "港区",
+"lat": 35.6628,
+"lon": 139.7314,
+"kind": "草木",
+"yearLabel": "寛永のころ",
+"short": "目印に​なった​六本の​松の​古木",
+"story": "六本の松の古木があったことから付いた名とされますが、港区は、諸説ありはっきりとは分かっていないとしています。町ができ始めたのは寛永年間（1624〜44）のことです。江戸時代は飯倉六本木町と龍土六本木町という小さな町があるだけで、まわりのほとんどは武家地と寺社の土地でした。",
+"look": "台地の上の道ばたに松の大木が六本。まわりは野と屋敷",
+"certainty": "諸説",
+"others": "上杉、朽木、高木、青木、片桐、一柳という、木にちなむ姓の六つの大名家の屋敷があったからという説。",
+"first": "",
+"sources": [
+{
+"title": "港区「地名の歴史（麻布地区）」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-azabu.html"
+},
+{
+"title": "コトバンク「六本木」（日本大百科全書、世界大百科事典、ブリタニカ）",
+"url": "https://kotobank.jp/word/%E5%85%AD%E6%9C%AC%E6%9C%A8-153114"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 50,
+"h": 24,
+"az": -0.36
+}
+},
+{
+"id": "akasaka",
+"name": "赤坂",
+"yomi": "あかさか",
+"ward": "港区",
+"lat": 35.6797,
+"lon": 139.733,
+"kind": "草木",
+"yearLabel": "明暦3年",
+"short": "茜の​生える​「赤根山」へ​上る​坂",
+"story": "赤坂見附から四谷へ上る紀伊国坂が、もとの赤坂とされます。坂の上には茜草が生え、「赤根山」と呼ばれました。その山へ上る坂なので赤坂です。ただし、明暦3年（1657）の地図は、赤坂の名を今の千代田区側に記しています。このため、もとは麹町へ上る別の坂の名だった可能性もあると港区は説明しています。",
+"look": "外堀に沿って上る長い坂。坂の上の斜面に茜草",
+"certainty": "有力",
+"others": "染物屋が坂に赤い絹を干したからという説。赤土の坂だったからという説。",
+"first": "明暦3年(1657)刊の地図",
+"sources": [
+{
+"title": "港区「地名の歴史（赤坂地区）」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-akasaka.html"
+},
+{
+"title": "コトバンク「赤坂」（世界大百科事典、日本歴史地名大系、日本大百科全書）",
+"url": "https://kotobank.jp/word/%E8%B5%A4%E5%9D%82-24289"
+}
+],
+"past": "江戸時代",
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 58,
+"h": 29,
+"az": 0.0
+}
+},
+{
+"id": "aoyama",
+"name": "青山",
+"yomi": "あおやま",
+"ward": "港区",
+"lat": 35.6658,
+"lon": 139.7227,
+"kind": "人",
+"yearLabel": "天正18年",
+"short": "徳川家康の​重臣、​青山家の​屋敷地",
+"story": "天正18年（1590）、徳川家康は江戸に入ると、重臣の青山忠成に広い屋敷地を与えました。地名はこの青山家の姓から来ています。港区によると、それより前の記録や、周りの集落の名に「青山」は見えません。敷地の一部はのちに町になり、下屋敷の跡は明治5年（1872）に青山霊園になりました。",
+"look": "野の中を通る街道と、その両側に広がる青山家の屋敷",
+"certainty": "定説",
+"others": "家康が馬で回った分の土地をやると言い、忠成が駆けて広い屋敷を得たという言い伝えがある。",
+"first": "",
+"sources": [
+{
+"title": "港区「地名の歴史（赤坂地区）」北青山の項",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/gaiyo/chimerekishi/index-akasaka.html"
+},
+{
+"title": "港区「写真今昔物語 第32話 青山霊園」",
+"url": "https://www.city.minato.tokyo.jp/kouhou/kuse/koho/konjaku/konjyaku32.html"
+},
+{
+"title": "コトバンク「青山」（日本歴史地名大系、世界大百科事典ほか）",
+"url": "https://kotobank.jp/word/%E9%9D%92%E5%B1%B1"
+},
+{
+"title": "和樂web（馬の言い伝え）",
+"url": "https://intojapanwaraku.com/rock/culture-rock/128299/"
+}
+],
+"past": "江戸時代",
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 62,
+"h": 31,
+"az": -0.36
+}
+},
+{
+"id": "shibuya",
+"name": "渋谷",
+"yomi": "しぶや",
+"ward": "渋谷区",
+"lat": 35.6592,
+"lon": 139.7012,
+"kind": "水辺",
+"yearLabel": "平安時代の末",
+"short": "塩谷の​里が​変わったと​いう​言い​伝え",
+"story": "渋谷区は、いくつかの説があり定説はないとしています。区が最初に挙げるのは、昔このあたりが入江で「塩谷（しおや）の里」と呼ばれ、それが「しぶや」に変わったという説です。江戸時代の地誌『新編武蔵風土記稿』などに見えます。武士の渋谷氏にちなむ説もあります。ただし駅前は標高が15mほどあり、海が入っていたとは考えにくい所です。",
+"look": "二つの川が合わさる谷の底。東西は坂の上の台地",
+"certainty": "諸説",
+"others": "領主の河崎重家が渋谷の姓を賜った説、相模の渋谷氏の領地だった説、川の水が赤さびの渋色だった説、しぼんだ谷の形による説。",
+"first": "",
+"sources": [
+{
+"title": "渋谷区「地名の由来」",
+"url": "https://www.city.shibuya.tokyo.jp/kusei/shibuyaku/introduction/uraig.html"
+},
+{
+"title": "渋谷区立図書館「渋谷の名はどこからきたの」",
+"url": "https://www.lib.city.shibuya.tokyo.jp/shibuya/about-shibuya/origin-name/"
+},
+{
+"title": "コトバンク「渋谷」（世界大百科事典、日本大百科全書）",
+"url": "https://kotobank.jp/word/%E6%B8%8B%E8%B0%B7"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 渋谷",
+"url": "https://www.nippon.com/ja/japan-topics/c13301/"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0.8,
+"tune": {
+"r": 67,
+"h": 34,
+"az": 1.35
+}
+},
+{
+"id": "harajuku",
+"name": "原宿",
+"yomi": "はらじゅく",
+"ward": "渋谷区",
+"lat": 35.6738,
+"lon": 139.7136,
+"kind": "道と宿",
+"yearLabel": "鎌倉時代",
+"short": "鎌倉街道の​宿場が​置かれた​所",
+"story": "鎌倉から奥州へ向かう鎌倉街道がここを通り、宿場が置かれたことから付いた名とされます。江戸時代の『新編武蔵風土記稿』が伝える話です。永禄2年（1559）の『小田原衆所領役帳』には「江戸原宿」と載っています。昭和40年代の初めに町名が神宮前に変わり、今は駅の名などに残っています。",
+"look": "台地の野を抜ける細い街道と、道ばたの数軒の宿",
+"certainty": "有力",
+"others": "「原」は茅やすすきの茂る野原からとされるが、はっきり記す文献は見当たらない。",
+"first": "永禄2年(1559)小田原衆所領役帳「江戸原宿」",
+"sources": [
+{
+"title": "nippon.com 山手線「駅名」ストーリー 原宿",
+"url": "https://www.nippon.com/ja/japan-topics/c13309/"
+},
+{
+"title": "コトバンク「原宿」（世界大百科事典、日本大百科全書、ブリタニカ）",
+"url": "https://kotobank.jp/word/%E5%8E%9F%E5%AE%BF"
+},
+{
+"title": "コトバンク「原宿村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E5%8E%9F%E5%AE%BF%E6%9D%91"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 57,
+"h": 28,
+"az": -0.36
+}
+},
+{
+"id": "yoyogi",
+"name": "代々木",
+"yomi": "よよぎ",
+"ward": "渋谷区",
+"lat": 35.674,
+"lon": 139.7015,
+"kind": "草木",
+"yearLabel": "天正19年",
+"short": "村で​代々​育てた​サイカチの​木",
+"story": "渋谷区は、村人が代々サイカチの木を育ててきたことにちなむという説を先に挙げています。サイカチは豆のなる高い木で、さやは煮ると泡が立ち、せっけんの代わりになりました。今の明治神宮にあった樅の大木から付いたという説も広く知られます。天正19年（1591）には、すでに代々木村の名が見えます。",
+"look": "村の道や畑のまわりに、長いさやの下がる木が並ぶ",
+"certainty": "諸説",
+"others": "今の明治神宮御苑の東門近くにあった「代々木の大樅」という樅の大木による説。辞典の多くはこちらを挙げる。",
+"first": "天正19年(1591)初台局の知行「代々木村」",
+"sources": [
+{
+"title": "渋谷区「地名の由来」",
+"url": "https://www.city.shibuya.tokyo.jp/kusei/shibuyaku/introduction/uraig.html"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 代々木",
+"url": "https://www.nippon.com/ja/japan-topics/c13310/"
+},
+{
+"title": "コトバンク「代々木」（日本国語大辞典、世界大百科事典ほか）",
+"url": "https://kotobank.jp/word/%E4%BB%A3%E3%80%85%E6%9C%A8"
+},
+{
+"title": "コトバンク「代々木村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E4%BB%A3%E3%80%85%E6%9C%A8%E6%9D%91"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 55,
+"h": 28,
+"az": 1.5
+}
+},
+{
+"id": "sendagaya",
+"name": "千駄ヶ谷",
+"yomi": "せんだがや",
+"ward": "渋谷区",
+"lat": 35.6779,
+"lon": 139.7095,
+"kind": "草木",
+"yearLabel": "永禄2年",
+"short": "千駄もの​茅を​刈った​野原",
+"story": "馬一頭に積む荷を一駄といいます。『新編武蔵風土記稿』は、寛永のころ一日に千駄もの茅を刈ったのが名の起こりで、正保のころは千駄萱村と書いたと伝えます。ただし「千駄ヶ谷」の名は、永禄2年（1559）の『小田原衆所領役帳』にもう見えます。寛永より前からの名なので、この話は後からの説明と考えられます。渋谷区は、昔は見渡す限りの茅野原だったと紹介しています。",
+"look": "一面の茅の野原。刈った茅の束を馬の背に積む人",
+"certainty": "伝承",
+"others": "太田道灌が見回ったとき、谷に稲が千駄もあったので名づけたという説。",
+"first": "永禄2年(1559)小田原衆所領役帳「千駄ケ谷」",
+"sources": [
+{
+"title": "渋谷区「地名の由来」",
+"url": "https://www.city.shibuya.tokyo.jp/kusei/shibuyaku/introduction/uraig.html"
+},
+{
+"title": "コトバンク「千駄ヶ谷」（日本大百科全書、ブリタニカ）",
+"url": "https://kotobank.jp/word/%E5%8D%83%E9%A7%84%E3%83%B6%E8%B0%B7"
+},
+{
+"title": "コトバンク「千駄ヶ谷村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E5%8D%83%E9%A7%84%E3%83%B6%E8%B0%B7%E6%9D%91"
+}
+],
+"past": "江戸時代",
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 58,
+"h": 29,
+"az": -0.36
+}
+},
+{
+"id": "shinjuku",
+"name": "新宿",
+"yomi": "しんじゅく",
+"ward": "新宿区",
+"lat": 35.689,
+"lon": 139.7085,
+"kind": "道と宿",
+"yearLabel": "元禄11年",
+"short": "甲州街道に​できた​新しい​宿場",
+"story": "甲州街道は、日本橋から最初の宿場の高井戸まで約四里もあり、旅人が難儀していました。名主の高松喜六らが願い出て、元禄11年（1698）に途中の土地に新しい宿場が置かれます。内藤家が幕府に返した屋敷地だったので「内藤新宿」と呼ばれ、これが新宿の名の始まりになりました。",
+"look": "街道の両側に旅籠と茶屋が並び、南は内藤家の広い屋敷",
+"certainty": "定説",
+"others": "",
+"first": "元禄11年(1698)設置の内藤新宿",
+"sources": [
+{
+"title": "新宿区「新宿区について（名前の由来・歴史・地勢）」",
+"url": "https://www.city.shinjuku.lg.jp/kanko/file02_00002.html"
+},
+{
+"title": "国立国会図書館「錦絵と写真でめぐる日本の名所 新宿」",
+"url": "https://www.ndl.go.jp/landmarks/details/detail182.html"
+},
+{
+"title": "三井住友トラスト不動産「このまちアーカイブス 新宿」",
+"url": "https://smtrc.jp/town-archives/city/shinjuku/index.html?id=a01"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 新宿",
+"url": "https://www.nippon.com/ja/japan-topics/c13307/"
+}
+],
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 64,
+"h": 31,
+"az": -0.36
+}
+},
+{
+"id": "yotsuya",
+"name": "四谷",
+"yomi": "よつや",
+"ward": "新宿区",
+"lat": 35.6876,
+"lon": 139.715,
+"kind": "道と宿",
+"yearLabel": "江戸時代の初め",
+"short": "街道で​旅人が​休む​四軒の​茶屋",
+"story": "新宿区は、旅人の休む四軒の茶屋があり、この「四つの茶屋」が転じて四谷になったといわれる、と紹介しています。今の四谷四丁目の交差点のあたりは、左右が谷で藪が深く、荒野に一筋の道があるだけでした。街道の両側に四つの谷があったからという説も、辞典に並んで載っています。",
+"look": "左右を谷にはさまれた一筋の道と、四軒の茶屋",
+"certainty": "諸説",
+"others": "街道の両側に四つの谷があったからという説。家が四軒だけで「四つ家」といったという説。",
+"first": "",
+"sources": [
+{
+"title": "新宿区「新宿区について（名前の由来・歴史・地勢）」四谷の項",
+"url": "https://www.city.shinjuku.lg.jp/kanko/file02_00002.html"
+},
+{
+"title": "コトバンク「四谷」（日本歴史地名大系、世界大百科事典、日本大百科全書）",
+"url": "https://kotobank.jp/word/%E5%9B%9B%E8%B0%B7-654609"
+}
+],
+"past": "江戸時代",
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 50,
+"h": 24,
+"az": -0.36
+}
+},
+{
+"id": "ebisu",
+"name": "恵比寿",
+"yomi": "えびす",
+"ward": "渋谷区",
+"lat": 35.642,
+"lon": 139.7136,
+"kind": "仕事",
+"yearLabel": "明治34年",
+"short": "ビールの​名から​付いた​出荷駅",
+"story": "もとは下渋谷と呼ばれた土地で、恵比寿という地名はありませんでした。今のガーデンプレイスの場所にビール工場ができ、明治23年（1890）に「恵比寿ビール」が発売されます。明治34年（1901）、出荷用の貨物駅が商品名から「恵比寿停車場」と名づけられ、昭和3年（1928）に町の名にもなりました。",
+"look": "畑の中にれんがのビール工場と煙突。横に貨物の線路",
+"certainty": "定説",
+"others": "",
+"first": "明治34年(1901)恵比寿停車場",
+"sources": [
+{
+"title": "渋谷区「地名の由来」",
+"url": "https://www.city.shibuya.tokyo.jp/kusei/shibuyaku/introduction/uraig.html"
+},
+{
+"title": "サッポロビール「ヱビス ブランドヒストリー」",
+"url": "https://www.sapporobeer.jp/yebisu/brand/history/"
+},
+{
+"title": "サッポロビール 社史相談室「明治時代の恵比寿停車場は、今のJR恵比寿駅と同じ場所？」",
+"url": "https://blog.sapporobeer.jp/knowledge/28169/"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 恵比寿",
+"url": "https://www.nippon.com/ja/japan-topics/c13308/"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 62,
+"h": 31,
+"az": 2.6
+}
+},
+{
+"id": "meguro",
+"name": "目黒",
+"yomi": "めぐろ",
+"ward": "目黒区",
+"lat": 35.634,
+"lon": 139.7085,
+"kind": "仕事",
+"yearLabel": "建久元年",
+"short": "馬の​牧場を​見回る​「馬畔」の​道",
+"story": "目黒区は、由来の真偽は明らかでないとしたうえで、まず「馬畔（めぐろ）」説を挙げています。「め」は馬、「くろ」はあぜ道のことで、牧場の番人が馬を見回った道から付いたという説です。近くには駒場、上馬、下馬など馬にちなむ地名が残ります。文献では『吾妻鏡』の建久元年（1190）の記事に、武士の目黒弥五郎が出てきます。",
+"look": "目黒川の谷と台地に馬が放たれ、間をあぜ道が通る",
+"certainty": "諸説",
+"others": "谷と嶺の地形を表す説、優れた黒い馬がいた説、目黒不動にちなむ説など。",
+"first": "建久元年(1190)の記事『吾妻鏡』目黒弥五郎",
+"sources": [
+{
+"title": "目黒区「目黒の地名 目黒」",
+"url": "https://www.city.meguro.tokyo.jp/shougaigakushuu/bunkasports/areanavi/meguro.html"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 目黒",
+"url": "https://www.nippon.com/ja/japan-topics/c13303/"
+},
+{
+"title": "コトバンク「目黒」（日本歴史地名大系、世界大百科事典ほか）",
+"url": "https://kotobank.jp/word/%E7%9B%AE%E9%BB%92"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0.7,
+"tune": {
+"r": 64,
+"h": 31,
+"az": 1.1
+}
+},
+{
+"id": "gotanda",
+"name": "五反田",
+"yomi": "ごたんだ",
+"ward": "品川区",
+"lat": 35.6255,
+"lon": 139.7255,
+"kind": "仕事",
+"yearLabel": "寛文11年",
+"short": "一区画が​五反の​広さの​田んぼ",
+"story": "目黒川に沿って、一区画が五反の田んぼが広がっていたことから付いた名といわれます。五反はおよそ5000平方メートル、約70メートル四方の広さです。寛文11年（1671）の大崎村の検地帳（田畑を測った帳面）に「五たんだ」と見えます。村の中の小さな地名でしたが、明治44年（1911）に駅ができて知られるようになりました。",
+"look": "目黒川の両岸に、大きく区切られた水田が続く",
+"certainty": "有力",
+"others": "「反」は広さのほかに段の意味にも取れ、解釈は一つに決まらないという指摘がある。",
+"first": "寛文11年(1671)大崎村検地帳（田畑を測った帳面）「五たんだ」",
+"sources": [
+{
+"title": "nippon.com 山手線「駅名」ストーリー 五反田",
+"url": "https://www.nippon.com/ja/japan-topics/c13326/"
+},
+{
+"title": "東洋経済オンライン「五反田、『大崎』を名乗る施設が多い駅の周辺事情」",
+"url": "https://toyokeizai.net/articles/-/733777?display=b"
+},
+{
+"title": "しながわ観光協会「品川逍遙 目黒川」五反田大橋の項",
+"url": "https://shinagawa-kanko.or.jp/wp-content/uploads/2018/03/megurogawa.pdf"
+},
+{
+"title": "コトバンク「五反田」（日本大百科全書）",
+"url": "https://kotobank.jp/word/%E4%BA%94%E5%8F%8D%E7%94%B0-65131"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0.6,
+"tune": {
+"r": 57,
+"h": 29,
+"az": 1.3
+}
+},
+{
+"id": "ota",
+"name": "大田",
+"yomi": "おおた",
+"ward": "大田区",
+"lat": 35.5795,
+"lon": 139.7199,
+"kind": "合成",
+"yearLabel": "昭和22年",
+"short": "大森の​「大」と​蒲田の​「田」",
+"story": "昭和22年（1947）3月15日、大森区と蒲田区が一つになり、両方から一字ずつ取って大田区と名づけられました。二つの区も、昭和7年（1932）に九つの町をまとめてできたものです。大森は大きな森があったこと、蒲田は水辺の草の蒲が多かったことから付いた名といわれます。「太田」ではなく「大田」と書きます。",
+"look": "海辺に海苔の干し場が並び、内陸に町工場が見える",
+"certainty": "定説",
+"others": "",
+"first": "昭和22年(1947)3月15日の区の誕生",
+"sources": [
+{
+"title": "大田区「大田区のプロフィール」",
+"url": "https://www.city.ota.tokyo.jp/kuseijoho/info/oota_profile.html"
+},
+{
+"title": "大田区「おおた区報 平成29年1月1日号」区制70周年",
+"url": "https://www.city.ota.tokyo.jp/kuho/kuho_web/20170101/tokusyu.html"
+},
+{
+"title": "コトバンク「大森」（日本大百科全書）",
+"url": "https://kotobank.jp/word/%E5%A4%A7%E6%A3%AE"
+},
+{
+"title": "コトバンク「蒲田」（日本国語大辞典、日本大百科全書）",
+"url": "https://kotobank.jp/word/%E8%92%B2%E7%94%B0"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 90,
+"h": 46,
+"az": 2.5
+}
+},
+{
+"id": "haneda",
+"name": "羽田",
+"yomi": "はねだ",
+"ward": "大田区",
+"lat": 35.5475,
+"lon": 139.7515,
+"kind": "地形",
+"yearLabel": "永禄4年ごろ",
+"short": "海から​見ると​鳥が​羽を​広げた​形",
+"story": "多摩川の河口の低い土地で、海老取川が土地を二つに分けています。海から見ると、それが翼を広げた鳥のようだったことから付いた名という説が知られますが、はっきりしたことは分かっていません。永禄4年（1561）ごろの北条家の文書に「羽田代官」と見え、昭和6年（1931）にできた飛行場よりずっと古い名です。",
+"look": "河口の二つの低い島と、間を流れる海老取川",
+"certainty": "諸説",
+"others": "「はにだ」や、開いた田を指す「はりた（墾田）」など、田を表す言葉が変わったという説。",
+"first": "永禄4年(1561)ごろの北条家朱印状",
+"sources": [
+{
+"title": "コトバンク「羽田村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E7%BE%BD%E7%94%B0%E6%9D%91-3030710"
+},
+{
+"title": "マイナビニュース「京急大師線・空港線を歴史散歩」",
+"url": "https://news.mynavi.jp/article/20190302-keikyu/2/"
+},
+{
+"title": "Precious.jp「東京国際空港開港記念日とは？」",
+"url": "https://precious.jp/articles/-/62425"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0.5,
+"tune": {
+"r": 67,
+"h": 33,
+"az": 0.4
+}
+},
+{
+"id": "todoroki",
+"name": "等々力",
+"yomi": "とどろき",
+"ward": "世田谷区",
+"lat": 35.6037,
+"lon": 139.6464,
+"kind": "水辺",
+"yearLabel": "天文20年",
+"short": "滝と​崖崩れの​「轟く」​音",
+"story": "「とどろき」や「とどろ」という地名は、流れの激しい川や滝のある所に多く見られます。世田谷区は、渓谷が今の深さになるまでに滝ができては崩れることを繰り返し、その轟くような音が名になったと推測しています。不動の滝の水音とする説もあります。天文20年（1551）の文書に「とゝろき村」と見えます。",
+"look": "台地を深く刻む谷。崖から水が落ち、木がおおう",
+"certainty": "有力",
+"others": "兎々呂城（とどろじょう）という城の名が変わったという説。",
+"first": "天文20年(1551)吉良頼康判物「とゝろき村」",
+"sources": [
+{
+"title": "世田谷区「地名の由来（等々力・玉堤・尾山台）」",
+"url": "https://www.city.setagaya.lg.jp/02212/10497.html"
+},
+{
+"title": "コトバンク「等々力村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E7%AD%89%E3%80%85%E5%8A%9B%E6%9D%91"
+},
+{
+"title": "ニッポン旅マガジン「等々力駅」",
+"url": "https://tabi-mag.jp/tk1097/"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 1.0,
+"tune": {
+"r": 48,
+"h": 24,
+"az": 1.75
+}
+},
+{
+"id": "setagaya",
+"name": "世田谷",
+"yomi": "せたがや",
+"ward": "世田谷区",
+"lat": 35.646,
+"lon": 139.6475,
+"kind": "地形",
+"yearLabel": "永和2年",
+"short": "勢田郷の​中の、​谷の​多い​土地",
+"story": "世田谷区は、「世田」は「瀬田」に通じ、狭い所を指す「瀬戸」が変わった言葉ではないかと説明しています。このあたりは勢田郷と呼ばれ、中でも谷の多い所を「せたかい」といい、のちに「せたがや」になったとされます。永和2年（1376）に吉良治家が土地を寄進した文書に、「世田谷郷」の名が見えます。",
+"look": "丘のまわりに細い谷がいくつも入り込んでいる",
+"certainty": "有力",
+"others": "",
+"first": "永和2年(1376)吉良治家寄進状「世田谷郷」",
+"sources": [
+{
+"title": "世田谷区「世田谷・桜・弦巻」",
+"url": "https://www.city.setagaya.lg.jp/02072/10232.html"
+},
+{
+"title": "世田谷区史編さんだより 第7号（吉良治家寄進状）",
+"url": "https://www.city.setagaya.lg.jp/documents/5132/hensandayori202303.pdf"
+},
+{
+"title": "世田谷区「地名の由来（瀬田・玉川・用賀ほか）」",
+"url": "https://www.city.setagaya.lg.jp/02212/10498.html"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0.8,
+"tune": {
+"r": 60,
+"h": 29,
+"az": 2.2
+}
+},
+{
+"id": "shimokitazawa",
+"name": "下北沢",
+"yomi": "しもきたざわ",
+"ward": "世田谷区",
+"lat": 35.6553,
+"lon": 139.6675,
+"kind": "水辺",
+"yearLabel": "江戸時代の初め",
+"short": "北の​沢の、​下流側の​村",
+"story": "世田谷には池や沢が多く、南の深沢、奥沢、馬引沢に対して北の方にある沢なので「北沢」と名が付いたと伝えられています。江戸時代には上北沢村と下北沢村に分かれていました。北沢川は上北沢のあたりの湧き水から始まり、東へ流れて、下北沢村の南を通ります。川は今、緑道になっています。",
+"look": "浅い谷を小川が東へ流れ、岸に田、台地に畑と林",
+"certainty": "有力",
+"others": "上と下に分かれたのは、間に別の村が開けて二つ残ったからとも、もとから二村で上下を付けたからともいう。",
+"first": "江戸初期の『田園簿』「下喜田沢村」",
+"sources": [
+{
+"title": "世田谷区「地名の由来（北沢・豪徳寺・桜上水・代沢）」",
+"url": "https://www.city.setagaya.lg.jp/02205/10326.html"
+},
+{
+"title": "世田谷区「北沢川緑道」",
+"url": "https://www.city.setagaya.lg.jp/02075/9205.html"
+},
+{
+"title": "コトバンク「下北沢村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E4%B8%8B%E5%8C%97%E6%B2%A2%E6%9D%91-3044762"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0.8,
+"tune": {
+"r": 62,
+"h": 31,
+"az": 1.35
+}
+},
+{
+"id": "takadanobaba",
+"name": "高田馬場",
+"yomi": "たかだのばば（馬場は「たかた」）",
+"ward": "新宿区",
+"lat": 35.7106,
+"lon": 139.7136,
+"kind": "仕事",
+"yearLabel": "寛永13年",
+"short": "旗本が​弓と​馬を​鍛えた​馬場",
+"story": "寛永13年（1636）、三代将軍の徳川家光が、旗本に弓や馬の稽古をさせるために馬場を造りました。場所は今の西早稲田三丁目で、早稲田通りの北側に細長く延びていました。明治43年（1910）、約1キロ西にできた駅がこの名を採ります。馬場は「たかた」、駅は「たかだ」と読むのが習わしです。",
+"look": "早稲田通りの北に、東西に長い馬場と馬を駆る武士",
+"certainty": "定説",
+"others": "「高田」は、高田の君と呼ばれた家康の側室の茶阿局にちなむと伝わるが、それより前からの地名ともいう。",
+"first": "寛永13年(1636)の馬場の築造",
+"sources": [
+{
+"title": "三井住友トラスト不動産「このまちアーカイブス 高田馬場・早稲田」",
+"url": "https://smtrc.jp/town-archives/city/takadanobaba/index.html?id=a01"
+},
+{
+"title": "nippon.com 山手線「駅名」ストーリー 高田馬場",
+"url": "https://www.nippon.com/ja/japan-topics/c13304/"
+},
+{
+"title": "コトバンク「高田馬場」（日本歴史地名大系ほか）",
+"url": "https://kotobank.jp/word/%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4"
+}
+],
+"past": "江戸時代",
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 62,
+"h": 29,
+"az": -0.36
+}
+},
+{
+"id": "waseda",
+"name": "早稲田",
+"yomi": "わせだ",
+"ward": "新宿区",
+"lat": 35.7078,
+"lon": 139.7235,
+"kind": "仕事",
+"yearLabel": "正保3年",
+"short": "早く​実る​稲を​植えた​田んぼ",
+"story": "早稲（わせ）は、ふつうより早く実る稲のことです。このあたりは神田川が入り組んで流れる低い土地で、水田が広がっていました。川があふれたり不作になったりするのに備え、早い時期に植える田があったことから付いた名といわれます。村はもと牛込村の一部で、正保3年（1646）に済松寺の領地になりました。",
+"look": "神田川沿いの低地に、先に色づいた稲の田が広がる",
+"certainty": "有力",
+"others": "",
+"first": "",
+"sources": [
+{
+"title": "早稲田大学「早稲田ウィークリー 大隈庭園探訪 後編」",
+"url": "https://www.waseda.jp/inst/weekly/feature/2018/10/15/51572/"
+},
+{
+"title": "コトバンク「早稲田」（日本大百科全書、日本国語大辞典ほか）",
+"url": "https://kotobank.jp/word/%E6%97%A9%E7%A8%B2%E7%94%B0"
+},
+{
+"title": "コトバンク「早稲田村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E6%97%A9%E7%A8%B2%E7%94%B0%E6%9D%91-3043660"
+},
+{
+"title": "ノムコム「街から 早稲田」",
+"url": "https://www.nomu.com/machikara/7292/"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 60,
+"h": 29,
+"az": 1.2
+}
+},
+{
+"id": "kameari",
+"name": "亀有",
+"yomi": "かめあり",
+"ward": "葛飾区",
+"lat": 35.766,
+"lon": 139.8505,
+"kind": "願い",
+"yearLabel": "応永5年",
+"short": "「亀なし」を​縁起よく​「亀有」に",
+"story": "もとの名は「亀なし」です。応永5年（1398）の文書に「亀無」、戦国時代の『小田原衆所領役帳』に「亀梨」と書かれています。亀は、甲羅のように盛り上がった土地の形から付いたと考えられています。江戸時代になると、「なし」は「全く無し」に通じて縁起が悪いとされ、「有り」に変えたといわれています。",
+"look": "川と湿地の間に、亀の甲羅のような低い高まり",
+"certainty": "有力",
+"others": "「なし」は打ち消しではなく、亀の形を「成す」土地という意味だったという説。",
+"first": "応永5年(1398)葛西御厨田数注文写「亀無」",
+"sources": [
+{
+"title": "葛飾区史「地名の由来②」",
+"url": "https://www.city.katsushika.lg.jp/history/history/3-3-1-180.html"
+},
+{
+"title": "子ども葛飾区史「亀有（亀有・西亀有）」",
+"url": "https://www.city.katsushika.lg.jp/history/child/3-7-152.html"
+},
+{
+"title": "コトバンク「亀有村」（日本歴史地名大系）",
+"url": "https://kotobank.jp/word/%E4%BA%80%E6%9C%89%E6%9D%91-3044967"
+},
+{
+"title": "警視庁 亀有警察署「地名の由来」",
+"url": "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/shokai/ichiran/kankatsu/kameari/about_ps/gaiyo.html"
+},
+{
+"title": "現代ビジネス（「成す」の説）",
+"url": "https://gendai.media/articles/-/51998"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 62,
+"h": 29,
+"az": 1.6
+}
+},
+{
+"id": "ikebukuro",
+"name": "池袋",
+"yomi": "いけぶくろ",
+"ward": "豊島区",
+"lat": 35.7289,
+"lon": 139.7085,
+"kind": "水辺",
+"yearLabel": "永禄2年ごろ",
+"short": "湧水の​池が​いくつも​あった​土地",
+"story": "江戸後期の見聞記『遊歴雑記』は、昔この村におびただしい池があったので池袋と名付けたと記しています。豊島区の町名解説も、湧水が多く池がたくさんあったと説明します。今の駅の西口近くには丸池という池があり、雑司が谷へ流れる弦巻川の水源でした。池は埋め立てられ、近くの公園に「池袋地名ゆかりの池」の碑が立っています。",
+"look": "今の駅の西側に丸い池があり、細い川が南東の雑司が谷へ流れ出している",
+"certainty": "諸説",
+"others": "『新編武蔵風土記稿』は、村の東北にある水田の窪地が袋のような形だったためとみます。区は、谷端川に囲まれた土地の形によるという説も紹介しています。",
+"first": "永禄2年（1559）『小田原衆所領役帳』",
+"sources": [
+{
+"title": "わが街ひすとりぃ 池袋（豊島区・としまひすとりぃ）",
+"url": "https://adeac.jp/viewitem/toshima-history/viewer/viewer/content01_v3info/data/content01_v3info.pdf"
+},
+{
+"title": "池袋の駅名の由来（nippon.com 山手線「駅名」ストーリー）",
+"url": "https://www.nippon.com/ja/japan-topics/c13306/"
+},
+{
+"title": "池袋村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E6%B1%A0%E8%A2%8B%E6%9D%91-3044828"
+},
+{
+"title": "池袋の由来となった池はどこ？（文春オンライン）",
+"url": "https://bunshun.jp/articles/-/88509?page=3"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 58,
+"h": 29,
+"az": 1.25
+}
+},
+{
+"id": "sugamo",
+"name": "巣鴨",
+"yomi": "すがも",
+"ward": "豊島区",
+"lat": 35.7358,
+"lon": 139.7355,
+"kind": "水辺",
+"yearLabel": "戦国時代",
+"short": "川の​洲と​沼に​葦が​茂る​原野",
+"story": "豊島区の町名解説は、中山道が通る前、この一帯には谷端川が流れ、あちこちに洲や沼や池があり、葦の茂る原野だったと説明し、その地形から起きた名ではないかとしています。古い史料には「須賀茂」「菅面」「洲処面」などの字が見えます。「巣鴨」の字が定着したのは、江戸時代の半ばより後のことと考えられています。",
+"look": "台地の間の低地に、葦の原と洲、小さな沼が点々と続いている",
+"certainty": "諸説",
+"others": "大きな池に鴨が群れて巣を作ったためとする話が広く知られています。「菅面」の字から、菅の生える土地とみる説もあります。",
+"first": "『小田原衆所領役帳』（1559）の「菅面」",
+"sources": [
+{
+"title": "わが街ひすとりぃ 巣鴨（豊島区・としまひすとりぃ）",
+"url": "https://adeac.jp/viewitem/toshima-history/viewer/viewer/content01_v13info/data/content01_v13info.pdf"
+},
+{
+"title": "巣鴨村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E5%B7%A3%E9%B4%A8%E6%9D%91-3044823"
+},
+{
+"title": "巣鴨の駅名の由来（nippon.com 山手線「駅名」ストーリー）",
+"url": "https://www.nippon.com/ja/japan-topics/c13312/"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0.5,
+"tune": {
+"r": 64,
+"h": 33,
+"az": 1.9
+}
+},
+{
+"id": "hongo",
+"name": "本郷",
+"yomi": "ほんごう",
+"ward": "文京区",
+"lat": 35.7071,
+"lon": 139.7602,
+"kind": "道と宿",
+"yearLabel": "永禄12年ごろ",
+"short": "湯島の​中心の​集落​「湯島本郷」",
+"story": "本郷は、もとは湯島の一部でした。湯島の中心の集落という意味で「湯島本郷」と呼ぶところを、湯島を省いて本郷というようになったと、文京区の歴史館は説明しています。江戸時代の初めには武家地や町屋が開かれ、中山道沿いに店が並びました。明治になると、加賀藩の上屋敷の跡に東京大学ができました。",
+"look": "台地の背を通る道に沿って集落があり、東へ下ると湯島に続く",
+"certainty": "有力",
+"others": "",
+"first": "『北条記』の永禄12年（1569）の記事",
+"sources": [
+{
+"title": "2.まちの名前（文京区・文京ふるさと歴史館）",
+"url": "https://www.city.bunkyo.lg.jp/rekishikan/p004321.html"
+},
+{
+"title": "本郷・東京大学（国立国会図書館 錦絵と写真でめぐる日本の名所）",
+"url": "https://www.ndl.go.jp/landmarks/sights/hongo"
+},
+{
+"title": "本郷（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E6%9C%AC%E9%83%B7-135030"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 60,
+"h": 29,
+"az": 1.5
+}
+},
+{
+"id": "oji",
+"name": "王子",
+"yomi": "おうじ",
+"ward": "北区",
+"lat": 35.7533,
+"lon": 139.7359,
+"kind": "寺社",
+"yearLabel": "元亨2年ごろ（伝承）",
+"short": "熊野から​迎えた​若一王子の​社",
+"story": "この村は、今の隅田川（もとの荒川）の岸にあるため、もとは岸村といいました。『新編武蔵風土記稿』によると、紀州熊野の若一王子を迎えて祀ってから、王子村に改めたと伝わります。元亨2年（1322）に、この地を治めた豊島氏が迎えたとされています。江戸時代には王子権現と呼ばれ、将軍家の保護を受けました。今の王子神社にあたります。",
+"look": "石神井川の谷を見下ろす高台に、木立に囲まれた社が建っている",
+"certainty": "有力",
+"others": "",
+"first": "『武蔵田園簿』（17世紀半ば）に王子村",
+"sources": [
+{
+"title": "王子村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E7%8E%8B%E5%AD%90%E6%9D%91-3044904"
+},
+{
+"title": "王子・飛鳥山（国立国会図書館 錦絵と写真でめぐる日本の名所）",
+"url": "https://www.ndl.go.jp/landmarks/details/detail426.html"
+},
+{
+"title": "王子・滝野川（三井住友トラスト不動産 このまちアーカイブス）",
+"url": "https://smtrc.jp/town-archives/city/oji/index.html"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0.6,
+"tune": {
+"r": 57,
+"h": 28,
+"az": 1.15
+}
+},
+{
+"id": "akabane",
+"name": "赤羽",
+"yomi": "あかばね",
+"ward": "北区",
+"lat": 35.7833,
+"lon": 139.7169,
+"kind": "地形",
+"yearLabel": "天文20年ごろ",
+"short": "赤い​粘土​「赤埴​（あかはに）」の​土地",
+"story": "この辺りの台地は関東ローム層の赤い土に覆われています。赤い粘土を古い言葉で赤埴（あかはに）といい、これが「あかばね」に変わったと説明されています。戦国時代の天文20年の文書には「岩淵之内赤場根」とあり、岩淵郷の中の村でした。江戸時代には赤羽根村と書かれ、村の中を日光御成道が通っていました。",
+"look": "低地に向いた台地の縁の崖に、赤い土の肌が見えている",
+"certainty": "有力",
+"others": "崖を「はけ」「ばっけ」と呼ぶことから、赤土の崖を指す「赤ばっけ」と結び付ける説もあります。",
+"first": "天文20年（1551）太田康資の文書「赤場根」",
+"sources": [
+{
+"title": "赤羽根村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E8%B5%A4%E7%BE%BD%E6%A0%B9%E6%9D%91-3036190"
+},
+{
+"title": "「赤羽」の地名の由来（雑学ネタ帳）",
+"url": "https://zatsuneta.com/archives/000699.html"
+},
+{
+"title": "赤羽（Wikipedia・補助）",
+"url": "https://ja.wikipedia.org/wiki/%E8%B5%A4%E7%BE%BD"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0.6,
+"tune": {
+"r": 60,
+"h": 29,
+"az": 0.6
+}
+},
+{
+"id": "itabashi",
+"name": "板橋",
+"yomi": "いたばし",
+"ward": "板橋区",
+"lat": 35.7567,
+"lon": 139.7092,
+"kind": "道と宿",
+"yearLabel": "治承4年ごろ",
+"short": "石神井川に​架かっていた​板の​橋",
+"story": "中山道が石神井川を渡る所にある橋が、地名の由来といわれています。鎌倉時代の末の本を写した『延慶本平家物語』は、治承4年（1180）の話の中に「武蔵国豊島ノ上滝野川ノ板橋」と記しており、古くから橋の名が地名になっていたようです。江戸時代の橋は木の太鼓橋で、長さが9間、幅が3間ありました。宿場の名も板橋宿でした。",
+"look": "浅い谷を流れる石神井川に、木の板を渡した小さな橋が架かっている",
+"certainty": "有力",
+"others": "『市町村名語源辞典』は、「イタ」を崖や河岸、「ハシ」を端とみて、台地の端の土地を指す名と説明しています。",
+"first": "『延慶本平家物語』（1309〜10年の本を15世紀に写したもの）",
+"sources": [
+{
+"title": "板橋区立郷土資料館 解説シート「いたばしの地形と区名『板橋』の由来」",
+"url": "https://www.city.itabashi.tokyo.jp/kyodoshiryokan/_res/projects/project_kyoudo/_page_/003/000/005/r6kaisetsushi-to2.pdf"
+},
+{
+"title": "板橋（板橋区公式ホームページ）",
+"url": "https://www.city.itabashi.tokyo.jp/1014983/1015442/1015448/1015453/1015885.html"
+},
+{
+"title": "板橋十景 板橋（板橋区公式ホームページ）",
+"url": "https://www.city.itabashi.tokyo.jp/bunka/kanko/jyukei/1006821.html"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 46,
+"h": 22,
+"az": 2.0
+}
+},
+{
+"id": "nerima",
+"name": "練馬",
+"yomi": "ねりま",
+"ward": "練馬区",
+"lat": 35.745,
+"lon": 139.6444,
+"kind": "仕事",
+"yearLabel": "文明9年ごろ",
+"short": "赤土を​ねった​「ねり場」",
+"story": "練馬区は四つの説を挙げ、定説はないとしています。はじめに挙げるのは、関東ローム層の赤土をねった所を「ねり場」といったという説です。近くの貫井の遺跡からは窯の跡も見つかっています。文明9年（1477）には、練馬城と石神井城の領主だった豊島泰経が太田道灌と戦っており、この頃には練馬の名がありました。",
+"look": "石神井川の南の台地に土塁と堀の城があり、斜面に赤土が見えている",
+"certainty": "諸説",
+"others": "低地の奥の沼「根沼」、奈良時代の宿駅「乗潴（のりぬま）」、豊島氏の家臣が馬を馴らすことを「ねる」といったため、とする説があります。",
+"first": "文明9年（1477）の太田道灌の書状など",
+"sources": [
+{
+"title": "区名の由来（練馬区公式ホームページ）",
+"url": "https://www.city.nerima.tokyo.jp/kusei/kunogaiyo/aramashi/yurai.html"
+},
+{
+"title": "現町名8 練馬（練馬わがまち資料館・練馬区）",
+"url": "https://www.nerima-archives.jp/column/1156/"
+},
+{
+"title": "下練馬村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E4%B8%8B%E7%B7%B4%E9%A6%AC%E6%9D%91-3044842"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 58,
+"h": 29,
+"az": 1.8
+}
+},
+{
+"id": "nakano",
+"name": "中野",
+"yomi": "なかの",
+"ward": "中野区",
+"lat": 35.6988,
+"lon": 139.6796,
+"kind": "地形",
+"yearLabel": "貞治元年ごろ",
+"short": "武蔵野台地の​真ん中の​野",
+"story": "武蔵野台地の真ん中にあることから付いた名といわれています。最も古い記録は、熊野那智大社に伝わる貞治元年（1362）の「武蔵国願文」で、「中野郷」と書かれています。この郷に住む修験の僧が熊野へ参詣したことを示す文書です。10世紀の『和名類聚抄』に中野の名はなく、区の資料館長は13世紀前後に生まれた名とみています。",
+"look": "見渡すかぎりの台地の草原に、小さな集落と畑が点在している",
+"certainty": "有力",
+"others": "",
+"first": "貞治元年（1362）「武蔵国願文」",
+"sources": [
+{
+"title": "中野の歴史－中世編1－ いつから中野と呼ばれたか？（中野区公式観光サイト）",
+"url": "https://www.city.tokyo-nakano.lg.jp/kanko/shiru/rekishicolumn.files/8.pdf"
+},
+{
+"title": "杉並の地名（杉並区教育委員会 文化財シリーズ19・抜粋、すぎなみ学倶楽部）",
+"url": "https://www.suginamigaku.org/photo-his/names_of_place.pdf"
+},
+{
+"title": "中野村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E4%B8%AD%E9%87%8E%E6%9D%91-3017669"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0.5,
+"tune": {
+"r": 62,
+"h": 31,
+"az": -0.36
+}
+},
+{
+"id": "koenji",
+"name": "高円寺",
+"yomi": "こうえんじ",
+"ward": "杉並区",
+"lat": 35.7033,
+"lon": 139.6525,
+"kind": "寺社",
+"yearLabel": "正保のころ",
+"short": "将軍家光が​立ち寄った​寺の​名",
+"story": "この村は、もとは小沢村といいました。弘治元年（1555）に開かれた高円寺という寺に、三代将軍の徳川家光が鷹狩りの折にたびたび立ち寄り、寺が広く知られて村の名も高円寺村に変わったと伝わります。寛永10年（1633）の記録にはまだ「小沢之村高円寺」とあり、正保のころ（1644〜48）には高円寺村になっています。",
+"look": "桃の木に囲まれた寺の裏に、家光が休んだと伝わる小高い所がある",
+"certainty": "有力",
+"others": "",
+"first": "正保のころ（1644〜48）の『武蔵田園簿』",
+"sources": [
+{
+"title": "髙圓寺（杉並区公式ホームページ）",
+"url": "https://www.city.suginami.tokyo.jp/kyouiku/bunkazai/hyouji/1007934.html"
+},
+{
+"title": "杉並の地名（杉並区教育委員会 文化財シリーズ19・抜粋、すぎなみ学倶楽部）",
+"url": "https://www.suginamigaku.org/photo-his/names_of_place.pdf"
+},
+{
+"title": "高円寺村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E9%AB%98%E5%86%86%E5%AF%BA%E6%9D%91-3044801"
+}
+],
+"past": "江戸時代",
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 55,
+"h": 28,
+"az": 1.4
+}
+},
+{
+"id": "asagaya",
+"name": "阿佐ヶ谷",
+"yomi": "あさがや",
+"ward": "杉並区",
+"lat": 35.706,
+"lon": 139.638,
+"kind": "地形",
+"yearLabel": "応永3年ごろ",
+"short": "桃園川が​流れる​浅い​谷",
+"story": "この辺りを流れていた桃園川の谷が浅く、「浅ヶ谷」と呼ばれたことによるという説があります。ただし、杉並区の『杉並の地名』は、起こりははっきりしないとしています。応永3年（1396）に書き写されたお経の奥書に「阿佐谷村」とあり、応永27年の文書には、この地を名字にした武士が「あさかやとの」と書かれています。",
+"look": "台地の間のごく浅い谷を、細い桃園川が東へ流れている",
+"certainty": "諸説",
+"others": "川沿いの湿地に葦が茂り、「葦ヶ谷」と呼ばれたとする説もあります。",
+"first": "応永3年（1396）大般若経の奥書",
+"sources": [
+{
+"title": "杉並の地名（杉並区教育委員会 文化財シリーズ19・抜粋、すぎなみ学倶楽部）",
+"url": "https://www.suginamigaku.org/photo-his/names_of_place.pdf"
+},
+{
+"title": "阿佐ヶ谷村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E9%98%BF%E4%BD%90%E3%83%B6%E8%B0%B7%E6%9D%91-3044802"
+},
+{
+"title": "桃園川（杉並区公式ホームページ）",
+"url": "https://www.city.suginami.tokyo.jp/s113/7480.html"
+},
+{
+"title": "「阿佐谷」の地名の由来（雑学ネタ帳）",
+"url": "https://zatsuneta.com/archives/000517.html"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0.9,
+"tune": {
+"r": 58,
+"h": 29,
+"az": 1.7
+}
+},
+{
+"id": "ogikubo",
+"name": "荻窪",
+"yomi": "おぎくぼ",
+"ward": "杉並区",
+"lat": 35.7047,
+"lon": 139.6153,
+"kind": "草木",
+"yearLabel": "宝徳3年ごろ",
+"short": "ススキに​似た​「荻」が​茂る​窪地",
+"story": "荻は、水辺に生えるススキに似た草です。低い土地に荻が群れて生えていたことから付いた名と考えられています。荻寺と呼ばれる光明院には、和銅元年（708）に旅の僧がここで荻の草堂を作り、仏像を安置したという言い伝えがあります。宝徳3年（1451）の文書に「下荻窪」とあり、室町時代にはこの名が使われていました。",
+"look": "善福寺川へ下る低い土地一面に、背の高い荻の穂が揺れている",
+"certainty": "有力",
+"others": "杉並区の案内板は、荻で堂を作ったと伝わる光明院の通称「荻寺」に由来するといわれる、と説明しています。",
+"first": "宝徳3年（1451）畠山持国の文書の写し",
+"sources": [
+{
+"title": "光明院（杉並区公式ホームページ）",
+"url": "https://www.city.suginami.tokyo.jp/kyouiku/bunkazai/hyouji/1007904.html"
+},
+{
+"title": "杉並の地名（杉並区教育委員会 文化財シリーズ19・抜粋、すぎなみ学倶楽部）",
+"url": "https://www.suginamigaku.org/photo-his/names_of_place.pdf"
+},
+{
+"title": "下荻窪村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E4%B8%8B%E8%8D%BB%E7%AA%AA%E6%9D%91-3044804"
+}
+],
+"era": 2,
+"fame": 2,
+"boost": 0.6,
+"tune": {
+"r": 57,
+"h": 28,
+"az": 2.3
+}
+},
+{
+"id": "kichijoji",
+"name": "吉祥寺",
+"yomi": "きちじょうじ",
+"ward": "武蔵野市",
+"lat": 35.7076,
+"lon": 139.5801,
+"kind": "寺社",
+"yearLabel": "万治2年",
+"short": "本郷の​寺の​門前から​移った​人々の​村",
+"story": "江戸の本郷元町、今の水道橋の近くに、吉祥寺という大きな寺がありました。明暦3年（1657）の大火と翌年の火事の後、寺は駒込へ移り、門前の住民は武蔵野の原野を代わりの土地として与えられました。万治2年（1659）から移り住み、元の町の寺の名を村に付けました。そのため、武蔵野市に吉祥寺という寺はありません。",
+"look": "五日市街道の両側に、細長い短冊形の畑と家が並び始めている",
+"certainty": "定説",
+"others": "",
+"first": "寛文4年（1664）に吉祥寺村の検地",
+"sources": [
+{
+"title": "江戸時代の武蔵野（武蔵野市公式ホームページ）",
+"url": "https://www.city.musashino.lg.jp/kids/rekishi/1011332.html"
+},
+{
+"title": "歴史年表（武蔵野市）",
+"url": "https://www.city.musashino.lg.jp/citypromotion_75/folder/history.html"
+},
+{
+"title": "吉祥寺（三井住友トラスト不動産 このまちアーカイブス）",
+"url": "https://smtrc.jp/town-archives/city/kichijoji/index.html"
+},
+{
+"title": "吉祥寺村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9D%91-3045060"
+}
+],
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 72,
+"h": 38,
+"az": -0.36
+}
+},
+{
+"id": "mitaka",
+"name": "三鷹",
+"yomi": "みたか",
+"ward": "三鷹市",
+"lat": 35.6833,
+"lon": 139.5594,
+"kind": "仕事",
+"yearLabel": "寛永10年ごろ",
+"short": "三つの​領に​またがる​鷹場の​村々",
+"story": "江戸時代、この辺りには将軍家や尾張徳川家が鷹狩りをする鷹場がありました。明治22年（1889）に村々が合わさるとき、野方領、世田谷領、府中領の三つにまたがる鷹場の村が集まったことから、三鷹村と名付けたとされています。寛永10年（1633）には、三代将軍家光が武蔵野一帯を尾張徳川家の鷹場に指定しました。",
+"look": "家もまばらな武蔵野の草原で、鷹匠が空へ鷹を放している",
+"certainty": "有力",
+"others": "将軍の鷹場だったので「御鷹場村」と呼ばれたことによる、とする辞典もあります。",
+"first": "明治22年（1889）の三鷹村",
+"sources": [
+{
+"title": "三鷹市の字名の由来（三鷹市公式PDF）",
+"url": "https://www.city.mitaka.lg.jp/c_service/044/attached/attach_44988_5.pdf"
+},
+{
+"title": "三鷹（精選版日本国語大辞典ほか・コトバンク）",
+"url": "https://kotobank.jp/word/%E4%B8%89%E9%B7%B9-638357"
+},
+{
+"title": "お鷹の道（国土交通省関東地方整備局）",
+"url": "https://www.ktr.mlit.go.jp/ktr_content/content/000099126.pdf"
+}
+],
+"past": "江戸時代",
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 72,
+"h": 36,
+"az": -0.36
+}
+},
+{
+"id": "chofu",
+"name": "調布",
+"yomi": "ちょうふ",
+"ward": "調布市",
+"lat": 35.6396,
+"lon": 139.5588,
+"kind": "仕事",
+"yearLabel": "由来は奈良時代、町名は明治22年",
+"short": "税の​「調」と​して​納めた​布",
+"story": "古代の税の一つに、土地の産物を納める「調」がありました。この辺りでは麻を育てて布を織り、多摩川の水にさらして納めたことから付いた名といわれています。『万葉集』の東歌にも、多摩川で手作りの布をさらす様子が詠まれています。明治22年（1889）に、布田などの宿場の村が合わさって調布町になりました。",
+"look": "多摩川の浅瀬と広い河原に、白い布が何枚も広げて干してある",
+"certainty": "有力",
+"others": "",
+"first": "明治22年（1889）の調布町",
+"sources": [
+{
+"title": "調布（デジタル大辞泉・精選版日本国語大辞典・コトバンク）",
+"url": "https://kotobank.jp/word/%E8%AA%BF%E5%B8%83-569007"
+},
+{
+"title": "万葉歌碑（国土交通省関東地方整備局 多摩川の見どころ）",
+"url": "https://www.ktr.mlit.go.jp/ktr_content/content/000099121.pdf"
+},
+{
+"title": "調布市のあゆみ（調布市公式ホームページ）",
+"url": "https://www.city.chofu.lg.jp/100200/p073010.html"
+}
+],
+"past": "奈良時代",
+"era": 2,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 57,
+"h": 28,
+"az": -1.8
+}
+},
+{
+"id": "fuchu",
+"name": "府中",
+"yomi": "ふちゅう",
+"ward": "府中市",
+"lat": 35.669,
+"lon": 139.4801,
+"kind": "道と宿",
+"yearLabel": "奈良時代",
+"short": "武蔵国の​役所​「国府」が​あった​町",
+"story": "奈良時代の初めごろ、武蔵国を治める役所の国府がここに置かれました。大國魂神社の周りの発掘では、一辺がおよそ100mの区画の中に、大きな建物が整然と並んでいたことが分かっています。町は東西約2.2kmに広がっていました。「府中」という地名が生まれたのは、鎌倉へ向かう街道が整えられた頃とされています。",
+"look": "多摩川を見下ろす崖の上に、溝で囲んだ役所の大きな建物が並ぶ",
+"certainty": "定説",
+"others": "",
+"first": "地名の成立は鎌倉時代ごろとされる",
+"sources": [
+{
+"title": "武蔵国府跡（文化庁 文化遺産データベース）",
+"url": "https://online.bunka.go.jp/db/heritages/detail/212270"
+},
+{
+"title": "国府から府中へ（府中市郷土の森博物館）",
+"url": "https://www.fuchu-cpf.or.jp/museum/tenji/1000108/1000112.html"
+},
+{
+"title": "古代国府の誕生（府中市郷土の森博物館）",
+"url": "https://www.fuchu-cpf.or.jp/museum/tenji/1000108/1000111.html"
+},
+{
+"title": "武蔵国府跡（国衙地区）（ニッポン旅マガジン）",
+"url": "https://tabi-mag.jp/tk0497/"
+}
+],
+"past": "奈良時代",
+"era": 2,
+"fame": 2,
+"boost": 0.4,
+"tune": {
+"r": 60,
+"h": 29,
+"az": 1.8
+}
+},
+{
+"id": "kokubunji",
+"name": "国分寺",
+"yomi": "こくぶんじ",
+"ward": "国分寺市",
+"lat": 35.6923,
+"lon": 139.4717,
+"kind": "寺社",
+"yearLabel": "奈良時代",
+"short": "聖武天皇が​建てさせた​武蔵国分寺",
+"story": "天平13年（741）、聖武天皇は全国に国分寺を建てるよう命じました。武蔵国では、国府の北にあたるこの地に寺が造られ、その名が村と市の名になりました。金堂は幅が約36mあり、各地の国分寺の中でも最大級です。東には高さが約60mと推定される七重塔が建っていました。今も金堂や塔の礎石が残っています。",
+"look": "崖の下の平地に大きな金堂が建ち、その東に七重塔がそびえる",
+"certainty": "定説",
+"others": "",
+"first": "『武蔵田園簿』（17世紀半ば）に国分寺村",
+"sources": [
+{
+"title": "市の名前、市のマークの由来（国分寺市公式ホームページ）",
+"url": "https://www.city.kokubunji.tokyo.jp/faq/kurashi/1005242/1005308/1006379.html"
+},
+{
+"title": "武蔵国分寺跡（国分寺市公式ホームページ）",
+"url": "https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005196/1004222.html"
+},
+{
+"title": "国分寺村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E5%9B%BD%E5%88%86%E5%AF%BA%E6%9D%91-3045135"
+}
+],
+"past": "奈良時代",
+"era": 2,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 62,
+"h": 29,
+"az": 0.55
+}
+},
+{
+"id": "kunitachi",
+"name": "国立",
+"yomi": "くにたち",
+"ward": "国立市",
+"lat": 35.6987,
+"lon": 139.4463,
+"kind": "合成",
+"yearLabel": "大正15年",
+"short": "国分寺の​「国」と​立川の​「立」",
+"story": "大正の末、箱根土地株式会社が谷保村の北の山林を開き、学校を中心とする町を造りました。中央線の国分寺駅と立川駅の間に新しい駅ができるので、両方の頭の字を一つずつ取って国立と名付けました。大正15年（1926）に駅が開業しています。社長の堤康次郎は後に、新しい国が立つという意味も込めたと振り返っています。",
+"look": "雑木林を切り開いた土地に、駅前から南へ広い道がまっすぐのびる",
+"certainty": "定説",
+"others": "",
+"first": "大正15年（1926）開業の国立駅",
+"sources": [
+{
+"title": "国立市の概要（国立市ホームページ）",
+"url": "https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div01/Sec02/gyomu/0355/1461065791598.html"
+},
+{
+"title": "くにたちの地名 シリーズ2（くにたち中央図書館）",
+"url": "https://www.library-kunitachi.jp/img/page/s06_area/kuni_chimei2.pdf"
+},
+{
+"title": "くにたちの歴史（国立市ホームページ）",
+"url": "https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div01/Sec02/gyomu/0355/1461065932144.html"
+}
+],
+"era": 1,
+"fame": 2,
+"boost": 0,
+"tune": {
+"r": 83,
+"h": 43,
+"az": 1.15
+}
+},
+{
+"id": "tachikawa",
+"name": "立川",
+"yomi": "たちかわ",
+"ward": "立川市",
+"lat": 35.6906,
+"lon": 139.4018,
+"kind": "水辺",
+"yearLabel": "鎌倉時代",
+"short": "多摩川を​「日の​経の​川」と​呼んだ​名",
+"story": "立川市は、いくつもの説があり、どれも確かな証拠がないとしています。はじめに紹介するのは、国府の前を東西に流れる多摩川を「日の経（たて）の川」と呼び、「たてかわ」が変わったとする説です。東西の向きを「日の経」と呼んだことによります。「立河」の名は鎌倉時代までさかのぼり、立川氏という武士もいました。",
+"look": "段丘の崖の下を、広い河原を持つ多摩川が西から東へ流れている",
+"certainty": "諸説",
+"others": "普済寺の所に館があった「館川」、早い瀬を指す「湍川（たぎちかわ）」、東にある川、立川氏の名による、とする説があります。",
+"first": "鎌倉時代の「立河」",
+"sources": [
+{
+"title": "立川市の概要（立川市公式ホームページ）",
+"url": "https://www.city.tachikawa.lg.jp/shisei/gaiyo/1005930/1005954.html"
+},
+{
+"title": "立川の地名の由来について調べよう（立川市図書館）",
+"url": "https://www.library.tachikawa.tokyo.jp/images/upload/19_tachikawachimei.pdf"
+},
+{
+"title": "立川（三井住友トラスト不動産 このまちアーカイブス）",
+"url": "https://smtrc.jp/town-archives/city/tachikawa/index.html"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0.4,
+"tune": {
+"r": 65,
+"h": 31,
+"az": 1.5
+}
+},
+{
+"id": "fussa",
+"name": "福生",
+"yomi": "ふっさ",
+"ward": "福生市",
+"lat": 35.7411,
+"lon": 139.3215,
+"kind": "地形",
+"yearLabel": "15世紀ごろ",
+"short": "北からの​敵を​「ふさぐ」土地",
+"story": "福生市は、北から来る敵を防ぐ土地という意味で「ふさぐ」から「ふっさ」になったという説を取り上げています。15世紀ごろ、ここは秋川の小宮氏が北の三田氏に備える位置にありました。江戸時代の地誌には、土地の人が「ふっちゃ」と呼ぶとあります。福と生の字は、室町時代に縁起のよい字を当てたものと考えられています。",
+"look": "多摩川の東岸に段丘が階段のように重なり、上に見張りの柵がある",
+"certainty": "諸説",
+"others": "麻の古語「総（ふさ）」の生える地、アイヌ語で湖のほとりを指す言葉、丘と川岸を表す「阜沙」とする説もあります。系図には保元3年（1158）の福生村も見えますが、後の世に作られたものとされます。",
+"first": "文明14年（1482）の神社の棟札に「福生村」",
+"sources": [
+{
+"title": "市の名前の由来（福生市公式ホームページ）",
+"url": "https://www.city.fussa.tokyo.jp/municipal/aboutfussa/profile/1003147.html"
+},
+{
+"title": "福生村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E7%A6%8F%E7%94%9F%E6%9D%91-3045376"
+},
+{
+"title": "第1章 福生市の現状（福生市PDF）",
+"url": "https://www-city-fussa-tokyo-jp.cache.yimg.jp/_res/projects/default_project/_page_/001/003/099/88vtda000001ubzt.pdf"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0.5,
+"tune": {
+"r": 60,
+"h": 29,
+"az": 2.9
+}
+},
+{
+"id": "hachioji",
+"name": "八王子",
+"yomi": "はちおうじ",
+"ward": "八王子市",
+"lat": 35.653,
+"lon": 139.2522,
+"kind": "寺社",
+"yearLabel": "永禄12年ごろ",
+"short": "牛頭天王の​八人の​王子を​祀る​社",
+"story": "牛頭天王と八人の王子を祀る信仰が各地に広まり、今の八王子城跡がある深沢山にも八王子権現が祀られました。916年に妙行という僧が始めたと伝わります。地名としては、永禄12年（1569）の北条氏康の書状にある「八王子筋」が今のところ最も古い例です。後に北条氏照がこの山に城を築き、社を城の守り神としました。",
+"look": "深い森に覆われた山の頂の近くに、小さな社が建っている",
+"certainty": "有力",
+"others": "城を築いた北条氏照が八王子権現を祀ったのが始まりとする説明もありますが、築城より前の書状に既に名が見えます。",
+"first": "永禄12年（1569）北条氏康の書状",
+"sources": [
+{
+"title": "八王子市の名前の由来（八王子市公式ホームページ）",
+"url": "https://www.city.hachioji.tokyo.jp/kankobunka/003/002/p005301.html"
+},
+{
+"title": "八王子（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E5%85%AB%E7%8E%8B%E5%AD%90-114752"
+},
+{
+"title": "八王子城跡（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E5%85%AB%E7%8E%8B%E5%AD%90%E5%9F%8E%E8%B7%A1-1444781"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 86,
+"h": 34,
+"az": 0.3
+}
+},
+{
+"id": "takao",
+"name": "高尾",
+"yomi": "たかお",
+"ward": "八王子市",
+"lat": 35.6253,
+"lon": 139.2436,
+"kind": "地形",
+"yearLabel": "元亀2年ごろ",
+"short": "高い​尾根を​表す山の​名",
+"story": "「尾」は山の尾根のことで、高尾は高い尾根という意味だと地名の辞典は説明しています。八王子市の図書館も、山の形から付いたと考えられると答えています。標高599mの山には薬王院という寺があり、元亀2年（1571）の釣灯籠の銘に「高尾山」とあります。戦国時代の北条氏照はここを信仰し、山の竹や木を切ることを禁じました。",
+"look": "関東平野の西の端に、深い森の尾根が長くのびて盛り上がっている",
+"certainty": "有力",
+"others": "京都の高雄山神護寺に見立てられたこともあると伝わりますが、名の由来とする確かな資料は見つかっていません。",
+"first": "元亀2年（1571）の釣灯籠の銘",
+"sources": [
+{
+"title": "「高尾山」はなぜ「高尾山」という名前なのか（八王子市中央図書館・レファレンス協同データベース）",
+"url": "https://crd.ndl.go.jp/reference/modules/d3ndlcrdentry/index.php?id=1000186079&page=ref_view"
+},
+{
+"title": "高尾山（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E9%AB%98%E5%B0%BE%E5%B1%B1-92511"
+},
+{
+"title": "高尾山薬王院について（薬王院公式）",
+"url": "https://www.takaosan.or.jp/sp/about/"
+},
+{
+"title": "高尾山（Wikipedia・補助）",
+"url": "https://ja.wikipedia.org/wiki/%E9%AB%98%E5%B0%BE%E5%B1%B1"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0.5,
+"tune": {
+"r": 150,
+"h": 46,
+"az": 0.35
+}
+},
+{
+"id": "machida",
+"name": "町田",
+"yomi": "まちだ",
+"ward": "町田市",
+"lat": 35.5633,
+"lon": 139.4509,
+"kind": "仕事",
+"yearLabel": "永禄2年ごろ",
+"short": "区画に​分けた​田を​指す名",
+"story": "由来にはいくつかの説があり、はっきりしていません。よく挙げられるのは、「町」が田の区画を意味し、町田は区切られた田を指すという説です。永禄2年（1559）の『小田原衆所領役帳』に「町田」とあります。天正10年（1582）に南の草刈り場を開いて原町田村が分かれ、元の村は本町田と呼ばれるようになりました。",
+"look": "丘に挟まれた谷に、あぜで四角く区切られた田が続いている",
+"certainty": "諸説",
+"others": "「町」が市と同じ意味で、市の立つ所だったとする説や、市の神を祀る費用を賄う「祭り田」がなまったとする説もあります。",
+"first": "『小田原衆所領役帳』（1559）の「町田」",
+"sources": [
+{
+"title": "本町田村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E6%9C%AC%E7%94%BA%E7%94%B0%E6%9D%91-3045313"
+},
+{
+"title": "原町田村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E5%8E%9F%E7%94%BA%E7%94%B0%E6%9D%91-3045318"
+},
+{
+"title": "町田、自然、歴史と今が交わる交通の要衝（All About）",
+"url": "https://allabout.co.jp/gm/gc/448495/"
+},
+{
+"title": "町田市（Wikipedia・補助）",
+"url": "https://ja.wikipedia.org/wiki/%E7%94%BA%E7%94%B0%E5%B8%82"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0.4,
+"tune": {
+"r": 62,
+"h": 31,
+"az": 1.5
+}
+},
+{
+"id": "ome",
+"name": "青梅",
+"yomi": "おうめ",
+"ward": "青梅市",
+"lat": 35.7894,
+"lon": 139.2491,
+"kind": "草木",
+"yearLabel": "承平年間（伝説）",
+"short": "秋に​なっても​実が​青いままの​梅",
+"story": "市内の金剛寺に、秋になっても実が熟さず青いまま枝に残る梅の木があります。伝説では、承平年間（931〜938）に平将門が梅の枝を地に挿し、願いがかなうなら栄えよと誓ったところ、よく茂ったといいます。実が青いままなので、人々がこの土地を青梅と呼ぶようになったと伝わります。木は都の天然記念物です。",
+"look": "多摩川の北の段丘に建つ寺の庭で、梅の枝に青い実が残っている",
+"certainty": "伝承",
+"others": "",
+"first": "応安2年（1369）延命寺の棟札「青梅村」",
+"sources": [
+{
+"title": "市の概要・青梅市の名の由来（青梅市公式ホームページ）",
+"url": "https://www.city.ome.tokyo.jp/site/ome-style/15844.html"
+},
+{
+"title": "金剛寺（おうめ観光ガイド・青梅市観光協会）",
+"url": "https://www.omekanko.gr.jp/spot/50401/"
+},
+{
+"title": "青梅村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E9%9D%92%E6%A2%85%E6%9D%91-3034869"
+},
+{
+"title": "青梅市の文化財（青梅市公式ホームページ）",
+"url": "https://www.city.ome.tokyo.jp/site/provincial-history-museum/3143.html"
+}
+],
+"era": 2,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 58,
+"h": 28,
+"az": 1.35
+}
+},
+{
+"id": "okutama",
+"name": "奥多摩",
+"yomi": "おくたま",
+"ward": "奥多摩町",
+"lat": 35.8089,
+"lon": 139.0968,
+"kind": "合成",
+"yearLabel": "大正14年ごろ",
+"short": "多摩川に​「奥」を​付けた​観光の​名",
+"story": "奥多摩は大正時代に生まれた新しい名です。青梅鉄道の線路を先へのばしてもらおうと、地元の人々が大正14年（1925）に景色を守り広める会を作りました。林学者の案で『奥の細道』の「奥」を取り、「奥多摩川保勝会」と名付けたとされます。後に「川」が外れて広まり、昭和30年（1955）の合併で町の名になりました。",
+"look": "深い谷の底で二つの清流が合わさり、岸に山里の家が寄り添う",
+"certainty": "有力",
+"others": "",
+"first": "大正14年（1925）の奥多摩川保勝会",
+"sources": [
+{
+"title": "奥多摩（Wikipedia・『多摩のあゆみ』166号を引用）",
+"url": "https://ja.wikipedia.org/wiki/%E5%A5%A5%E5%A4%9A%E6%91%A9"
+},
+{
+"title": "奥多摩天然公園計画概要（奥多摩保勝会編、国立国会図書館サーチ）",
+"url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000739648"
+},
+{
+"title": "町の歴史（奥多摩町公式ホームページ）",
+"url": "https://www.town.okutama.tokyo.jp/1/somuka/okutamamachinogaiyo/763.html"
+}
+],
+"era": 1,
+"fame": 3,
+"boost": 0,
+"tune": {
+"r": 78,
+"h": 38,
+"az": 0.6,
+"st": 0.56
+}
+},
+{
+"id": "hinohara",
+"name": "檜原",
+"yomi": "ひのはら",
+"ward": "檜原村",
+"lat": 35.7266,
+"lon": 139.1474,
+"kind": "草木",
+"yearLabel": "鎌倉時代の前後",
+"short": "檜などの​大木が​重なり茂る​山",
+"story": "檜原村の観光協会は、『郷土史檜原村』の説明を紹介しています。それによると、檜などの大木が茂り重なる山の神秘的な姿から、鎌倉時代の前後に各地を巡った修験者や武士が名付けたと思われる、とのことです。「原」は平らな土地ではなく「大もと」の意味とされます。檜の葉には神が宿ると信じられていました。",
+"look": "急な山に檜や杉の大木が重なり、谷底で二つの川が合わさっている",
+"certainty": "諸説",
+"others": "鎌倉時代に「柏の庄」と呼ばれ、檜を「かしわ」とも読んだため、檜の字を使うようになったとする説明もあります。",
+"first": "",
+"sources": [
+{
+"title": "「檜原村」名前の由来 なぜ檜原と呼ぶのか（檜原村観光協会）",
+"url": "https://hinohara-kankou.jp/articles/003hinoharamuranoyurai/"
+},
+{
+"title": "檜原村の歴史（檜原村観光協会）",
+"url": "https://hinohara-kankou.jp/about/rekishihinohara/"
+},
+{
+"title": "檜原村（日本歴史地名大系・コトバンク）",
+"url": "https://kotobank.jp/word/%E6%AA%9C%E5%8E%9F%E6%9D%91-120591"
+}
+],
+"era": 2,
+"fame": 1,
+"boost": 0,
+"tune": {
+"r": 78,
+"h": 40,
+"az": 2.3,
+"st": 0.66
+}
+}
+]

@@ -24,6 +24,7 @@ export default [
       "public/pagefind/**",
       "public/games/daken-yakou/**",
       "public/games/kingyo-hitosukui/**",
+      "public/games/miyakodori/**",
       ".claude/worktrees/**",
     ],
   },
