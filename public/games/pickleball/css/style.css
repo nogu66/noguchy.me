@@ -1,6 +1,6 @@
 :root{--navy:#14213f;--navy2:#1d2f59;--ball:#e4ee3c;--coral:#ff6f4e;--mint:#83dccb;--ink:#f7f9ff;--mute:#b9c4de;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--jp:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic UI','Meiryo',system-ui,sans-serif;--en:'Avenir Next','Futura','Helvetica Neue','Segoe UI',var(--jp);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#7fb2de;color:var(--ink);font:500 15px/1.7 var(--jp);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#7fb2de;color:var(--ink);font:500 15px/1.7 var(--jp);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 p,h1,h2,ol,dl,dd{margin:0;padding:0}
 [hidden]{display:none!important}
@@ -46,7 +46,7 @@ kbd.w{min-width:58px;margin-right:8px}
 #pad{position:absolute;left:92px;top:calc(100% - 104px - var(--sb));width:120px;height:120px;margin:-60px;border-radius:50%;border:2.5px solid rgba(255,255,255,.6);background:rgba(20,33,63,.18);opacity:.55;pointer-events:none}
 #pad.on{opacity:1}
 #knob{position:absolute;inset:34px;border-radius:50%;background:#fff;opacity:.9}
-#shots{position:fixed;z-index:3;right:calc(18px + var(--sr));bottom:calc(22px + var(--sb));width:178px;height:164px;display:none}
+#shots{touch-action:none;position:fixed;z-index:3;right:calc(18px + var(--sr));bottom:calc(22px + var(--sb));width:178px;height:164px;display:none}
 .touch[data-mode=play] #shots{display:block}
 #shots button{position:absolute;width:70px;height:70px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px;border:2.5px solid rgba(255,255,255,.75);touch-action:none}
 #shots .big{right:0;bottom:0;width:98px;height:98px;font-size:20px;background:var(--ball);color:var(--navy);border-color:#fff}
@@ -70,6 +70,7 @@ h1{margin:12px 0 26px;font-weight:900;font-size:clamp(46px,7.6vw,104px);line-hei
 .text{padding:10px 2px;font-weight:700;border-bottom:2px solid rgba(255,255,255,.5)}.text:hover{border-color:var(--ball)}
 #record{margin-top:18px;min-height:1.7em;font-size:14px;color:#dbe3f5}
 /* 遊び方とポーズ */
+.sheet,.sheet *{touch-action:pan-y}
 .sheet{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:rgba(14,24,50,.55);overflow:auto}
 .panel{width:min(640px,100%);padding:30px 34px 32px;border-radius:14px;background:#fff;color:#1b2744}
 .panel.s{width:min(330px,100%);display:grid;gap:12px}

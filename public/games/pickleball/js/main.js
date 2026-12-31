@@ -59,6 +59,12 @@ for (const b of qa('[data-shot]')) {
   for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, () => b.classList.remove('on'));
 }
 
+/* 遊んでいる間に画面が拡大しないようにする。iOS は viewport の指定を無視するので、操作そのものを止める */
+for (const t of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(t, (e) => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); // 2 本指のピンチ
+for (const el of [zone, ...qa('[data-shot]')]) el.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false }); // 連打の拡大と、長押しの虫眼鏡
+document.addEventListener('dblclick', (e) => e.preventDefault());
+
 /* ---------- 画面の出し入れ ---------- */
 const show = (id, on) => { $(id).hidden = !on; const top = !$('how').hidden ? 'how' : !$('pause').hidden ? 'pause' : ''; for (const e of ['title', 'hud', 'over', 'pause', 'stage', 'shots']) $(e).inert = !!top && top !== e; };
 const ICON = { on: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>', off: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>' };
