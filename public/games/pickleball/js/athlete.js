@@ -84,7 +84,7 @@ export class Athlete {
     const inv = this.bones.map((b) => new THREE.Matrix4().makeTranslation(-b.position.x, -b.position.y, -b.position.z));
     const sk = new THREE.Skeleton(this.bones, inv.map((m) => m.multiply(new THREE.Matrix4())));
     this.mats = [];
-    const packs = unpack(side); for (const n of PARTS) { const g = packs[n], m = paintMat(n, look); const k = new THREE.SkinnedMesh(g, m); k.bindMode = 'detached'; k.bind(sk, new THREE.Matrix4()); k.frustumCulled = false; k.castShadow = true; k.receiveShadow = true; this.mats.push(m); this.group.add(k); }
+    const packs = unpack(side); for (const n of PARTS) { const g = packs[n], m = paintMat(n, look); const k = new THREE.SkinnedMesh(g, m); k.bindMode = 'detached'; k.bind(sk, new THREE.Matrix4()); k.frustumCulled = false; k.castShadow = n !== 'sock' && n !== 'hair'; k.receiveShadow = true; this.mats.push(m); this.group.add(k); }
     this.face = faceDecal(look); this.face.position.fromArray(J.head).negate(); this.fh = new THREE.Group(); this.fh.add(this.face); this.root.add(this.fh);
     this.paddle = makePaddle(look.paddle); this.root.add(this.paddle);
     // 骨ごとの基本の向き

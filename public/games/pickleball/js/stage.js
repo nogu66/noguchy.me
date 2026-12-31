@@ -47,7 +47,7 @@ function plane(x0, z0, x1, z1, y, mat, order, tile) {
   if (tile) { const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / tile, p.getZ(i) / tile); }
   const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.renderOrder = order; return m;
 }
-export function skyMaterial() {
+export function skyMaterial(bake = false) {
   return new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { t: { value: 0 }, sun: { value: SUN } },
     vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
     fragmentShader: `varying vec3 d;uniform float t;uniform vec3 sun;
@@ -65,8 +65,17 @@ c=mix(c,cc,de*smoothstep(.015,.12,y)*.96);
 float ci=smoothstep(.48,.9,fb(q*vec2(.35,1.5)+9.))*.3;c=mix(c,vec3(.95,.97,1.),ci*smoothstep(.1,.4,y)*(1.-de));
 float sd=max(dot(v,sun),0.);c+=vec3(1.,.86,.62)*(pow(sd,420.)*3.+pow(sd,9.)*.09);
 gl_FragColor=vec4(c,1.);
-#include <colorspace_fragment>
+${bake ? 'gl_FragColor=sRGBTransferOETF(gl_FragColor);' : '#include <colorspace_fragment>'}
 }` });
+}
+/* 雲の計算は重いので、最初に 1 度だけ立方体の絵に焼く。毎フレームは、それを引くだけにする */
+function bakedSky(renderer) {
+  const rt = new THREE.WebGLCubeRenderTarget(1024, { generateMipmaps: false, minFilter: THREE.LinearFilter }), sc = new THREE.Scene(), m = skyMaterial(true); sc.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 20), m));
+  const paint = () => new THREE.CubeCamera(0.1, 50, rt).update(renderer, sc); paint();
+  const mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { m: { value: rt.texture }, t: m.uniforms.t },
+    vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
+    fragmentShader: 'varying vec3 d;uniform samplerCube m;void main(){gl_FragColor=textureCube(m,d);}' });
+  return { mat, paint };
 }
 function sign(text, w, h, font, colr = '#f4f6fb') {
   const cv = document.createElement('canvas'), k = 256; cv.width = Math.round(w * k); cv.height = Math.round(h * k); const x = cv.getContext('2d');
@@ -116,7 +125,7 @@ function tree(kind) {
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); lg.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); L.push([lg]); return merge(L);
 }
 
-export function buildStage(scene) {
+export function buildStage(scene, renderer) {
   const PR = unpack('props'), S = { t: 0, cheer: 0 };
   /* 光 */
   const sun = new THREE.DirectionalLight('#fff1da', 3.3); sun.position.copy(SUN).multiplyScalar(26); sun.target.position.set(0, 0, -1.2); sun.castShadow = true;
@@ -124,7 +133,7 @@ export function buildStage(scene) {
   scene.add(sun, sun.target); S.sun = sun;
   scene.add(new THREE.HemisphereLight('#d3e4ff', '#a9b7b4', 1.0));
   /* 空 */
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 20), skyMaterial()); sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky); S.sky = sky;
+  const bs = bakedSky(renderer), sky = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 20), bs.mat); S.repaintSky = bs.paint; sky.renderOrder = 5; /* 手前の物に隠れる所は描かない */ sky.frustumCulled = false; scene.add(sky); S.sky = sky;
 
   /* 床 */
   const gr = grain(512, 30, 7);
@@ -155,9 +164,9 @@ diffuseColor.rgb=c*texture2D(map,vMapUv).rgb*texture2D(uS,vec2(p.x/16.8+.5,(p.y+
   [['DINK & DRIVE', -1, -6], ['KITCHEN CUP', -1, -1.4], ['noguchy.me', -1, 3], ['noguchy.me', 1, -6], ['KITCHEN CUP', 1, -1.4], ['DINK & DRIVE', 1, 3]].forEach(([t, sd, z]) => { const a = sign(t, 2.3, 0.4, DISP, t[0] === 'n' ? '#ffd84a' : '#e9eefb'); a.position.set(sd * (wx - 0.02), 0.56, z); a.rotation.y = -sd * Math.PI / 2; scene.add(a); });
 
   /* スタンド */
-  const alu = col('#c3c8cf'), alu2 = col('#9aa2ad'), seats = [], people = [];
+  const far = [], alu = col('#c3c8cf'), alu2 = col('#9aa2ad'), seats = [], people = [];
   const stand = (cx, cz, ry, rows, wide, y0) => {
-    const base = new THREE.Matrix4().compose(V(cx, 0, cz), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), ry), V(1, 1, 1)), add = (g, m, c) => trim.push([g, base.clone().multiply(m), c]);
+    const base = new THREE.Matrix4().compose(V(cx, 0, cz), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), ry), V(1, 1, 1)), add = (g, m, c) => far.push([g, base.clone().multiply(m), c]);
     for (let r = 0; r < rows; r++) { const y = y0 + r * 0.42, z = -r * 0.82 - 0.5; add(box, M(0, y - 0.03, z, wide, 0.06, 0.84), alu); add(box, M(0, y - 0.24, z + 0.4, wide, 0.38, 0.03), alu2);
       const n = Math.floor(wide / 0.56); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 0.56; if (Math.abs(Math.abs(x) - wide * 0.27) < 0.42) continue; seats.push(base.clone().multiply(M(x, y, z - 0.05))); if (rnd() < 0.5) people.push(base.clone().multiply(M(x + (rnd() - 0.5) * 0.06, y + 0.4, z - 0.02, 1, 0.92 + rnd() * 0.16, 1, (rnd() - 0.5) * 0.9, (rnd() - 0.35) * 0.3, (rnd() - 0.5) * 0.14))); } }
     const f = y0 - 0.02; for (let i = 0; i <= wide / 1.6; i++) { const x = -wide / 2 + i * 1.6; add(...bar([x, f, 0], [x, f + 0.95, 0], 0.022), alu); } for (const h of [0.95, 0.5]) add(...bar([-wide / 2, f + h, 0], [wide / 2, f + h, 0], 0.024), alu);
@@ -165,13 +174,15 @@ diffuseColor.rgb=c*texture2D(map,vMapUv).rgb*texture2D(uS,vec2(p.x/16.8+.5,(p.y+
     add(box, M(0, y0 / 2 - 0.05, -0.05, wide, y0 - 0.1, 0.05), col('#263760')); const bh = y0 + rows * 0.42; add(box, M(0, bh / 2 + 0.3, -rows * 0.82 - 0.12, wide, bh + 0.6, 0.06), col('#2f4675'));
   };
   stand(0, wz - 0.5, 0, 6, 15.4, 1.5); stand(-wx - 1.5, -3.2, Math.PI / 2, 5, 13, 1.0); stand(wx + 1.5, -3.2, -Math.PI / 2, 5, 13, 1.0);
-  const im = (g, m, list, cast) => { const q = new THREE.InstancedMesh(g, m, list.length); list.forEach((x, i) => q.setMatrixAt(i, x)); q.castShadow = !!cast; q.receiveShadow = true; q.frustumCulled = false; scene.add(q); return q; };
-  { const seat = seatGeo(); im(seat, lam({ vertexColors: true, color: '#3f78dd' }), seats); }
+  const im = (g, m, list, cast) => { const q = new THREE.InstancedMesh(g, m, list.length); list.forEach((x, i) => q.setMatrixAt(i, x)); q.castShadow = !!cast; q.receiveShadow = !!cast; q.computeBoundingSphere(); scene.add(q); return q; };
+  const side = (m) => (m.elements[12] < -9 ? 0 : m.elements[12] > 9 ? 2 : 1), split = (l) => [0, 1, 2].map((k) => l.filter((m) => side(m) === k)); // スタンドごとに分けて、画面に入らない分を描かない
+  { const seat = seatGeo(); const sm = lam({ vertexColors: true, color: '#3f78dd' }); for (const l of split(seats)) im(seat, sm, l); }
   /* 観客 */
   { const body = PR.body, hd = PR.head, hr = PR.hair, lg = PR.legs;
-    const mk = (g, pal, ro) => { void ro; const q = im(g, lam({}), people); people.forEach((_, i) => q.setColorAt(i, col(pal[Math.floor(rnd() * pal.length)]).multiplyScalar(0.85 + rnd() * 0.2))); return q; };
-    S.crowd = [mk(body, ['#f3f1ea', '#e8e4da', '#d95b4a', '#3e6fc4', '#25304d', '#e6b84a', '#78b9ac', '#8a93a3', '#f0a89a', '#5c7f58', '#b9cbe6', '#2f3138'], 0.9), mk(hd, ['#e3b08c', '#c98c66', '#8a5a3e', '#f0c6a5', '#6b4430'], 0.65), mk(hr, ['#2a1c14', '#4a3020', '#8a5e35', '#16120f', '#c9a063', '#f4f3ee', '#d5d3ce', '#3b5fae'], 0.8), mk(lg, ['#27304a', '#cfc7b6', '#4b5872', '#1d1f26', '#e7e3da'], 0.9)];
-    S.people = people.map((m) => ({ m, o: rnd() * 6.28, r: rnd() })); }
+    S.stands = split(people).map((group) => {
+    const mk = (g, pal) => { const q = im(g, lam({}), group); group.forEach((_, i) => q.setColorAt(i, col(pal[Math.floor(rnd() * pal.length)]).multiplyScalar(0.85 + rnd() * 0.2))); return q; };
+    const crowd = [mk(body, ['#f3f1ea', '#e8e4da', '#d95b4a', '#3e6fc4', '#25304d', '#e6b84a', '#78b9ac', '#8a93a3', '#f0a89a', '#5c7f58', '#b9cbe6', '#2f3138'], 0.9), mk(hd, ['#e3b08c', '#c98c66', '#8a5a3e', '#f0c6a5', '#6b4430'], 0.65), mk(hr, ['#2a1c14', '#4a3020', '#8a5e35', '#16120f', '#c9a063', '#f4f3ee', '#d5d3ce', '#3b5fae'], 0.8), mk(lg, ['#27304a', '#cfc7b6', '#4b5872', '#1d1f26', '#e7e3da'], 0.9)];
+    return { crowd, people: group.map((m) => ({ m, o: rnd() * 6.28, r: rnd() })) }; }); }
   /* 照明塔、審判台、ベンチ */
   for (const [x, z] of [[-13.6, -15], [13.6, -15]]) { trim.push([...bar([x, 0, z], [x, 11, z], 0.11), alu2]); for (let i = -1; i < 2; i++) trim.push([box, M(x + i * 0.62, 11 + 0.1, z + 0.1, 0.5, 0.34, 0.16, 0, 0.5), col('#e8ecf2')]); trim.push([box, M(x, 10.9, z, 2, 0.08, 0.08), alu2]); }
   { const cx = 5.15, wd = col('#24407e'), w = (a, b, r = 0.026) => trim.push([...bar(a, b, r), alu]); w([cx, 0, -0.42], [cx + 0.25, 1.5, -0.27]); w([cx, 0, 0.42], [cx + 0.25, 1.5, 0.27]); w([cx + 1.05, 0, -0.42], [cx + 0.75, 1.5, -0.27]); w([cx + 1.05, 0, 0.42], [cx + 0.75, 1.5, 0.27]); for (let i = 1; i < 5; i++) w([cx + i * 0.055, i * 0.31, -0.42 + i * 0.03], [cx + i * 0.055, i * 0.31, 0.42 - i * 0.03], 0.02);
@@ -179,6 +190,7 @@ diffuseColor.rgb=c*texture2D(map,vMapUv).rgb*texture2D(uS,vec2(p.x/16.8+.5,(p.y+
   for (const sx of [-1]) for (const z of [-2.6, 2.4]) { const x = sx * 7.4; trim.push([box, M(x, 0.44, z, 0.42, 0.05, 1.7), col('#f0f1ef')], [box, M(x + sx * 0.24, 0.74, z, 0.05, 0.36, 1.7), col('#f0f1ef')]); for (const o of [-0.7, 0.7]) trim.push([box, M(x, 0.21, z + o, 0.38, 0.42, 0.05), alu2]); }
   for (const [x, z, c1] of [[-7.35, -2.1, '#f0ece2'], [-7.4, 1.9, '#1f2c4d']]) { trim.push([PR.bag, M(x, 0.46, z, 1, 1, 1, 0.12), col(c1)]); trim.push([cyl, M(x + 0.55, 0.11, z + 0.3, 0.036, 0.22, 0.036), col('#dff1ff')], [cyl, M(x + 0.55, 0.24, z + 0.3, 0.02, 0.05, 0.02), col('#ff6a4a')]); }
   const tm = new THREE.Mesh(merge(trim), std({ vertexColors: true, roughness: 0.5, metalness: 0.1 })); tm.castShadow = true; tm.receiveShadow = true; scene.add(tm);
+  { const m = new THREE.Mesh(merge(far), lam({ vertexColors: true })); m.receiveShadow = true; scene.add(m); } // スタンドは影の範囲の外なので、影は落とさない
 
   /* 手前側（勝利の場面で振り返ったときだけ見せる） */
   { const back = new THREE.Group(), t = []; const g = (geo, m, c) => t.push([geo, m, c]); g(box, M(0, wh / 2, 13.1, 17, wh, 0.05), col(navy)); for (const s of [-1, 1]) g(box, M(s * wx, 0.52, 9.8, 0.04, 1.05, 6.6), col(navy));
@@ -195,7 +207,7 @@ diffuseColor.rgb=c*texture2D(map,vMapUv).rgb*texture2D(uS,vec2(p.x/16.8+.5,(p.y+
 
   /* 木立 */
   const leafM = lam({ vertexColors: true, side: THREE.DoubleSide });
-  const place = (g, l) => im(g, leafM, l.map(([x, z, s2, r]) => M(x, 0, z, s2, s2, s2, r)));
+  const place = (g, l) => l.map(([x, z, s2, r]) => M(x, 0, z, s2, s2, s2, r)).forEach((m) => { const q = new THREE.Mesh(g, leafM); q.matrixAutoUpdate = false; q.matrix.copy(m); scene.add(q); }); // 1 本ずつ、画面に入るものだけ描く
   place(palm(), [[-11.5, -19.5, 1.18, 0.4], [-7.6, -20.5, 0.98, 2.1], [9.6, -20, 1.22, 3.6], [6.2, -21.4, 0.95, 5.1], [15.2, -17, 1.15, 1.2], [-15.8, -16, 1.1, 4.2], [0.8, -22.5, 1.06, 2.9]]);
   const A = [], Bt = []; for (let i = 0; i < 21; i++) { const x = -31 + i * 3.1 + (rnd() - 0.5) * 1.4; (rnd() < 0.5 ? A : Bt).push([x, -25.5 - rnd() * 4, 0.82 + rnd() * 0.42, rnd() * 6]); } for (let i = 0; i < 9; i++) for (const sx of [-1, 1]) (rnd() < 0.5 ? A : Bt).push([sx * (17.5 + rnd() * 3), -18 + i * 3 + rnd(), 0.8 + rnd() * 0.4, rnd() * 6]);
   place(tree(0), A); place(tree(1), Bt);
@@ -221,9 +233,9 @@ diffuseColor.rgb=c*texture2D(map,vMapUv).rgb*texture2D(uS,vec2(p.x/16.8+.5,(p.y+
   shape(); ng.computeVertexNormals(); tg.computeVertexNormals();
   const tmp = new THREE.Matrix4(), up = new THREE.Matrix4(); let calm = false;
   S.update = (dt) => {
-    S.t += dt; hitT += dt; sky.material.uniforms.t.value = S.t; shape();
+    S.t += dt; hitT += dt; sky.rotation.y = S.t * 0.0006; shape();
     S.cheer = Math.max(0, S.cheer - dt * 0.42);
-    if (S.cheer > 0 || !calm) { S.people.forEach((p, i) => { const act = p.r < 0.75 ? 1 : 0.2, y = Math.abs(Math.sin(S.t * (6.5 + p.r * 3) + p.o)) * 0.16 * Math.min(1, S.cheer * 1.6) * act; tmp.multiplyMatrices(up.makeTranslation(0, y, 0), p.m); for (const c of S.crowd) c.setMatrixAt(i, tmp); }); for (const c of S.crowd) c.instanceMatrix.needsUpdate = true; calm = S.cheer <= 0; }
+    if (S.cheer > 0 || !calm) { for (const st of S.stands) { st.people.forEach((p, i) => { const act = p.r < 0.75 ? 1 : 0.2, y = Math.abs(Math.sin(S.t * (6.5 + p.r * 3) + p.o)) * 0.16 * Math.min(1, S.cheer * 1.6) * act; tmp.multiplyMatrices(up.makeTranslation(0, y, 0), p.m); for (const c of st.crowd) c.setMatrixAt(i, tmp); }); for (const c of st.crowd) c.instanceMatrix.needsUpdate = true; } calm = S.cheer <= 0; }
   };
   return S;
 }
