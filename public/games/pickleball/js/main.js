@@ -8,7 +8,8 @@ const store = (() => { try { return JSON.parse(localStorage.getItem('pickleball:
 const save = () => { try { localStorage.setItem('pickleball:v1', JSON.stringify(store)); } catch { /* 保存できなくても遊べる */ } };
 const LEVEL = { easy: 'やさしい', normal: 'ふつう', hard: 'つよい' };
 sfx.on = store.sound !== false;
-let diff = LEVEL[store.diff] ? store.diff : 'normal', mode = 'load', isTouch = matchMedia('(pointer: coarse)').matches, view = null;
+const SCORING = { sideout: '<b>点が入るのはサーブ側だけ</b>受ける側が勝つと、点は入らずサーブ権が移る。先に 11 点を取り、2 点差をつけたら勝ち。', rally: '<b>勝てば必ず 1 点</b>サーブ側でも受ける側でも、ラリーに勝つと点が入り、次のサーブを打つ。先に 15 点を取り、2 点差をつけたら勝ち。' };
+let diff = LEVEL[store.diff] ? store.diff : 'normal', scoring = SCORING[store.scoring] ? store.scoring : 'sideout', mode = 'load', isTouch = matchMedia('(pointer: coarse)').matches, view = null;
 const demo = () => new Game({ difficulty: 'normal', controls: { near: 'ai', far: 'ai' }, seed: params.has('seed') ? +params.get('seed') : (Math.random() * 1e9) | 0 });
 let game = demo();
 const touch = (on) => { isTouch = on; body.classList.toggle('touch', on); };
@@ -28,7 +29,7 @@ addEventListener('keydown', (e) => {
   if (mode === 'play' && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (!$('how').hidden) { if (e.code === 'Escape') how(false); return; }
   if (e.code === 'Enter' && mode === 'over' && $('over').hidden) return e.preventDefault();
-  if (e.code === 'Enter' && (mode === 'title' || mode === 'over')) { const a = document.activeElement; if (a && a !== body && a.id !== 'start' && a.id !== 'again' && !a.dataset.diff) return; e.preventDefault(); if (!e.repeat) startMatch(); return; }
+  if (e.code === 'Enter' && (mode === 'title' || mode === 'over')) { const a = document.activeElement; if (a && a !== body && a.id !== 'start' && a.id !== 'again' && !a.dataset.diff && !a.dataset.scoring) return; e.preventDefault(); if (!e.repeat) startMatch(); return; }
   keys.add(e.code); if (e.repeat) return; sfx.unlock();
   if (e.code === 'KeyP' || e.code === 'Escape') return pause();
   if (e.code === 'KeyM') return setSound(!sfx.on);
@@ -69,11 +70,14 @@ document.addEventListener('dblclick', (e) => e.preventDefault());
 const show = (id, on) => { $(id).hidden = !on; const top = !$('how').hidden ? 'how' : !$('pause').hidden ? 'pause' : ''; for (const e of ['title', 'hud', 'over', 'pause', 'stage', 'shots']) $(e).inert = !!top && top !== e; };
 const ICON = { on: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>', off: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>' };
 function setSound(on) { sfx.on = on; store.sound = on; save(); sfx.ambience(on && (mode === 'play' || mode === 'over')); for (const b of qa('.snd')) { b.innerHTML = on ? ICON.on : ICON.off; b.setAttribute('aria-pressed', on); } }
-function setDiff(d) { diff = d; store.diff = d; save(); for (const b of qa('[data-diff]')) { b.setAttribute('aria-checked', b.dataset.diff === d); b.tabIndex = b.dataset.diff === d ? 0 : -1; } const s = store.stats?.[d]; $('record').textContent = s && s.w + s.l ? LEVEL[d] + 'の戦績　' + s.w + ' 勝 ' + s.l + ' 敗' : ''; }
+function setDiff(d) { diff = d; store.diff = d; save(); for (const b of qa('[data-diff]')) { b.setAttribute('aria-checked', b.dataset.diff === d); b.tabIndex = b.dataset.diff === d ? 0 : -1; } record(); }
+const statKey = () => diff + (scoring === 'rally' ? '-rally' : ''); // 戦績は得点方式ごとに分けて数える
+function record() { const s = store.stats?.[statKey()]; $('record').textContent = s && s.w + s.l ? LEVEL[diff] + 'の戦績　' + s.w + ' 勝 ' + s.l + ' 敗' : ''; }
+function setScoring(v) { scoring = v; store.scoring = v; save(); for (const b of qa('[data-scoring]')) { b.setAttribute('aria-checked', b.dataset.scoring === v); b.tabIndex = b.dataset.scoring === v ? 0 : -1; } $('how-score').innerHTML = SCORING[v]; record(); }
 let helpLeft = 3;
 function startMatch() {
   if (!view) return; sfx.unlock(); sfx.click(); sfx.ambience(sfx.on); resetInput();
-  game = new Game({ difficulty: diff, controls: { near: 'human', far: 'ai' }, seed: (Math.random() * 1e9) | 0 }); view.reset();
+  game = new Game({ difficulty: diff, scoring, controls: { near: 'human', far: 'ai' }, seed: (Math.random() * 1e9) | 0 }); view.reset();
   mode = body.dataset.mode = 'play'; banner(); for (const id of ['title', 'over', 'pause', 'how']) show(id, false); show('hud', true); shown = {}; score(); layout(); view.setMode('play'); helpLeft = 3; $('keys').classList.add('on');
 }
 function toTitle() { resetInput(); sfx.wake(); sfx.ambience(false); game = demo(); view.reset(); mode = body.dataset.mode = 'title'; banner(); rule(); for (const id of ['over', 'pause', 'hud']) show(id, false); show('title', true); $('keys').classList.remove('on'); setDiff(diff); layout(); view.setMode('title'); }
@@ -83,7 +87,7 @@ function how(on) { if (on) from = document.activeElement; show('how', on); if (m
 const on = (id, f) => $(id).addEventListener('click', f);
 on('start', startMatch); on('again', startMatch); on('toTitle', toTitle); on('quit', toTitle); on('resume', () => pause()); on('btnPause', () => pause()); on('howto', () => how(true)); on('howto2', () => how(true)); on('howClose', () => how(false));
 for (const b of qa('.snd')) b.addEventListener('click', () => { sfx.unlock(); setSound(!sfx.on); b.blur(); });
-qa('[data-diff]').forEach((b, i, all) => { b.addEventListener('click', () => { sfx.unlock(); sfx.click(); setDiff(b.dataset.diff); }); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.code]; if (d) { e.preventDefault(); const q = all[(i + d + all.length) % all.length]; setDiff(q.dataset.diff); q.focus(); } }); });
+for (const [key, set] of [['diff', setDiff], ['scoring', setScoring]]) qa('[data-' + key + ']').forEach((b, i, all) => { b.addEventListener('click', () => { sfx.unlock(); sfx.click(); set(b.dataset[key]); }); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.code]; if (d) { e.preventDefault(); const q = all[(i + d + all.length) % all.length]; set(q.dataset[key]); q.focus(); } }); });
 
 /* ---------- 情報表示 ---------- */
 let bT = 0;
@@ -120,7 +124,7 @@ function handle(ev) {
 }
 function finish(w) {
   if (mode !== 'play') return; mode = body.dataset.mode = 'over'; banner(); rule(); $('keys').classList.remove('on'); show('hud', false);
-  const all = (store.stats ||= {}), r = (all[diff] ||= { w: 0, l: 0 }); if (w === 'near') r.w++; else r.l++; save(); view.setMode('win'); view.men[w].celebrate(true); sfx.crowd(1.3, 20); if (w === 'near') sfx.fanfare();
+  const all = (store.stats ||= {}), r = (all[statKey()] ||= { w: 0, l: 0 }); if (w === 'near') r.w++; else r.l++; save(); view.setMode('win'); view.men[w].celebrate(true); sfx.crowd(1.3, 20); if (w === 'near') sfx.fanfare();
   $('overTitle').textContent = w === 'near' ? 'あなたの勝ち' : 'CPU の勝ち'; $('overScore').textContent = game.score.near + '–' + game.score.far;
   $('overStats').innerHTML = [['最長ラリー', (game.maxHits || 0) + ' 球'], [LEVEL[diff] + 'の戦績', r.w + ' 勝 ' + r.l + ' 敗']].map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('');
   setTimeout(() => { if (mode === 'over') { show('over', true); $('again').focus({ preventScroll: true }); } }, 900);
@@ -145,7 +149,7 @@ function step(now) {
   if (mode === 'play') for (const e of ev) if (e.t === 'hit' && e.side === 'near') stop = e.smash ? 0.085 : e.type === 'drive' ? 0.045 : 0;
   view.draw(game, dt, ev, { live: mode === 'play', real });
 }
-setSound(sfx.on); setDiff(diff); body.classList.add('wait');
+setSound(sfx.on); setDiff(diff); setScoring(scoring); body.classList.add('wait');
 requestAnimationFrame(() => setTimeout(() => {
   try { view = createView($('c'), popup); } catch (e) { console.error(e); $('err').textContent = 'この端末では 3D の表示（WebGL 2）を始められませんでした。ブラウザを更新するか、別の端末で開いてください。'; show('err', true); $('start').textContent = '表示できません'; return; }
   view.vw.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

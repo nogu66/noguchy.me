@@ -60,7 +60,9 @@ kbd.w{min-width:58px;margin-right:8px}
 #back:hover{color:var(--ball)}
 .cup{font:italic 900 clamp(15px,1.7vw,21px)/1 var(--en);color:var(--ball)}
 h1{margin:12px 0 26px;font-weight:900;font-size:clamp(46px,7.6vw,104px);line-height:1.04;letter-spacing:-.035em;font-feature-settings:'palt';word-break:keep-all;max-width:5.2em}
-.diff{display:inline-flex;gap:22px;margin-bottom:22px}
+.opt{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 20px;margin-bottom:24px}
+.opt span{font-size:14px;color:#cdd6ea}
+.diff{display:flex;gap:22px}
 .diff button{padding:6px 0;font-weight:700;font-size:17px;color:#cdd6ea;border-bottom:3px solid transparent}
 .diff button:hover{color:#fff}
 .diff [aria-checked=true]{color:#fff;border-color:var(--ball)}
@@ -96,5 +98,5 @@ li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;height
  #rule{top:calc(104px + var(--st));font-size:13px}#banner{top:24%}.panel{padding:24px 22px}
  .row{height:32px;min-width:150px}#stickzone{top:40%}
 }
-@media (max-height:480px){h1{font-size:15vh;margin:6px 0 12px}.diff{margin-bottom:12px}#title,#over{padding-bottom:calc(16px + var(--sb))}#record{margin-top:8px}#hud{inset:calc(8px + var(--st)) calc(12px + var(--sr)) auto calc(12px + var(--sl))}.row{height:27px;min-width:140px;font-size:12px}.row b{font-size:17px}#overScore{font-size:20vh}#over h2{font-size:10vh}.cup{display:none}#banner{top:38%}#overStats{margin:4px 0 12px}.primary{padding:10px 28px}#shots{scale:.86;transform-origin:100% 100%}#rule{top:10px}}
+@media (max-height:480px){h1{font-size:15vh;margin:6px 0 12px}.opt{gap:2px 16px;margin-bottom:10px}.diff button{padding:3px 0;font-size:15px}#title,#over{padding-bottom:calc(16px + var(--sb))}#record{margin-top:8px}#hud{inset:calc(8px + var(--st)) calc(12px + var(--sr)) auto calc(12px + var(--sl))}.row{height:27px;min-width:140px;font-size:12px}.row b{font-size:17px}#overScore{font-size:20vh}#over h2{font-size:10vh}.cup{display:none}#banner{top:38%}#overStats{margin:4px 0 12px}.primary{padding:10px 28px}#shots{scale:.86;transform-origin:100% 100%}#rule{top:10px}}
 @media (prefers-reduced-motion:reduce){#pops i,.row b.up{animation-duration:.01s}}
