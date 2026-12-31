@@ -92,15 +92,15 @@ let shown = {};
 function score() { for (const [id, s] of [['sNear', 'near'], ['sFar', 'far']]) { const e = $(id), v = game.score[s]; if (shown[s] !== undefined && shown[s] !== v) { e.classList.remove('up'); void e.offsetWidth; e.classList.add('up'); } shown[s] = v; e.textContent = v; } }
 const serving = () => { $('pNear').classList.toggle('sv', game.server === 'near'); $('pFar').classList.toggle('sv', game.server === 'far'); };
 function popup(text, x, y, cls) { if (mode !== 'play') return; const e = document.createElement('i'); e.textContent = text; e.className = cls; e.style.left = Math.max(60, Math.min(innerWidth - 60, x)) + 'px'; e.style.top = Math.max(60, y) + 'px'; $('pops').append(e); setTimeout(() => e.remove(), 800); }
-let ruleKey = '', hintT = 0;
+let ruleKey = '';
 function rule(txt = '', cls = '') { if (txt === ruleKey) return; ruleKey = txt; const e = $('rule'); if (txt) e.textContent = txt; e.className = txt ? 'on ' + cls : ''; }
 function updateRule(dt) {
-  hintT -= dt; if (hintT > 0) return; const b = game.ball, p = game.pl.near;
+  void dt; const b = game.ball, p = game.pl.near;
   if (game.phase === 'serve' && game.server === 'near' && !game.windup) return rule(isTouch ? '左をドラッグで狙い、「打つ」でサーブ' : '矢印で狙い、Space でサーブ');
-  if (game.phase === 'rally' && b.last === 'far' && b.ground === 0) { if (b.hits < 3) return rule('はずむまで待つ', 'warn'); if (Math.abs(p.z) < C.KITCHEN - 0.1) return rule('キッチンの中：はずむまで待つ', 'warn'); const q = game.status('near'); if (q.reach) return rule('ノーバウンドでも打てる', 'ok'); }
+  if (game.phase === 'rally' && b.last === 'far' && b.ground === 0) { if (b.hits < 3) return rule('はずむまで待つ', 'warn'); if (Math.abs(p.z) < C.NVZ) return rule('キッチンの中：はずむまで待つ', 'warn'); const q = game.status('near'); if (q.reach) return rule('ノーバウンドでも打てる', 'ok'); }
   rule();
 }
-const WHY = { out: ['アウト', 'アウト'], net: ['ネット', 'ネット'], kitchen: ['キッチンでノーバウンド', 'キッチンでノーバウンド'], 'serve-kitchen': ['サーブがキッチンに入った', 'サーブがキッチンに入った'], 'serve-box': ['サーブが枠の外', 'サーブが枠の外'] };
+const WHY = { early: ['はずむ前に打った'], momentum: ['勢いでキッチンに入った'], out: ['アウト', 'アウト'], net: ['ネット', 'ネット'], kitchen: ['キッチンでノーバウンド', 'キッチンでノーバウンド'], 'serve-kitchen': ['サーブがキッチンに入った', 'サーブがキッチンに入った'], 'serve-box': ['サーブが枠の外', 'サーブが枠の外'] };
 void REASONS;
 let lastHits = 0;
 function handle(ev) {
@@ -110,12 +110,12 @@ function handle(ev) {
     else if (e.t === 'bounce') { if (!e.dead || Math.abs(game.ball.vy) > 0.9) sfx.bounce(e.dead ? 0.5 : 1, pan, far); }
     else if (e.t === 'net') sfx.net();
     else if (e.t === 'whiff') { if (e.side === 'near') sfx.whiff(); }
-    else if (e.t === 'hint') { hintT = 1.3; rule('まだ早い。はずんでから打つ', 'warn'); }
-    else if (e.t === 'serve') { serving(); banner(e.side === 'near' ? 'あなたのサーブ' : 'CPU のサーブ', '', '', 1.5); if (--helpLeft < 0) $('keys').classList.remove('on'); }
+    else if (e.t === 'serve') { serving(); { const me = e.side === 'near', s = game.score; banner(me ? 'あなたのサーブ' : 'CPU のサーブ', e.first ? 'コイントスで決定' : me ? s.near + ' – ' + s.far : s.far + ' – ' + s.near, '', 1.6); } /* 得点はサーブ側から読む */ if (--helpLeft < 0) $('keys').classList.remove('on'); }
     else if (e.t === 'point') {
       score(); const me = e.winner === 'near', who = me ? 'CPU' : 'あなた';
       const why = e.reason === 'twobounce' ? (e.hits >= 8 ? e.hits + ' 球のラリーを制した' : me ? '決まった' : '返せなかった') : WHY[e.reason][0] + '（' + who + '）';
-      banner(me ? 'ポイント' : 'CPU のポイント', e.reason === 'twobounce' && !me ? '返せなかった' : why, me ? 'win' : 'lose'); sfx.crowd(me ? 1 : 0.55, e.hits); if (me) sfx.win(0.12); else sfx.lose(0.12); }
+      const txt = e.reason === 'twobounce' && !me ? '返せなかった' : why;
+      banner(e.scored ? (me ? 'ポイント' : 'CPU のポイント') : me ? 'サーブ権を獲得' : 'サーブ権が CPU へ', txt, me ? 'win' : 'lose'); sfx.crowd((me ? 1 : 0.55) * (e.scored ? 1 : 0.7), e.hits); if (me) sfx.win(0.12); else sfx.lose(0.12); }
   }
 }
 function finish(w) {
