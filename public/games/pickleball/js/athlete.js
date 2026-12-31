@@ -1,7 +1,7 @@
 /* 選手。骨は平らに並べ（親子なし）、関節の位置を毎フレーム計算して、2 節の逆運動学で手足を届かせる */
 import * as THREE from '../lib/three.module.min.js';
 import { cl } from './sculpt.js';
-import { J, L_ARM, L_LEG, NAMES, B, mx, LOOKS, PARTS, PAINT } from './body.js';
+import { J, L_ARM, L_LEG, NAMES, B, mx, LOOKS, PARTS, PAINT, SURFACE, RELIEF } from './body.js';
 import { unpack } from './pack.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -17,7 +17,10 @@ function paintMat(name, look) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uA: { value: col(a) }, uB: { value: col(b) }, uC: { value: col(c) }, uK: { value: k }, uH: { value: h } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;uniform vec3 uA,uB,uC;uniform float uK,uH;').replace('#include <color_fragment>', '{vec3 P=vP;' + PAINT[name] + 'diffuseColor.rgb=c;}');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;uniform vec3 uA,uB,uC;uniform float uK,uH;\n' + RELIEF).replace('#include <color_fragment>', '{vec3 P=vP;' + PAINT[name] + 'diffuseColor.rgb=c;}')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n{vec3 P=vP;roughnessFactor=clamp(' + SURFACE[name].rough + ',.05,1.);}')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{vec3 P=vP;float px=length(fwidth(P));float h=' + SURFACE[name].bump + ';normal=reliefN(normal,-vViewPosition,h,faceDirection);}')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=diffuseColor.rgb*fr*' + SURFACE[name].fuzz + ';}');
   };
   if (name === 'skin') { m.emissive.set(a).multiply(col('#ff9d7a')); m.emissiveIntensity = 0.13; } // 日陰でも肌が濁らないように
   m.customProgramCacheKey = () => 'paint-' + name; return m;

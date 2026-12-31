@@ -36,6 +36,12 @@ function grain(size, amp, blot) {
   }
   x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
 }
+/* 砂を混ぜた塗装の細かいざらつき（法線マップ） */
+function grit() {
+  const n = 256, h = Float32Array.from({ length: n * n }, () => rnd() ** 3), cv = document.createElement('canvas'); cv.width = cv.height = n; const x = cv.getContext('2d'), im = x.createImageData(n, n), at = (i, j) => h[((i + n) % n) + ((j + n) % n) * n];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const dx = at(i - 1, j) - at(i + 1, j) + (at(i - 1, j + 1) - at(i + 1, j + 1)) * 0.5, dy = at(i, j - 1) - at(i, j + 1) + (at(i + 1, j - 1) - at(i + 1, j + 1)) * 0.5, l = Math.hypot(dx, dy, 1.4), k = (i + j * n) * 4; im.data[k] = (dx / l * 0.5 + 0.5) * 255; im.data[k + 1] = (dy / l * 0.5 + 0.5) * 255; im.data[k + 2] = (1.4 / l * 0.5 + 0.5) * 255; im.data[k + 3] = 255; }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
 /* 靴の擦れ跡。よく動くベースラインとキッチン際に集める */
 function scuffs() {
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 1536; const x = cv.getContext('2d'), px = (a) => (a / 16.8 + 0.5) * 1024, pz = (a) => ((a + 11.6) / 25.1) * 1536; x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 1536); x.lineCap = 'round';
@@ -139,7 +145,7 @@ export function buildStage(scene, renderer) {
   const gr = grain(512, 30, 7);
   scene.add(plane(-60, -60, 60, 40, -0.02, new THREE.MeshLambertMaterial({ color: '#c9c4b8', map: gr }), 0, 5));
   /* 競技面は 1 枚の板。色分けと線は画素ごとに計算して、どの距離でもくっきり出す */
-  const fm = std({ map: gr, roughness: 0.83 });
+  const fm = std({ map: gr, roughness: 0.83, normalMap: grit(), normalScale: new THREE.Vector2(0.55, 0.55) }); fm.normalMap.repeat.set(4, 4);
   fm.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { cO: { value: col('#83bdb1') }, cC: { value: col('#4c74b4') }, cK: { value: col('#7ba4d8') }, cL: { value: col('#f6f7f5') }, uS: { value: scuffs() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG=position.xz;');
@@ -148,7 +154,7 @@ varying vec2 vG;uniform vec3 cO,cC,cK,cL;uniform sampler2D uS;
 float ins(float d,float w){return clamp(.5-d/max(w,1e-5),0.,1.);}
 float bnd(float d,float h,float w){return clamp((min(d+h+w*.5,w)-max(d-h+w*.5,0.))/max(w,1e-5),0.,1.);}`).replace('#include <map_fragment>', `{vec2 p=vG,a=abs(p),w=fwidth(p);const float W=${C.HW.toFixed(3)},L=${C.HL.toFixed(3)},K=${C.KITCHEN.toFixed(3)},H=.0254;
 float ix=ins(a.x-W,w.x),iz=ins(a.y-L,w.y);vec3 c=mix(cO,cC,ix*iz);c=mix(c,cK,ix*ins(a.y-K,w.y));
-float l=max(bnd(a.x-W+H,H,w.x)*iz,max(bnd(a.y-L+H,H,w.y),bnd(a.y-K+H,H,w.y))*ix);l=max(l,bnd(p.x,H,w.x)*ins(K-a.y,w.y)*iz);c=mix(c,cL,l);
+float l=max(bnd(a.x-W+H,H,w.x)*iz,max(bnd(a.y-L+H,H,w.y),bnd(a.y-K+H,H,w.y))*ix);l=max(l,bnd(p.x,H,w.x)*ins(K-a.y,w.y)*iz);float wr=texture2D(map,p*.37).r*texture2D(map,p*1.9+.3).r;c=mix(c,cL,l*(.8+.2*smoothstep(.70,.84,wr)));c*=.965+.07*texture2D(map,p*.06).r;
 diffuseColor.rgb=c*texture2D(map,vMapUv).rgb*texture2D(uS,vec2(p.x/16.8+.5,(p.y+11.6)/25.1)).rgb;}`);
   };
   scene.add(plane(-8.4, -11.6, 8.4, 13.5, 0, fm, 0, 3.1));

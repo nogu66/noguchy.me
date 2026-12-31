@@ -65,6 +65,26 @@ function join(a, b) {
   for (const k of Object.keys(a.attributes)) { const p = a.attributes[k], q = b.attributes[k], r = new p.array.constructor(p.array.length + q.array.length); r.set(p.array); r.set(q.array, p.array.length); g.setAttribute(k, new THREE.BufferAttribute(r, p.itemSize)); }
   g.setIndex([...a.index.array, ...Array.from(b.index.array, (i) => i + n)]); return g;
 }
+/* 表面の凹凸と、つや。h は高さ（m）。fuzz は布の縁の柔らかい光 */
+export const RELIEF = `
+float hs3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float ns3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hs3(i),hs3(i+vec3(1,0,0)),f.x),mix(hs3(i+vec3(0,1,0)),hs3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs3(i+vec3(0,0,1)),hs3(i+vec3(1,0,1)),f.x),mix(hs3(i+vec3(0,1,1)),hs3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float ridge(vec3 p){float a=1.-abs(ns3(p)*2.-1.);return a*a*(3.-2.*a);}
+float vis(float px,float w){return 1.-smoothstep(w*.22,w*.5,px);}
+float weave(vec3 P,float w){float a=atan(P.x,P.z)*.14;vec2 q=vec2(a,P.y)*6.2832/w;return sin(q.x)*sin(q.y);}
+float groove(float d,float w){return -exp(-d*d/(w*w));}
+vec3 reliefN(vec3 n,vec3 p,float h,float fd){vec3 sx=dFdx(p),sy=dFdy(p),r1=cross(sy,n),r2=cross(n,sx);float dt=dot(sx,r1)*fd;vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*n-g);}
+`;
+const WRINKLE = '(ridge(vec3(P.x*9.+P.y*7.,P.y*17.-abs(P.x)*13.,P.z*9.))*.0125*smoothstep(1.34,1.0,P.y)+ridge(vec3(P.x*13.,P.y*9.+P.x*sign(P.x)*18.,P.z*13.)+4.)*.0085*smoothstep(.1,.19,abs(P.x))*smoothstep(1.12,1.24,P.y))';
+export const SURFACE = {
+  skin: { rough: '.5+.14*ns3(P*60.)+.1*step(P.y,.8)-.07*step(1.5,P.y)', bump: 'ns3(P*240.)*.00012*vis(px,.006)', fuzz: '.05' },
+  shirt: { rough: '.86-.1*ridge(P*40.)', bump: WRINKLE + '+weave(P,.0052)*.00032*vis(px,.0052)+groove(P.y-uH-.022,.0016)*.0009+groove(abs(P.x)-.142,.0016)*.0008*step(1.2,P.y)', fuzz: '.2' },
+  low: { rough: '.82+.1*ns3(P*50.)', bump: '(ridge(vec3(P.x*12.+P.y*10.,P.y*15.-abs(P.x)*8.,P.z*12.))*.0115*(1.-uK)*smoothstep(1.0,.86,P.y))+weave(P,.004)*.0002*vis(px,.004)+groove(P.y-uH-.012,.0016)*.0009*(1.-uK)+groove(P.x,.002)*.001*(1.-uK)', fuzz: '.22' },
+  shoe: { rough: 'mix(.92,.46+.2*ns3(P*90.),smoothstep(.026,.031,P.y))', bump: 'sin(P.x*900.)*sin(P.z*900.)*.00022*vis(px,.007)*step(.034,P.y)+groove(P.y-.028,.0016)*.0016+groove(abs(P.z-(-.022-(P.y-.05)*.8))-.0125,.0011)*.0006*step(.036,P.y)', fuzz: '.05' },
+  sock: { rough: '.96', bump: 'sin(atan(abs(P.x)-.112,P.z-.022)*30.)*.0004*vis(px,.006)', fuzz: '.25' },
+  hair: { rough: '.42+.25*ns3(P*vec3(70.,18.,70.))', bump: 'sin(atan(P.x,P.z-.01)*58.+sin(P.y*46.)*1.3)*.0009*vis(px,.009)', fuzz: '.12' },
+  cap: { rough: '.84', bump: 'weave(P,.004)*.00016*vis(px,.004)+groove(abs(sin(atan(P.x,P.z-.004)*3.))*.034,.0016)*.0009*step(1.727,P.y)*(1.-uK)+groove(length(vec2(P.x/.092,(P.z+.1)/.098))*.09-.078,.001)*.0005*step(P.z,-.09)+groove(length(vec2(P.x/.092,(P.z+.1)/.098))*.09-.07,.001)*.0005*step(P.z,-.09)', fuzz: '.18' },
+};
 export function geometry(name, look, cell) {
   const f = look.female, all = (a) => a.concat(a.filter((n) => n.endsWith('R')).map((n) => n.slice(0, -1) + 'L')), hs = f ? 0.96 : 1, lr = f ? 0.9 : 1;
   const sh = f ? [0.158, 1.4, 0.012] : [0.176, 1.402, 0.012];
