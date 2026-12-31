@@ -8,6 +8,7 @@ public/sandbox
 public/games/daken-yakou
 public/games/kingyo-hitosukui
 public/games/miyakodori
+public/games/pickleball
 !/.github
 !tsconfig.json
 !astro.config.ts
