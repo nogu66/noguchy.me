@@ -4,11 +4,12 @@ export const C = {
   NET_POST: 0.914, NET_MID: 0.864, POST_X: 3.35,
   G: 9.81, R: 0.037, E: 0.78, KEEP: 0.6, DRAG: 0.35, // 重力 / 球半径 / 反発 / 地面でのヨコ速度の残り / 空気抵抗
   REACH: 1.4, WIN: 11,
+  NVZ: 2.234, // 足がキッチンの線に触れる位置。つま先のぶん（10cm）だけ線より手前
 };
 const DIFF = {
   easy: { speed: 3.7, err: 1.7, react: 0.42, volley: 0.0, slip: 0.1, smart: 0, smash: 0.2 },
-  normal: { speed: 4.5, err: 1.0, react: 0.27, volley: 0.3, slip: 0.11, smart: 0.4, smash: 0.7 },
-  hard: { speed: 5.3, err: 0.75, react: 0.17, volley: 0.45, slip: 0.06, smart: 0.65, smash: 0.95 },
+  normal: { speed: 4.4, err: 1.05, react: 0.3, volley: 0.3, slip: 0.14, smart: 0.3, smash: 0.65 },
+  hard: { speed: 4.9, err: 0.85, react: 0.21, volley: 0.4, slip: 0.1, smart: 0.5, smash: 0.85 },
 };
 const SHOT = {
   drive: { dmin: 2.8, dmax: 6.2, sig: 0.62, clear: 0.14 },
@@ -17,6 +18,7 @@ const SHOT = {
   serve: { sig: 0.28, clear: 0.2 },
 };
 export const PLAYER_SPEED = 5.4;
+const DASH = 2.8; // これより速く前へ走りながらボレーすると、勢いで流れる
 export const SERVE_WIND = 0.46; // サーブの振り出しから当たるまで
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -65,7 +67,8 @@ export class Game {
     this.diff = DIFF[difficulty] || DIFF.normal;
     this.controls = controls;
     this.score = { near: 0, far: 0 };
-    this.server = 'near';
+    this.server = this.rng() < 0.5 ? 'near' : 'far'; // 最初のサーブはコイントスで決める
+    this.first = true;
     this.events = [];
     this.t = 0;
     this.winner = null;
@@ -96,7 +99,7 @@ export class Game {
     sp.ai.serveT = 0; sp.sw = null; rp.sw = null; this.windup = null;
     this.phase = 'serve'; this.timer = 0;
     this.holdBall();
-    this.emit({ t: 'serve', side: sv });
+    this.emit({ t: 'serve', side: sv, first: this.first }); this.first = false;
   }
   /* 左手に持ち、振り出しに合わせて右腰の前へ落とす */
   holdBall() {
@@ -117,7 +120,7 @@ export class Game {
   bestContact(side, tmin, tmax, allowVolley = true) {
     const p = this.pl[side], s = p.s, src = this.ball;
     if (this.phase !== 'rally' || src.last === side || src.dead) return null;
-    const b = { ...src }; let gr = src.ground, best = null, early = false;
+    const b = { ...src }; let gr = src.ground, best = null, early = null;
     for (let t = 1 / 120; t <= tmax; t += 1 / 120) {
       if (advance(b, 1 / 120)) gr++;
       if (gr >= 2) break;
@@ -126,23 +129,23 @@ export class Game {
       const d = Math.hypot(b.x - px, b.z - pz);
       if (d > C.REACH) continue;
       const volley = gr === 0;
-      if (volley && src.hits < 3) { early = true; continue; }
+      if (volley && src.hits < 3) { early ||= { t, x: b.x, y: b.y, z: b.z, volley }; continue; }
       if (volley && !allowVolley) continue;
-      const kitchen = volley && Math.abs(pz) < C.KITCHEN - 0.1;
+      const kitchen = volley && Math.abs(pz) < C.NVZ;
       const v = 1 - 0.7 * Math.max(0, Math.abs(d - 0.72) - 0.35) - 0.7 * Math.max(0, Math.abs(b.y - 0.95) - 0.3) - (t - tmin) * 1.1 - (kitchen ? 5 : 0);
-      if (!best || v > best.v) best = { v, t, x: b.x, y: b.y, z: b.z };
+      if (!best || v > best.v) best = { v, t, x: b.x, y: b.y, z: b.z, volley };
     }
-    return best || (early ? { early: true } : null);
+    return best || early; // はずむ前にしか打てないなら、そのまま打って反則になる（ツーバウンドルール）
   }
   beginSwing(side, type, c, aim) {
-    this.pl[side].sw = { type, t: 0, tc: c.t, x: c.x, y: c.y, z: c.z, aim, done: false };
+    const p = this.pl[side];
+    p.sw = { type, t: 0, tc: c.t, x: c.x, y: c.y, z: c.z, aim, done: false, volley: c.volley, v0: -p.s * p.vz, out: Math.abs(p.z) >= C.NVZ };
     this.emit({ t: 'swing', side, type });
   }
-  whiff(side, type, early) {
+  whiff(side, type) {
     const p = this.pl[side], s = p.s;
     p.sw = { type, t: 0, tc: 0.12, x: p.x + s * 0.6, y: 0.95, z: p.z - s * 0.45, done: true, miss: true };
     p.cool = 0.28; this.emit({ t: 'whiff', side });
-    if (early) this.emit({ t: 'hint', key: 'early' });
   }
   tickSwing(side, dt, input) {
     const p = this.pl[side], w = p.sw; if (!w) return;
@@ -162,8 +165,8 @@ export class Game {
     if (!st.reach) return 'far';
     const p = this.pl[side], b = this.ball, s = p.s;
     if (st.volley) {
-      if (b.hits < 3) return 'early';
-      if (Math.abs(p.z) < C.KITCHEN - 0.1) { this.fault(side, 'kitchen'); return 'fault'; }
+      if (b.hits < 3) { this.fault(side, 'early'); return 'fault'; }
+      if (Math.abs(p.z) < C.NVZ) { this.fault(side, 'kitchen'); return 'fault'; }
     }
     const sp = Math.hypot(p.vx, p.vz);
     const q = clamp(1 - 0.9 * Math.max(0, Math.abs(st.d - 0.72) - 0.43) - 0.6 * Math.max(0, Math.abs(b.y - 0.9) - 0.35) - clamp((sp - 2.5) / 3.5, 0, 1) * 0.22, 0.2, 1);
@@ -200,12 +203,13 @@ export class Game {
   point(winner, reason) {
     if (this.phase !== 'rally') return;
     this.ball.dead = true; this.phase = 'point'; this.timer = 0;
-    this.score[winner]++;
+    // サイドアウト制：点が入るのはサーブ側だけ。受けた側が勝つと、サーブ権だけが移る
+    const scored = winner === this.server; if (scored) this.score[winner]++;
     this.pointWinner = winner; this.reason = reason; this.server = winner; this.maxHits = Math.max(this.maxHits || 0, this.ball.hits);
     const a = this.score.near, c = this.score.far;
     const over = (a >= C.WIN || c >= C.WIN) && Math.abs(a - c) >= 2;
     this.over = over; if (over) this.winner = a > c ? 'near' : 'far';
-    this.emit({ t: 'point', winner, reason, hits: this.ball.hits, over });
+    this.emit({ t: 'point', winner, reason, scored, hits: this.ball.hits, over });
   }
 
   /* ---------- 毎フレーム ---------- */
@@ -231,8 +235,13 @@ export class Game {
     const k = 1 - Math.exp(-11 * dt);
     p.vx += (wx - p.vx) * k; p.vz += (wz - p.vz) * k;
     p.x = clamp(p.x + p.vx * dt, -3.7, 3.7);
-    const nz = clamp((p.z + p.vz * dt) * p.s, 0.45, 7.9) * p.s;
-    p.z = nz;
+    let z = clamp((p.z + p.vz * dt) * p.s, 0.75, 7.9);
+    const w = p.sw;
+    if (w && w.volley && w.out && w.t < w.tc + 0.4) {
+      if (w.v0 <= DASH) z = Math.max(z, C.NVZ); // ゆっくりなら線の手前で踏みとどまれる
+      else if (w.done && !w.miss) z -= w.v0 * 0.9 * Math.exp(-7 * (w.t - w.tc)) * dt; // 走り込んだ勢いは止まらない
+    }
+    p.z = Math.max(z, 0.75) * p.s;
   }
   humanMove(side, input, dt) {
     const p = this.pl[side], s = p.s, m = input.move || { x: 0, fwd: 0 };
@@ -282,12 +291,13 @@ export class Game {
         this.humanMove(side, i, dt);
         if (i.strike && p.cool <= 0 && (!p.sw || p.sw.t > p.sw.tc + 0.2)) {
           const c = this.bestContact(side, 0.083, 0.32);
-          if (c && !c.early) this.beginSwing(side, i.strike, c);
-          else if (this.ball.last !== side) this.whiff(side, i.strike, c && c.early);
+          if (c) this.beginSwing(side, i.strike, c);
+          else if (this.ball.last !== side) this.whiff(side, i.strike);
         }
         this.tickSwing(side, dt, i);
       } else { this.ai(side, dt); this.tickSwing(side, dt); }
       if (this.phase !== 'rally') break;
+      { const w = p.sw; if (w && w.volley && w.done && !w.miss && w.out && w.t < w.tc + 0.4 && Math.abs(p.z) < C.NVZ - 0.001) { this.fault(side, 'momentum'); break; } }
     }
     if (this.phase === 'rally' && this.ball.age > 9) { const b = this.ball; this.point(b.ground > 0 ? b.last : other(b.last), 'out'); }
   }
@@ -335,7 +345,7 @@ export class Game {
       if (!inB) return this.fault(b.last, 'out');
       if (b.z * hs > 0) return this.fault(b.last, 'net');
       if (b.serve) {
-        if (Math.abs(b.z) <= C.KITCHEN) return this.fault(b.last, 'serve-kitchen');
+        if (Math.abs(b.z) <= C.KITCHEN + 0.03) return this.fault(b.last, 'serve-kitchen');
         if (b.x * this.tgtSign < -0.04) return this.fault(b.last, 'serve-box');
       }
     } else {
@@ -355,7 +365,7 @@ export class Game {
       if (b.g >= 2) break;
       const own = b.z * s > 0.25;
       if (!own) continue;
-      if (volleyMode && p.ai.high && b.g === 0 && b.vy < 0 && b.y < 2.0 && b.y > 1.2 && b.z * s > C.KITCHEN + 0.1 && b.z * s < 7.2) return { x: b.x, z: b.z, y: b.y, t };
+      if (volleyMode && p.ai.high && b.g === 0 && b.vy < 0 && b.y < 2.0 && b.y > 1.2 && b.z * s > C.NVZ && b.z * s < 7.2) return { x: b.x, z: b.z, y: b.y, t };
       if (volleyMode && b.g === 0 && b.z * s < p.z * s + 0.1 && b.y > 0.5 && b.y < 1.7 && b.z * s > C.KITCHEN + 0.2) return { x: b.x, z: b.z, y: b.y, t };
       if (b.g >= 1) {
         if (b.y > 0.55 && b.y < 1.25 && b.vy <= 0) return { x: b.x, z: b.z, y: b.y, t };
@@ -394,7 +404,7 @@ export class Game {
     const st = this.status(side);
     if (!st.reach || p.sw) return;
     const ok = st.volley
-      ? a.volley && b.hits >= 3 && Math.abs(p.z) >= C.KITCHEN + 0.15 && b.y > 0.5 && b.y < (a.high ? 2.15 : 1.7)
+      ? a.volley && b.hits >= 3 && Math.abs(p.z) - (-s * p.vz > DASH ? -s * p.vz * 0.14 : 0) >= C.NVZ + 0.06 && b.y > 0.5 && b.y < (a.high ? 2.15 : 1.7)
       : (b.y > 0.3 && b.y < 1.6 && (b.vy <= 0.3 || st.d < 1.0)) || (b.y <= 0.45 && b.vy < 0);
     if (!ok) return;
     const dn = Math.abs(p.z), r = this.rng();
@@ -420,10 +430,11 @@ export class Game {
     // ときどき凡ミス（ネット・アウト）。長いラリーほど増える
     const slip = this.rng() < D.slip + 0.01 * Math.min(8, Math.max(0, b.hits - 4)) ? 3.2 : 1;
     const c = this.bestContact(side, 0.083, 0.17, a.volley);
-    if (c && !c.early) this.beginSwing(side, type, c, { x: ax, d: ad, err: D.err * tired * slip });
+    if (c && !(c.volley && b.hits < 3)) this.beginSwing(side, type, c, { x: ax, d: ad, err: D.err * tired * slip });
   }
 }
 export const REASONS = {
+  early: 'はずむ前に打った', momentum: '勢いでキッチンに入った',
   out: 'アウト', net: 'ネット', twobounce: 'ツーバウンド', kitchen: 'キッチンでボレー',
   'serve-kitchen': 'サーブがキッチンに入った', 'serve-box': 'サーブが対角のコートに入らず',
 };
