@@ -138,6 +138,11 @@ export const ADVENT_CALENDARS: AdventCalendar[] = [
         title: "Grok Bot の新しいチケット予約機能はどう変わったか",
         url: "/posts/grok-bot-movie-ticket/",
       },
+      {
+        day: 25,
+        title: "2026年のAI関連の出来事を振り返る",
+        url: "/posts/ai-news-2026/",
+      },
     ],
   },
 ];
