@@ -25,6 +25,7 @@ export default [
       "public/games/daken-yakou/**",
       "public/games/kingyo-hitosukui/**",
       "public/games/miyakodori/**",
+      "public/games/pickleball/**",
       ".claude/worktrees/**",
     ],
   },
