@@ -79,7 +79,7 @@ function startMatch() {
 function toTitle() { resetInput(); sfx.wake(); sfx.ambience(false); game = demo(); view.reset(); mode = body.dataset.mode = 'title'; banner(); rule(); for (const id of ['over', 'pause', 'hud']) show(id, false); show('title', true); $('keys').classList.remove('on'); setDiff(diff); layout(); view.setMode('title'); }
 function pause(force) { resetInput(); if (mode === 'play') { mode = 'pause'; sfx.sleep(); show('pause', true); $('resume').focus({ preventScroll: true }); } else if (mode === 'pause' && force !== true) { mode = 'play'; sfx.wake(); show('pause', false); document.activeElement?.blur(); } }
 let from = null;
-function how(on) { if (on) from = document.activeElement; show('how', on); if (on) $('howClose').focus({ preventScroll: true }); else from?.focus({ preventScroll: true }); }
+function how(on) { if (on) from = document.activeElement; show('how', on); if (mode === 'pause') show('pause', !on); if (on) $('howClose').focus({ preventScroll: true }); else from?.focus({ preventScroll: true }); }
 const on = (id, f) => $(id).addEventListener('click', f);
 on('start', startMatch); on('again', startMatch); on('toTitle', toTitle); on('quit', toTitle); on('resume', () => pause()); on('btnPause', () => pause()); on('howto', () => how(true)); on('howto2', () => how(true)); on('howClose', () => how(false));
 for (const b of qa('.snd')) b.addEventListener('click', () => { sfx.unlock(); setSound(!sfx.on); b.blur(); });
