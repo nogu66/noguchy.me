@@ -52,9 +52,12 @@
   <div class="in">
     <p class="cup">KITCHEN CUP</p>
     <h1>ピックル<wbr>ボール</h1>
-    <div class="diff" role="radiogroup" aria-label="CPU の強さ">
+    <div class="opt"><span id="l-diff">強さ</span><div class="diff" role="radiogroup" aria-labelledby="l-diff">
       <button data-diff="easy" role="radio">やさしい</button><button data-diff="normal" role="radio">ふつう</button><button data-diff="hard" role="radio">つよい</button>
     </div>
+    <span id="l-score">得点</span><div class="diff" role="radiogroup" aria-labelledby="l-score">
+      <button data-scoring="sideout" role="radio">サイドアウト</button><button data-scoring="rally" role="radio">ラリーポイント</button>
+    </div></div>
     <div class="go"><button id="start" class="primary" disabled>コートを準備中</button><button id="howto" class="text">遊び方</button></div>
     <p id="record"></p>
   </div>
@@ -67,7 +70,7 @@
       <li><b>サーブは斜め前へ</b>光っている枠の中を狙って打つ。手前の明るい青（キッチン）に落ちると失敗。</li>
       <li><b>最初の 2 球はバウンドさせる</b>サーブと、その返球は、1 回はずんでから打つ。はずむ前に打つと反則。</li>
       <li><b>キッチンではノーバウンド禁止</b>ネット際の明るい青に足が触れていたら、はずんだ球だけ打てる。走り込んで打ち、勢いで踏み込んでも反則。</li>
-      <li><b>点が入るのはサーブ側だけ</b>受ける側が勝つと、点は入らずサーブ権が移る。先に 11 点を取り、2 点差をつけたら勝ち。</li>
+      <li id="how-score"></li>
     </ol>
     <div class="ctl kb"><p><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>動きながら、打つ瞬間に押している向きへ飛ぶ</p><p><kbd class="w">Space</kbd>ドライブ：速い球。高い球ならスマッシュ</p><p><kbd>K</kbd>ドロップ：ネット際へ落とす</p><p><kbd>L</kbd>ロブ：相手の頭を越す</p><p><kbd>P</kbd>ポーズ　<kbd>M</kbd>音</p></div>
     <div class="ctl tc"><p><b>画面の左側をドラッグ</b>動く。打つ瞬間に倒している向きへ飛ぶ</p><p><b>打つ</b>速い球。高い球ならスマッシュ</p><p><b>ドロップ</b>ネット際へ落とす</p><p><b>ロブ</b>相手の頭を越す</p></div>

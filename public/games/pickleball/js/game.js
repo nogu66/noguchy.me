@@ -3,7 +3,7 @@ export const C = {
   HW: 3.048, HL: 6.706, KITCHEN: 2.134, // コート半幅 / 半長 / キッチン（ノンボレーゾーン）
   NET_POST: 0.914, NET_MID: 0.864, POST_X: 3.35,
   G: 9.81, R: 0.037, E: 0.78, KEEP: 0.6, DRAG: 0.35, // 重力 / 球半径 / 反発 / 地面でのヨコ速度の残り / 空気抵抗
-  REACH: 1.4, WIN: 11,
+  REACH: 1.4, WIN: { sideout: 11, rally: 15 }, // 得点方式ごとの先取点
   NVZ: 2.234, // 足がキッチンの線に触れる位置。つま先のぶん（10cm）だけ線より手前
 };
 const DIFF = {
@@ -62,10 +62,11 @@ export function advance(b, h) {
 }
 
 export class Game {
-  constructor({ difficulty = 'normal', controls = { near: 'human', far: 'ai' }, seed = 1 } = {}) {
+  constructor({ difficulty = 'normal', scoring = 'sideout', controls = { near: 'human', far: 'ai' }, seed = 1 } = {}) {
     this.rng = mulberry32(seed);
     this.diff = DIFF[difficulty] || DIFF.normal;
     this.controls = controls;
+    this.scoring = scoring;
     this.score = { near: 0, far: 0 };
     this.server = this.rng() < 0.5 ? 'near' : 'far'; // 最初のサーブはコイントスで決める
     this.first = true;
@@ -203,11 +204,11 @@ export class Game {
   point(winner, reason) {
     if (this.phase !== 'rally') return;
     this.ball.dead = true; this.phase = 'point'; this.timer = 0;
-    // サイドアウト制：点が入るのはサーブ側だけ。受けた側が勝つと、サーブ権だけが移る
-    const scored = winner === this.server; if (scored) this.score[winner]++;
+    // サイドアウト：点が入るのはサーブ側だけで、受けた側が勝つとサーブ権だけが移る。ラリーポイント：勝った側に必ず点が入る
+    const scored = this.scoring === 'rally' || winner === this.server; if (scored) this.score[winner]++;
     this.pointWinner = winner; this.reason = reason; this.server = winner; this.maxHits = Math.max(this.maxHits || 0, this.ball.hits);
     const a = this.score.near, c = this.score.far;
-    const over = (a >= C.WIN || c >= C.WIN) && Math.abs(a - c) >= 2;
+    const over = Math.max(a, c) >= C.WIN[this.scoring] && Math.abs(a - c) >= 2;
     this.over = over; if (over) this.winner = a > c ? 'near' : 'far';
     this.emit({ t: 'point', winner, reason, scored, hits: this.ball.hits, over });
   }
