@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>ROXRUSH — HYROX体験ゲーム（非公式）</title>
+<meta name="description" content="HYROX を題材にした 3D アクションゲーム。8 本のランと 8 種目を、約 3 分で駆け抜ける。操作は画面タップだけ。無料、インストール不要。非公式のファン作品です。">
+<meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://noguchy.me/games/roxrush/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noguchy.me/games/roxrush/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ROXRUSH">
+<meta property="og:title" content="ROXRUSH — HYROX体験ゲーム（非公式）">
+<meta property="og:description" content="8 本のランと 8 種目を、約 3 分で駆け抜ける。操作は画面タップだけ。無料、インストール不要。">
+<meta property="og:image" content="https://noguchy.me/games/roxrush/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="展示ホールのレーンで、黄色いタンクトップの選手が重いスレッドを押すゲーム画面">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Cpath d='M7 25 13 7h9l3 5-3 5h-4l3 8h-5l-3-8-2 8z' fill='%23ffcb00'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<script>window.__errs=[];addEventListener('error',e=>__errs.push(e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));addEventListener('unhandledrejection',e=>__errs.push(String(e.reason&&e.reason.stack||e.reason).slice(0,400)));</script>
+</head><body data-m="title">
+<canvas id="c" aria-label="ゲーム画面"></canvas><div id="vg"></div>
+<div id="hud"><div id="segs"></div><div id="tl"><div class="rk"><b id="rank">64</b><span>位 / 64</span></div><div id="stn"></div></div><div id="time">0:00.00</div>
+ <div id="cw"><b id="combo"></b><span>COMBO</span></div><div id="mid"><b id="cnt"></b><span id="unit"></span></div><div id="pops"></div>
+ <div id="btn" data-k="mash"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle id="zone" cx="60" cy="60" r="54"/><circle id="arc" cx="60" cy="60" r="54" stroke-dasharray="339.3"/></svg><b id="lbl">連打</b></div>
+ <div id="fw"><i id="fev"></i><span>FEVER</span></div></div>
+<div id="big"></div>
+<div id="title"><a id="back" href="/games/">← Games</a><h1>ROX<em>RUSH</em></h1><p>8 RUNS × 8 STATIONS を、3分で。</p><button id="go">スタート</button><div class="ch"><button id="sm">MEN</button><button id="sf">WOMEN</button><button id="mu">音 ON</button></div><div id="tb"></div><small>操作は1つ。画面をタップ（PCはどのキーでも）<br>HYROX を題材にした非公式ファン作品です　<a href="licenses.txt">ライセンス</a></small></div>
+<div id="result"><div class="card"><div id="g">S</div><div class="r1"><span>FINISH TIME</span><b id="rt"></b><i id="rb"></i></div><div class="r2"><div><b id="rr"></b><span>位 / 64</span></div><div><b id="rp"></b><span>PERFECT</span></div><div><b id="rc"></b><span>MAX COMBO</span></div></div><p id="rn"></p><button id="re">もう1回</button><button id="ti" class="s2">タイトル</button></div></div>
+<div id="ld">LOADING</div>
+<script src="assets/body_m0.js"></script><script src="assets/body_f0.js"></script><script src="assets/body_m1.js"></script><script src="assets/body_f1.js"></script><script src="assets/body_m2.js"></script><script src="assets/body_f2.js"></script><script src="assets/body_m3.js"></script><script src="assets/body_f3.js"></script>
+<script type="module">
+import * as THREE from './lib/three.module.min.js'; window.THREE={...THREE};
+for(const s of ['human','equip','world','anims','stations','fx','audio','game']) await new Promise((r,j)=>{const e=document.createElement('script');e.src='js/'+s+'.js';e.onload=r;e.onerror=j;document.body.append(e);});
+</script></body></html>

@@ -26,6 +26,7 @@ export default [
       "public/games/kingyo-hitosukui/**",
       "public/games/miyakodori/**",
       "public/games/pickleball/**",
+      "public/games/roxrush/**",
       ".claude/worktrees/**",
     ],
   },
