@@ -9,6 +9,7 @@ public/games/daken-yakou
 public/games/kingyo-hitosukui
 public/games/miyakodori
 public/games/pickleball
+public/games/roxrush
 !/.github
 !tsconfig.json
 !astro.config.ts
