@@ -110,7 +110,7 @@ let lastHits = 0;
 function handle(ev) {
   for (const e of ev) {
     const pan = e.x != null ? Math.max(-0.7, Math.min(0.7, e.x / 5)) : 0, far = e.z != null ? (e.z < 0 ? 0.62 : 1) : 1;
-    if (e.t === 'hit') { sfx.hit(e.type, e.q, e.smash, pan, far); lastHits = game.ball.hits; }
+    if (e.t === 'hit') { sfx.hit(e.type, e.q, e.smash, pan, far, e.side); lastHits = game.ball.hits; }
     else if (e.t === 'bounce') { if (!e.dead || Math.abs(game.ball.vy) > 0.9) sfx.bounce(e.dead ? 0.5 : 1, pan, far); }
     else if (e.t === 'net') sfx.net();
     else if (e.t === 'whiff') { if (e.side === 'near') sfx.whiff(); }
@@ -119,7 +119,16 @@ function handle(ev) {
       score(); const me = e.winner === 'near', who = me ? 'CPU' : 'あなた';
       const why = e.reason === 'twobounce' ? (e.hits >= 8 ? e.hits + ' 球のラリーを制した' : me ? '決まった' : '返せなかった') : WHY[e.reason][0] + '（' + who + '）';
       const txt = e.reason === 'twobounce' && !me ? '返せなかった' : why;
-      banner(e.scored ? (me ? 'ポイント' : 'CPU のポイント') : me ? 'サーブ権を獲得' : 'サーブ権が CPU へ', txt, me ? 'win' : 'lose'); sfx.crowd((me ? 1 : 0.55) * (e.scored ? 1 : 0.7), e.hits); if (me) sfx.win(0.12); else sfx.lose(0.12); }
+      banner(e.scored ? (me ? 'ポイント' : 'CPU のポイント') : me ? 'サーブ権を獲得' : 'サーブ権が CPU へ', txt, me ? 'win' : 'lose'); sfx.crowd((me ? 1 : 0.55) * (e.scored ? 1 : 0.7), e.hits); if (e.hits >= 5 && (e.reason === 'out' || e.reason === 'net')) sfx.ooh(Math.min(1, 0.55 + e.hits * 0.03)); if (me) sfx.win(0.12); else sfx.lose(0.12); }
+  }
+}
+/* 足音：描いている足が着いた瞬間に鳴らす。速さが急に変わったら、靴がきしむ */
+const gait = { near: { y: [0, 0], x: 0, z: 0 }, far: { y: [0, 0], x: 0, z: 0 } };
+function footsteps(dt) {
+  for (const k of ['near', 'far']) {
+    const a = view.men[k], g = gait[k], v = a.vel, sp = Math.hypot(v.x, v.z), far = k === 'far' ? 0.55 : 1, pan = Math.max(-0.7, Math.min(0.7, a.pos.x / 5)), cut = Math.hypot(v.x - g.x, v.z - g.z) / Math.max(dt, 1 / 120);
+    for (let i = 0; i < 2; i++) { const y = a.feet[i].y; if (y <= 0.004 && g.y[i] > 0.004 && sp > 0.9) { sfx.foot(Math.min(1, 0.35 + sp * 0.14), pan, far); if (cut > 22 && Math.random() < 0.4) sfx.squeak(Math.min(1, cut / 30), pan, far); } g.y[i] = y; }
+    const e = 1 - Math.exp(-dt * 14); g.x += (v.x - g.x) * e; g.z += (v.z - g.z) * e;
   }
 }
 function finish(w) {
@@ -147,7 +156,7 @@ function step(now) {
   if (mode === 'play') { handle(ev); updateRule(dt); if (bT > 0 && (bT -= dt) <= 0) banner(); if (game.over && game.timer > 1.7) finish(game.winner); }
   else if (mode === 'title' && game.over) { game.over = false; game.score = { near: 0, far: 0 }; }
   if (mode === 'play') for (const e of ev) if (e.t === 'hit' && e.side === 'near') stop = e.smash ? 0.085 : e.type === 'drive' ? 0.045 : 0;
-  view.draw(game, dt, ev, { live: mode === 'play', real });
+  view.draw(game, dt, ev, { live: mode === 'play', real }); if (mode === 'play') footsteps(dt);
 }
 setSound(sfx.on); setDiff(diff); setScoring(scoring); body.classList.add('wait');
 requestAnimationFrame(() => setTimeout(() => {
