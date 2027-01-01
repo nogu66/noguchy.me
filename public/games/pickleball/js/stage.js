@@ -94,8 +94,8 @@ const DISP = '900 $px "Avenir Next","Futura","Helvetica Neue","Arial Black",sans
 /* 椅子：角を落とした背もたれと座面（数が多いので面は最小限） */
 function seatGeo() {
   const s = new THREE.Shape(), w = 0.215, h = 0.33, r = 0.055; s.moveTo(-w, 0); s.lineTo(w, 0); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r);
-  const o = { depth: 0.03, bevelEnabled: false, curveSegments: 2 }, b = new THREE.ExtrudeGeometry(s, o), c = new THREE.ExtrudeGeometry(s, o), wh = col('#ffffff');
-  return merge([[b, M(0, 0.47, -0.25, 1, 1, 1, 0, -0.12), wh], [c, M(0, 0.42, -0.22, 1, 1.2, 1, 0, Math.PI / 2), wh], [box, M(0, 0.2, -0.1, 0.05, 0.4, 0.26), col('#aab2c0')]]);
+  const o = { depth: 0.03, bevelEnabled: false, curveSegments: 2 }, b = new THREE.ExtrudeGeometry(s, o), c = new THREE.ExtrudeGeometry(s, o), wh = col('#ffffff'), dim = col('#b4bccb'); // 座面と脚は、隙間の暗さを見込んで落とす
+  return merge([[b, M(0, 0.47, -0.25, 1, 1, 1, 0, -0.12), wh], [c, M(0, 0.42, -0.22, 1, 1.2, 1, 0, Math.PI / 2), dim], [box, M(0, 0.2, -0.1, 0.05, 0.4, 0.26), col('#5d6675')]]);
 }
 
 /* 椰子：幹と、小葉まで分けた葉 */
@@ -154,7 +154,7 @@ varying vec2 vG;uniform vec3 cO,cC,cK,cL;uniform sampler2D uS;
 float ins(float d,float w){return clamp(.5-d/max(w,1e-5),0.,1.);}
 float bnd(float d,float h,float w){return clamp((min(d+h+w*.5,w)-max(d-h+w*.5,0.))/max(w,1e-5),0.,1.);}`).replace('#include <map_fragment>', `{vec2 p=vG,a=abs(p),w=fwidth(p);const float W=${C.HW.toFixed(3)},L=${C.HL.toFixed(3)},K=${C.KITCHEN.toFixed(3)},H=.0254;
 float ix=ins(a.x-W,w.x),iz=ins(a.y-L,w.y);vec3 c=mix(cO,cC,ix*iz);c=mix(c,cK,ix*ins(a.y-K,w.y));
-float l=max(bnd(a.x-W+H,H,w.x)*iz,max(bnd(a.y-L+H,H,w.y),bnd(a.y-K+H,H,w.y))*ix);l=max(l,bnd(p.x,H,w.x)*ins(K-a.y,w.y)*iz);float wr=texture2D(map,p*.37).r*texture2D(map,p*1.9+.3).r;c=mix(c,cL,l*(.8+.2*smoothstep(.70,.84,wr)));c*=.965+.07*texture2D(map,p*.06).r;
+float l=max(bnd(a.x-W+H,H,w.x)*iz,max(bnd(a.y-L+H,H,w.y),bnd(a.y-K+H,H,w.y))*ix);l=max(l,bnd(p.x,H,w.x)*ins(K-a.y,w.y)*iz);float wr=texture2D(map,p*.37).r*texture2D(map,p*1.9+.3).r;c=mix(c,cL,l*(.8+.2*smoothstep(.70,.84,wr)));c*=.965+.07*texture2D(map,p*.06).r;float wd=min(8.5-a.x,min(p.y+11.7,length(max(abs(p-vec2(-7.4,p.y<0.?-2.6:2.4))-vec2(.2,.85),0.))+.12));c*=1.-.42*exp(-max(wd,0.)*2.6);
 diffuseColor.rgb=c*texture2D(map,vMapUv).rgb*texture2D(uS,vec2(p.x/16.8+.5,(p.y+11.6)/25.1)).rgb;}`);
   };
   scene.add(plane(-8.4, -11.6, 8.4, 13.5, 0, fm, 0, 3.1));

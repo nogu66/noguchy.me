@@ -9,9 +9,17 @@ const cl = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b 
 const _d = new THREE.Vector3();
 const BALL_R = 0.068; // 見やすさのため実寸（3.7cm）より大きく描く
 
+/* 色の仕上げ。別の描画を足さず、最後の色変換に組み込む：影は青みへ、光は暖かく、中間の締まりを少し強く */
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) {
+  vec3 c = NeutralToneMapping( color ); float l = dot( c, vec3( .2126, .7152, .0722 ) ), s = sqrt( clamp( l, 0., 1. ) );
+  c *= mix( vec3( .955, .99, 1.06 ), vec3( 1.03, 1.005, .965 ), smoothstep( .18, .86, s ) );
+  float k = mix( s * s * ( 3. - 2. * s ), s, .82 ); c *= ( k * k ) / max( l, 1e-4 ) * step( 1e-4, l ) + step( l, 1e-4 );
+  return clamp( mix( vec3( dot( c, vec3( .2126, .7152, .0722 ) ) ), c, 1.02 ), 0., 1. );
+}`);
+
 export function createView(canvas, popup) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 0.86;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.CustomToneMapping; r.toneMappingExposure = 0.9;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, 0.3, 140);
   const makeEnv = () => { const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), skyMaterial())); const fl = new THREE.Mesh(new THREE.CircleGeometry(9.5, 32), new THREE.MeshBasicMaterial({ color: '#5a86a8' })); fl.rotation.x = -Math.PI / 2; fl.position.y = -0.6; es.add(fl); const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(es, 0.03).texture; scene.environmentIntensity = 0.7; pm.dispose(); }; makeEnv();
   let lost = false; canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; canvas.dispatchEvent(new CustomEvent('gone')); }); canvas.addEventListener('webglcontextrestored', () => { lost = false; makeEnv(); st.repaintSky(); canvas.dispatchEvent(new CustomEvent('back')); });

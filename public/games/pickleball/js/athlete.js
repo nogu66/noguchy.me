@@ -16,10 +16,11 @@ function paintMat(name, look) {
   const m = new THREE.MeshStandardMaterial({ roughness: ro, side: name === 'low' ? THREE.DoubleSide : THREE.FrontSide });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uA: { value: col(a) }, uB: { value: col(b) }, uC: { value: col(c) }, uK: { value: k }, uH: { value: h } });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;uniform vec3 uA,uB,uC;uniform float uK,uH;\n' + RELIEF).replace('#include <color_fragment>', '{vec3 P=vP;' + PAINT[name] + 'diffuseColor.rgb=c;}')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;attribute float ao;varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;vAo=ao;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;varying float vAo;uniform vec3 uA,uB,uC;uniform float uK,uH;\n' + RELIEF).replace('#include <color_fragment>', '{vec3 P=vP;' + PAINT[name] + 'diffuseColor.rgb=c;}')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n{vec3 P=vP;roughnessFactor=clamp(' + SURFACE[name].rough + ',.05,1.);}')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{vec3 P=vP;float px=length(fwidth(P));float h=' + SURFACE[name].bump + ';normal=reliefN(normal,-vViewPosition,h,faceDirection);}')
+      .replace('#include <aomap_fragment>', '{float q=smoothstep(.1,.95,vAo);reflectedLight.indirectDiffuse*=mix(.32,1.,q);reflectedLight.indirectSpecular*=q*q;reflectedLight.directDiffuse*=mix(.72,1.,q);}') // 脇の下、あご、つばの下、裾の奥を暗くする
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=diffuseColor.rgb*fr*' + SURFACE[name].fuzz + ';}');
   };
   if (name === 'skin') { m.emissive.set(a).multiply(col('#ff9d7a')); m.emissiveIntensity = 0.13; } // 日陰でも肌が濁らないように
