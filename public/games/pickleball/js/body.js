@@ -72,7 +72,8 @@ float ns3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(
 float ridge(vec3 p){float a=1.-abs(ns3(p)*2.-1.);return a*a*(3.-2.*a);}
 float vis(float px,float w){return 1.-smoothstep(w*.22,w*.5,px);}
 float weave(vec3 P,float w){float a=atan(P.x,P.z)*.14;vec2 q=vec2(a,P.y)*6.2832/w;return sin(q.x)*sin(q.y);}
-float groove(float d,float w){return -exp(-d*d/(w*w));}
+float gv(float d,float w,float px){float W=max(w,px*1.5);return -exp(-d*d/(W*W))*w/W;} /* 1 画素より細い溝は、幅を広げて浅くする */
+#define groove(d,w) gv(d,w,px)
 vec3 reliefN(vec3 n,vec3 p,float h,float fd){vec3 sx=dFdx(p),sy=dFdy(p),r1=cross(sy,n),r2=cross(n,sx);float dt=dot(sx,r1)*fd;vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*n-g);}
 `;
 const WRINKLE = '(ridge(vec3(P.x*9.+P.y*7.,P.y*17.-abs(P.x)*13.,P.z*9.))*.0125*smoothstep(1.34,1.0,P.y)+ridge(vec3(P.x*13.,P.y*9.+P.x*sign(P.x)*18.,P.z*13.)+4.)*.0085*smoothstep(.1,.19,abs(P.x))*smoothstep(1.12,1.24,P.y))';
